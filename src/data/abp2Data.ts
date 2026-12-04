@@ -1203,12 +1203,12 @@ export const ABP2_BUDGET_ITEMS: BudgetLineItem[] = [
 ];
 
 // Nota: Los documentos ABP 1 y ABP 2 no listaban convenios confirmados; la Propuesta Técnica (17 nov 2026) documenta
-// la solicitud FAA a USAID / FHI 360 por MXN $11,204,600 (2027–2028) y dos donaciones previas por MXN $208,500 c/u.
+// la solicitud FAA a Subvención FAA (donante no divulgado — confidencial) por MXN $11,204,600 (2027–2028) y dos donaciones previas por MXN $208,500 c/u.
 // El resto hasta cubrir el techo trienal ABP 2 ($18.1M) permanece marcado como potencial demostrativo de cofinanciamiento.
 export const INITIAL_DONOR_PIPELINE: DonorFundingRecord[] = [
   {
     id: 'don-usaid-faa',
-    donorName: 'USAID / FHI 360 — Subvención a Precio Fijo (FAA Grant Budget)',
+    donorName: 'Subvención FAA (donante no divulgado — confidencial) — Subvención a Precio Fijo (FAA Grant Budget)',
     classification: 'Solicitado',
     amountMxn: 11204600,
     yearScope: '01/01/2027 – 31/12/2028 (24 meses)',

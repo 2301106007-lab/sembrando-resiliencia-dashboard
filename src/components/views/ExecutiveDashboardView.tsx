@@ -203,7 +203,7 @@ export const ExecutiveDashboardView: React.FC = () => {
       <section aria-label="Procuración y corrección presupuestaria" className="bg-white border border-[#2E6B45]/40 rounded-lg p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1 text-xs">
           <div className="font-bold text-[#183D2B] text-sm">
-            Procuración de Fondos para Corregir el Presupuesto · Solicitud FAA USAID / FHI 360 (24 meses · 2027–2028)
+            Procuración de Fondos para Corregir el Presupuesto · Solicitud FAA Subvención FAA (donante no divulgado — confidencial) (24 meses · 2027–2028)
           </div>
           <p className="text-[#333B37]">
             La Propuesta Técnica (17 nov 2026) detalla el presupuesto por partida para 600 familias / 30 comunidades por{' '}

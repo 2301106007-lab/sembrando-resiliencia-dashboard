@@ -73,7 +73,7 @@ function buildReportPayload(type: ReportTypeId, bundle: ReportDataBundle) {
         `Organización: Sembrando Resiliencia A.C. (2026–2029) · Territorio: Oaxaca y Chiapas, México`,
         `Versión del modelo: ${bundle.versionLabel} · Modo presupuestario: ${
           bundle.budgetMode === 'propuesta_faa_11_2m'
-            ? 'Propuesta Corregida FAA USAID/FHI 360 ($11,204,600 · 24 meses)'
+            ? 'Propuesta Corregida FAA Subvención FAA (donante no divulgado — confidencial) ($11,204,600 · 24 meses)'
             : bundle.budgetMode === 'declarado_7_25m'
             ? 'Techo declarado ABP 2 ($7,250,000 Año 1)'
             : 'Suma de partidas ABP 2 ($8,250,000 Año 1)'
@@ -139,7 +139,7 @@ function buildReportPayload(type: ReportTypeId, bundle: ReportDataBundle) {
     case 'presupuestario':
       summaryLines = [
         'Alerta ABP 2: las 6 partidas del Año 1 suman MXN $8,250,000 frente al total declarado de $7,250,000.',
-        'Propuesta Técnica USAID/FHI 360 (2027–2028, 24 meses): Solicitud FAA por MXN $11,204,600 ($9,394,250 directos sumados + $1,018,600 indirectos 10% Minimis = $10,412,850 suma directa; diferencia de fórmula $791,750).',
+        'Propuesta Técnica Subvención FAA (donante no divulgado — confidencial) (2027–2028, 24 meses): Solicitud FAA por MXN $11,204,600 ($9,394,250 directos sumados + $1,018,600 indirectos 10% Minimis = $10,412,850 suma directa; diferencia de fórmula $791,750).',
         'Donativos previos documentados (Sección 2.G): W.K. Kellogg ($208,500) y PPD México – PNUD/FMAM ($208,500). Filas marcadas DEMO son complementos potenciales.',
       ];
       rows = [

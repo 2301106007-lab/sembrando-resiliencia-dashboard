@@ -55,7 +55,7 @@ export function runInstitutionalAudit(ctx: EngineContextData): AuditFinding[] {
       title: 'Conciliación presupuestaria: discrepancia ABP 2 ($1.00M) y ajuste en fórmula FAA ($791,750)',
       evidence:
         'En ABP 2 las 6 partidas del Año 1 suman MXN $8,250,000 frente a $7,250,000 declarado ($18.1M vs $19.1M trienal). La Propuesta Técnica FAA (24m, 2027–2028) corrige y desglosa por partida ($3,150,000 salarios + $118,000 equipo + $6,126,250 actividades = $9,394,250 directos + $1,018,600 indirectos 10% Minimis = $10,412,850), aunque la celda de base declarada ($10,186,000) arroja $11,204,600 (diferencia de $791,750).',
-      sourceDocument: 'ABP 2 (Pág. 7, 29–30) · PROPUESTA_TECNICA USAID/FHI 360 (Pág. 1–4)',
+      sourceDocument: 'ABP 2 (Pág. 7, 29–30) · PROPUESTA_TECNICA Subvención FAA (donante no divulgado — confidencial) (Pág. 1–4)',
       affectedComponent: 'Presupuesto Año 1, POA y Solicitud FAA',
       severity: 'Crítica',
       consequence:
@@ -71,16 +71,16 @@ export function runInstitutionalAudit(ctx: EngineContextData): AuditFinding[] {
       id: 'aud-fc2',
       axis: 'Sostenibilidad financiera',
       category: 'Falla crítica',
-      title: 'Procuración en trámite (MXN $11.20M solicitados a USAID/FHI 360) y MXN $0 confirmados para 2027–2028',
+      title: 'Procuración en trámite (MXN $11.20M solicitados a Subvención FAA (donante no divulgado — confidencial)) y MXN $0 confirmados para 2027–2028',
       evidence:
         ctx.confirmedFundingMxn > 0
-          ? `Se registran MXN $${ctx.confirmedFundingMxn.toLocaleString('es-MX')} confirmados en sesión. Adicionalmente, la Propuesta Técnica documenta MXN $11,204,600 solicitados a USAID/FHI 360 y MXN $417,000 de donaciones previas (W.K. Kellogg y PPD-PNUD/FMAM), con nota de coherencia frente a Sección 2.C ("nueva creación").`
-          : 'La Propuesta Técnica (17/11/2026) formaliza una solicitud de subvención FAA ante USAID/FHI 360 por MXN $11,204,600 (2027–2028) y reporta $417,000 en donaciones previas (Kellogg y PPD-PNUD/FMAM) y $1,702,014 ejecutados 2024–2026; sin embargo, aún no existe convenio firmado/confirmado para 2027–2028.',
-      sourceDocument: 'PROPUESTA_TECNICA USAID/FHI 360 (Pág. 1–7, 12) · ABP 1 y ABP 2',
+          ? `Se registran MXN $${ctx.confirmedFundingMxn.toLocaleString('es-MX')} confirmados en sesión. Adicionalmente, la Propuesta Técnica documenta MXN $11,204,600 solicitados a Subvención FAA (donante no divulgado — confidencial) y MXN $417,000 de donaciones previas (W.K. Kellogg y PPD-PNUD/FMAM), con nota de coherencia frente a Sección 2.C ("nueva creación").`
+          : 'La Propuesta Técnica (17/11/2026) formaliza una solicitud de subvención FAA ante Subvención FAA (donante no divulgado — confidencial) por MXN $11,204,600 (2027–2028) y reporta $417,000 en donaciones previas (Kellogg y PPD-PNUD/FMAM) y $1,702,014 ejecutados 2024–2026; sin embargo, aún no existe convenio firmado/confirmado para 2027–2028.',
+      sourceDocument: 'PROPUESTA_TECNICA Subvención FAA (donante no divulgado — confidencial) (Pág. 1–7, 12) · ABP 1 y ABP 2',
       affectedComponent: 'Procuración de Fondos y Flujo de Caja',
       severity: 'Crítica',
-      consequence: 'La ONG no debe comprometer contratos ni bancos comunitarios hasta contar con adjudicación formal de USAID/FHI 360 o convenios equivalentes, y debe aclarar la coherencia documental entre constitución 01/01/2027 y presupuestos 2024–2026.',
-      recommendation: 'Dar seguimiento a la evaluación FAA USAID/FHI 360, mantener separado lo Solicitado de lo Confirmado y complementar $6.90M si se mantiene el alcance trienal de ABP 2.',
+      consequence: 'La ONG no debe comprometer contratos ni bancos comunitarios hasta contar con adjudicación formal de Subvención FAA (donante no divulgado — confidencial) o convenios equivalentes, y debe aclarar la coherencia documental entre constitución 01/01/2027 y presupuestos 2024–2026.',
+      recommendation: 'Dar seguimiento a la evaluación FAA Subvención FAA (donante no divulgado — confidencial), mantener separado lo Solicitado de lo Confirmado y complementar $6.90M si se mantiene el alcance trienal de ABP 2.',
       priority: 'Inmediata',
     },
     {

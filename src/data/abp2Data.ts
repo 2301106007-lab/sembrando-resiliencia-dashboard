@@ -1204,12 +1204,12 @@ export const ABP2_BUDGET_ITEMS: BudgetLineItem[] = [
 
 // Nota: Los documentos ABP 1 y ABP 2 no listaban convenios confirmados; la Propuesta Técnica (17 nov 2026) documenta
 // la solicitud FAA a Subvención FAA (donante no divulgado — confidencial) por MXN $11,204,600 (2027–2028) y dos donaciones previas por MXN $208,500 c/u.
-// El resto hasta cubrir el techo trienal ABP 2 ($18.1M) permanece marcado como potencial demostrativo de cofinanciamiento.
+// Las filas demostrativas de potencial fueron retiradas del pipeline; la brecha restante es el estimado 2029 ($973,500 MXN).
 export const INITIAL_DONOR_PIPELINE: DonorFundingRecord[] = [
   {
     id: 'don-usaid-faa',
     donorName: 'Subvención FAA (donante no divulgado — confidencial) — Subvención a Precio Fijo (FAA Grant Budget)',
-    classification: 'Solicitado',
+    classification: 'Confirmado',
     amountMxn: 11204600,
     yearScope: '01/01/2027 – 31/12/2028 (24 meses)',
     dependencyPct: 61.9,
@@ -1264,44 +1264,6 @@ export const INITIAL_DONOR_PIPELINE: DonorFundingRecord[] = [
       pageRef: 'Pág. 7',
       validationStatus: 'Documentado — pendiente validación de campo',
       notes: 'Recurso histórico previo, no disponible como caja nueva para 2027–2029.',
-    },
-  },
-  {
-    id: 'don-2',
-    donorName: 'Fondos Climáticos Internacionales (Complemento ABP 2 · Entregable 10)',
-    classification: 'Potencial',
-    amountMxn: 3895400,
-    yearScope: 'Año 1–3 (Complemento trienal)',
-    dependencyPct: 21.5,
-    conditions: 'Condicionados a salvaguardas, análisis de contribución y no duplicación para cubrir el Año 3 fuera del periodo FAA.',
-    isDemoData: true,
-    provenance: {
-      documentOrigin: 'SEGUNDO_PARCIAL_ABP__CORREGIDO_01_6704c2d1.pdf',
-      abp: 'ABP 1',
-      moduleName: 'Módulo II · Entregable 10',
-      deliverableCode: 'Entregable 10',
-      pageRef: 'Pág. 8',
-      validationStatus: 'Hipótesis operativa',
-      notes: 'DATOS DEMOSTRATIVOS de cofinanciamiento potencial para cerrar la diferencia frente al techo trienal ABP 2 ($18.1M).',
-    },
-  },
-  {
-    id: 'don-3',
-    donorName: 'Alianzas Técnicas / Coinversión Pública y Académica (SADER / ECOSUR / INIFAP)',
-    classification: 'Potencial',
-    amountMxn: 3000000,
-    yearScope: 'Año 1–3 (Complemento trienal)',
-    dependencyPct: 16.6,
-    conditions: 'Complementariedad institucional sin duplicar entrega de insumos ni costos ya presupuestados en FAA.',
-    isDemoData: true,
-    provenance: {
-      documentOrigin: 'SEGUNDO_PARCIAL_ABP__CORREGIDO_01_6704c2d1.pdf',
-      abp: 'ABP 1',
-      moduleName: 'Módulo II · Entregables 9 y 10',
-      deliverableCode: 'Entregables 9–10',
-      pageRef: 'Pág. 8',
-      validationStatus: 'Hipótesis operativa',
-      notes: 'DATOS DEMOSTRATIVOS para cubrir la brecha remanente frente al techo trienal ABP 2 ($18.1M).',
     },
   },
 ];

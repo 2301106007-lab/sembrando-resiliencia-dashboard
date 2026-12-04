@@ -237,7 +237,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
                   Presupuesto activo:{' '}
                   <strong className="font-mono">
                     {budgetMode === 'propuesta_faa_11_2m'
-                      ? 'Propuesta FAA USAID/FHI 360 ($11,204,600 · 24m)'
+                      ? 'Propuesta FAA Subvención FAA (donante no divulgado — confidencial) ($11,204,600 · 24m)'
                       : budgetMode === 'declarado_7_25m'
                       ? 'Techo declarado ABP 2 ($7,250,000 A1 / $18.10M)'
                       : 'Suma de partidas ABP 2 ($8,250,000 A1 / $19.10M)'}

@@ -80,7 +80,7 @@ export function computeBaselineDimensions(ctx: EngineContextData): ResilienceDim
       delta: 0,
       explanation: `Base operativa (74 pts), menos ${budgetPenalty} pts por ${
         ctx.budgetMode === 'propuesta_faa_11_2m'
-          ? 'presupuesto corregido FAA ($11.20M · 24m) pendiente de validación de base de Minimis ($791,750) y adjudicación USAID/FHI 360'
+          ? 'presupuesto corregido FAA ($11.20M · 24m) pendiente de validación de base de Minimis ($791,750) y adjudicación Subvención FAA (donante no divulgado — confidencial)'
           : ctx.budgetMode === 'declarado_7_25m'
           ? 'discrepancia no conciliada de MXN $1,000,000 en Año 1'
           : 'partidas ajustadas pendientes de aprobación formal del Consejo'

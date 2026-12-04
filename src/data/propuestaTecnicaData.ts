@@ -56,7 +56,7 @@ export interface PropuestaPriorGrant {
 export const PROPUESTA_PROVENANCE: ProvenanceRecord = {
   documentOrigin: 'PROPUESTA_TECNICA_RODRIGO_CASTELLANOS_PEREZ_SEMBRANDO_RESILENCIA__1__7f428196.pdf',
   abp: 'ABP 2',
-  moduleName: 'Propuesta Técnica y Presupuesto FAA (USAID / FHI 360)',
+  moduleName: 'Propuesta Técnica y Presupuesto FAA (Subvención FAA (donante no divulgado — confidencial))',
   deliverableCode: 'Subvención a Precio Fijo / FAA Grant Budget',
   pageRef: 'Págs. 1–12',
   validationStatus: 'Documentado — pendiente validación de campo',
@@ -68,7 +68,7 @@ export const PROPUESTA_META = {
   organizationName: 'Sembrando Resilencia A.C',
   projectTitle:
     'Sembrando Resiliencia A.C: Seguridad Alimentaria, Adaptación Climática y Restauración Comunitaria en Oaxaca y Chiapas',
-  donorFormat: 'USAID / FHI 360 — Solicitud de Presupuesto a Precio Fijo (FAA Grant Budget)',
+  donorFormat: 'Subvención FAA (donante no divulgado — confidencial) — Solicitud de Presupuesto a Precio Fijo (FAA Grant Budget)',
   startDate: '01/01/2027',
   endDate: '31/12/2028',
   durationMonths: 24,

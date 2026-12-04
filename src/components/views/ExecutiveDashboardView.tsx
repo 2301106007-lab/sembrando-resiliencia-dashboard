@@ -105,7 +105,7 @@ export const ExecutiveDashboardView: React.FC = () => {
       value: `MXN $${(totalBudgetMxn / 1000000).toFixed(2)}M`,
       sub:
         budgetMode === 'propuesta_faa_11_2m'
-          ? 'Propuesta USAID/FHI 360 (2027–2028)'
+          ? 'Propuesta Subvención FAA (donante no divulgado — confidencial) (2027–2028)'
           : budgetMode === 'declarado_7_25m'
           ? 'Techo declarado ($7.25M A1)'
           : 'Suma partidas ($8.25M A1)',
@@ -152,7 +152,7 @@ export const ExecutiveDashboardView: React.FC = () => {
             Tablero Ejecutivo de Planeación, Diagnóstico Territorial y Resiliencia
           </h2>
           <p className="text-xs text-white/80 mt-1 max-w-3xl">
-            Integra los 24 entregables del diagnóstico ecosistémico (ABP 1) con la planeación estratégica, matriz RACI, MEAL, POA trienal y la Propuesta Técnica de procuración USAID/FHI 360 ($11.20M).
+            Integra los 24 entregables del diagnóstico ecosistémico (ABP 1) con la planeación estratégica, matriz RACI, MEAL, POA trienal y la Propuesta Técnica de procuración Subvención FAA (donante no divulgado — confidencial) ($11.20M).
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 shrink-0">
@@ -277,7 +277,7 @@ export const ExecutiveDashboardView: React.FC = () => {
             <div className="bg-[#FFF4F4] border border-[#C94C4C]/30 rounded p-3">
               <div className="font-bold text-[#C94C4C]">3. Procuración en curso ($11.20M solicitados · ${confirmedFundingMxn.toLocaleString('es-MX')} confirmados)</div>
               <p className="text-[#333B37] mt-0.5">
-                La solicitud FAA USAID/FHI 360 ($11,204,600) y las donaciones previas ($417,000 Kellogg y PPD–PNUD) están documentadas; el financiamiento futuro sigue pendiente de adjudicación formal y los complementos ABP 2 están marcados como DEMO.
+                La solicitud FAA Subvención FAA (donante no divulgado — confidencial) ($11,204,600) y las donaciones previas ($417,000 Kellogg y PPD–PNUD) están documentadas; el financiamiento futuro sigue pendiente de adjudicación formal y los complementos ABP 2 están marcados como DEMO.
               </p>
             </div>
             <div className="bg-[#F5F2E8] border border-[#D8D3C4] rounded p-3">

@@ -10,7 +10,7 @@ const GLOSSARY: { term: string; plain: string }[] = [
   { term: 'POA', plain: 'El plan de trabajo de cada año: qué se hace, quién lo hace y en qué mes. Hay un plan para el Año 1, otro para el Año 2 y otro para el Año 3.' },
   { term: 'RACI', plain: 'Una tabla que dice, para cada tarea, quién la hace, quién la aprueba, a quién se le pregunta y a quién se le avisa. Así nadie se confunde.' },
   { term: 'BCP', plain: 'El plan para seguir trabajando aunque pase una crisis: qué se protege primero y quién decide.' },
-  { term: 'FAA', plain: 'La propuesta de fondos presentada a USAID / FHI 360, que hoy está en estatus solicitado.' },
+  { term: 'FAA', plain: 'La propuesta de fondos presentada a Subvención FAA (donante no divulgado — confidencial), que hoy está en estatus solicitado.' },
   { term: 'SEFADER', plain: 'La Secretaría de Fomento Agroalimentario y Desarrollo Rural de Oaxaca, contraparte estatal del proyecto.' },
 ];
 

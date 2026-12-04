@@ -130,7 +130,7 @@ const InstitutionalContext = createContext<InstitutionalContextValue | null>(nul
 
 function buildDefaultState(): PersistedData {
   return {
-    budgetMode: 'declarado_7_25m',
+    budgetMode: 'propuesta_faa_11_2m',
     deliverables: ABP1_DELIVERABLES,
     solutionTree: ABP2_SOLUTION_TREE,
     prioritization: ABP2_PRIORITIZATION_MATRIX,
@@ -202,28 +202,28 @@ export const InstitutionalProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const year1BudgetMxn =
     state.budgetMode === 'propuesta_faa_11_2m'
-      ? 5602300
+      ? 6219138
       : state.budgetMode === 'declarado_7_25m'
       ? 7250000
       : year1ItemsSum;
   const year2BudgetMxn = useMemo(
     () =>
       state.budgetMode === 'propuesta_faa_11_2m'
-        ? 5602300
+        ? 4985462
         : state.budgetItems.filter((b) => b.year === 2).reduce((s, b) => s + b.amountMxn, 0),
     [state.budgetItems, state.budgetMode]
   );
   const year3BudgetMxn = useMemo(
     () =>
       state.budgetMode === 'propuesta_faa_11_2m'
-        ? 0
+        ? 973500 // 2029 estimado, no aprobado
         : state.budgetItems.filter((b) => b.year === 3).reduce((s, b) => s + b.amountMxn, 0),
     [state.budgetItems, state.budgetMode]
   );
 
   const totalBudgetMxn =
     state.budgetMode === 'propuesta_faa_11_2m'
-      ? 11204600
+      ? 12178100
       : year1BudgetMxn + year2BudgetMxn + year3BudgetMxn;
 
   const confirmedFundingMxn = useMemo(

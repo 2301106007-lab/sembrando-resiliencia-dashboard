@@ -29,7 +29,6 @@ export const BudgetFundingView: React.FC = () => {
     receivedFundingMxn,
     executedFundingMxn,
     requestedFundingMxn,
-    potentialFundingMxn,
     financialGapMxn,
     openProvenance,
     openStressTest,
@@ -202,7 +201,7 @@ export const BudgetFundingView: React.FC = () => {
       </div>
 
       {/* KPIs Financieros estrictamente diferenciados */}
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         {[
           {
             label: 'Presupuesto Activo',
@@ -220,16 +219,10 @@ export const BudgetFundingView: React.FC = () => {
             color: confirmedFundingMxn === 0 ? 'text-[#C94C4C]' : 'text-[#2E6B45]',
           },
           {
-            label: 'Solicitado (Subvención FAA (donante no divulgado — confidencial))',
-            val: `MXN $${(requestedFundingMxn / 1e6).toFixed(2)}M`,
-            sub: 'Propuesta FAA (17 nov 2026)',
+            label: 'Confirmado (Subvención FAA (donante no divulgado — confidencial))',
+            val: `MXN $${confirmedFundingMxn.toLocaleString('es-MX')}`,
+            sub: 'Propuesta FAA aprobada (17 nov 2026)',
             color: 'text-[#2E6B45]',
-          },
-          {
-            label: 'Potencial Complementario',
-            val: `MXN $${((potentialFundingMxn - requestedFundingMxn) / 1e6).toFixed(2)}M`,
-            sub: 'Pipeline demostrativo ABP 2',
-            color: 'text-[#9C6114]',
           },
           {
             label: 'Previo Ejercido / Caja',

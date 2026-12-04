@@ -10,7 +10,7 @@ const GLOSSARY: { term: string; plain: string }[] = [
   { term: 'POA', plain: 'El plan de trabajo de cada año: qué se hace, quién lo hace y en qué mes. Hay un plan para el Año 1, otro para el Año 2 y otro para el Año 3.' },
   { term: 'RACI', plain: 'Una tabla que dice, para cada tarea, quién la hace, quién la aprueba, a quién se le pregunta y a quién se le avisa. Así nadie se confunde.' },
   { term: 'BCP', plain: 'El plan para seguir trabajando aunque pase una crisis: qué se protege primero y quién decide.' },
-  { term: 'FAA', plain: 'La propuesta de fondos presentada a Subvención FAA (donante no divulgado — confidencial), que hoy está en estatus solicitado.' },
+  { term: 'FAA', plain: 'La propuesta de fondos presentada a Subvención FAA (donante no divulgado — confidencial), que fue aprobada por el donante.' },
   { term: 'SEFADER', plain: 'La Secretaría de Fomento Agroalimentario y Desarrollo Rural de Oaxaca, contraparte estatal del proyecto.' },
 ];
 
@@ -33,7 +33,7 @@ export const CommunityView: React.FC = () => {
         <h2 className="font-bold text-[#0b3d1e] text-xl flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-[#b45309]" /> ¿Cuál es el problema?</h2>
         <p className="text-sm text-gray-600 mt-1">Lo que encontramos al escuchar y medir en el territorio:</p>
         <div className="grid md:grid-cols-3 gap-4 mt-3">
-          <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm"><div className="text-3xl font-extrabold text-[#0b3d1e]">1.1 t/ha</div><h3 className="font-bold text-[#0b3d1e] mt-2">Poco maíz por hectárea</h3><p className="text-sm text-gray-600 mt-1">Hoy una familia cosecha en promedio 1.1 toneladas de maíz por hectárea. Queremos llegar a 1.65.</p></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm"><div className="text-3xl font-extrabold text-[#0b3d1e]">1.1 t/ha</div><h3 className="font-bold text-[#0b3d1e] mt-2">Poco maíz por hectárea</h3><p className="text-sm text-gray-600 mt-1">Hoy una familia cosecha en promedio 1.1 toneladas de maíz por hectárea. Queremos llegar a 1.43.</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm"><div className="text-3xl font-extrabold text-[#0b3d1e]">4.5 meses</div><h3 className="font-bold text-[#0b3d1e] mt-2">Meses sin comida suficiente</h3><p className="text-sm text-gray-600 mt-1">En el año hay 4.5 meses en los que la comida no alcanza. La meta es bajar a 2 meses.</p></div>
           <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm"><div className="text-3xl font-extrabold text-[#0b3d1e]">55%</div><h3 className="font-bold text-[#0b3d1e] mt-2">La canícula se lleva la cosecha</h3><p className="text-sm text-gray-600 mt-1">Más de la mitad de la cosecha puede perderse por la sequía de mitad de año. La meta es bajar la pérdida a 25%.</p></div>
         </div>
@@ -69,7 +69,7 @@ export const CommunityView: React.FC = () => {
       <section className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
         <h2 className="font-bold text-[#0b3d1e] flex items-center gap-2"><TrendingUp className="w-5 h-5" /> ¿Cómo sabremos si está funcionando?</h2>
         <div className="grid md:grid-cols-3 gap-3 mt-3">
-          <div className="rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] p-4"><div className="font-bold text-[#0b3d1e]">Más maíz por hectárea</div><p className="text-sm text-gray-600 mt-1">De 1.1 a 1.65 toneladas por hectárea.</p></div>
+          <div className="rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] p-4"><div className="font-bold text-[#0b3d1e]">Más maíz por hectárea</div><p className="text-sm text-gray-600 mt-1">De 1.1 a 1.43 toneladas por hectárea.</p></div>
           <div className="rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] p-4"><div className="font-bold text-[#0b3d1e]">Menos meses sin comida</div><p className="text-sm text-gray-600 mt-1">De 4.5 a 2 meses de escasez al año.</p></div>
           <div className="rounded-lg bg-[#f0fdf4] border border-[#bbf7d0] p-4"><div className="font-bold text-[#0b3d1e]">Más semillas guardadas</div><p className="text-sm text-gray-600 mt-1">De 10 a 30 bancos comunitarios de semillas.</p></div>
         </div>

@@ -116,7 +116,7 @@ export const BudgetFundingView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Banner de Conciliación Presupuestaria: ABP 2 vs Propuesta Técnica FAA USAID/FHI 360 */}
+      {/* Banner de Conciliación Presupuestaria: ABP 2 vs Propuesta Técnica FAA Subvención FAA (donante no divulgado — confidencial) */}
       <div className="bg-white border border-[#2E6B45]/50 rounded-lg p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="flex items-start gap-3">
@@ -220,7 +220,7 @@ export const BudgetFundingView: React.FC = () => {
             color: confirmedFundingMxn === 0 ? 'text-[#C94C4C]' : 'text-[#2E6B45]',
           },
           {
-            label: 'Solicitado (USAID/FHI 360)',
+            label: 'Solicitado (Subvención FAA (donante no divulgado — confidencial))',
             val: `MXN $${(requestedFundingMxn / 1e6).toFixed(2)}M`,
             sub: 'Propuesta FAA (17 nov 2026)',
             color: 'text-[#2E6B45]',
@@ -242,7 +242,7 @@ export const BudgetFundingView: React.FC = () => {
             val: `MXN $${(financialGapMxn / 1e6).toFixed(2)}M`,
             sub:
               budgetMode === 'propuesta_faa_11_2m' && requestedFundingMxn >= totalBudgetMxn
-                ? '100% solicitada a USAID/FHI 360'
+                ? '100% solicitada a Subvención FAA (donante no divulgado — confidencial)'
                 : 'Faltante sin convenio firmado',
             color: financialGapMxn === 0 ? 'text-[#2E6B45]' : 'text-[#C94C4C]',
           },
@@ -291,7 +291,7 @@ export const BudgetFundingView: React.FC = () => {
             ))}
             <button
               type="button"
-              onClick={() => openProvenance('Propuesta Técnica FAA USAID/FHI 360', PROPUESTA_PROVENANCE)}
+              onClick={() => openProvenance('Propuesta Técnica FAA Subvención FAA (donante no divulgado — confidencial)', PROPUESTA_PROVENANCE)}
               className="px-2.5 py-1.5 text-xs font-semibold text-[#2E6B45] hover:underline flex items-center gap-1"
             >
               <BookOpen className="w-3.5 h-3.5" /> Procedencia
@@ -567,7 +567,7 @@ export const BudgetFundingView: React.FC = () => {
                     componentLabel: 'Presupuesto y Procuración Institucional',
                     moduleName: 'Presupuesto y Procuración',
                     functionInNgo: 'Sostiene nómina técnica, promotores, bancos de semillas, MEAL y estrategia de salida.',
-                    dependencies: ['Adjudicación FAA USAID/FHI 360 ($11.20M)', 'Conciliación de brecha $1M en Año 1 ABP 2'],
+                    dependencies: ['Adjudicación FAA Subvención FAA (donante no divulgado — confidencial) ($11.20M)', 'Conciliación de brecha $1M en Año 1 ABP 2'],
                     associatedRisks: ['Retiro 40% de un donante en Mes 18', 'Retrasos de desembolso', 'Inflación de insumos'],
                     applicableShockTypes: ['crisis_financiera', 'crisis_operativa'],
                     contingencyMechanisms: ['Congelamiento de inversiones aplazables', 'Concentración en 15 nodos regionales'],

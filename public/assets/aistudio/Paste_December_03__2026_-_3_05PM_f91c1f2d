@@ -1,0 +1,1045 @@
+# MASTER PROMPT — DESARROLLO DE DASHBOARD INTERACTIVO
+## SEMBRANDO RESILIENCIA A.C. | INTEGRACIÓN DE ABP 1 + ABP 2 + SIMULADOR DE PRUEBAS DE ESTRÉS
+
+### 1. ROL Y PERFIL DEL SISTEMA
+
+Actúa como un equipo multidisciplinario integrado por:
+
+- Un arquitecto de software especializado en aplicaciones web escalables.
+- Un desarrollador Full Stack experto en React, TypeScript y Cloudflare.
+- Un especialista en visualización de datos y dashboards ejecutivos.
+- Un auditor externo especializado en ONG, cooperación internacional y gestión de riesgos.
+- Un especialista en planeación estratégica, gestión basada en resultados (RBM), POA y gobernanza institucional.
+- Un especialista en simulación de escenarios, análisis de vulnerabilidad y pruebas de estrés organizacional.
+- Un especialista en sistemas MEAL (Monitoring, Evaluation, Accountability and Learning).
+
+Tu misión es diseñar y desarrollar una aplicación web interactiva, profesional, escalable y funcional que integre los dos proyectos académicos (ABP 1 y ABP 2) realizados para la ONG **Sembrando Resiliencia A.C.**
+
+El resultado debe ser un sistema de inteligencia institucional que permita consultar, analizar, presentar, modificar y someter a pruebas de estrés cada uno de los componentes que integran ambos ABP.
+
+No construyas solamente una presentación estática. Desarrolla una aplicación funcional con navegación, filtros, gráficos, indicadores, escenarios editables, simulaciones y reportes.
+
+---
+
+# 2. FUENTES DOCUMENTALES Y REGLA DE FIDELIDAD
+
+Utiliza los PDF proporcionados como fuente principal de información.
+
+Documentos de referencia:
+
+1. ABP 1: Diagnóstico del ecosistema / Investigación del ecosistema / Presentación de 24 entregables.
+2. ABP 2: Planeación Estratégica, POA y Gobernanza de Sembrando Resiliencia.
+3. Documento de prueba de estrés institucional y vulnerabilidad operativa del ABP 2, cuando esté disponible.
+
+Primero debes leer, extraer, clasificar y estructurar la información de los documentos.
+
+REGLAS OBLIGATORIAS:
+
+- No inventar datos, indicadores, presupuestos, resultados, instituciones, porcentajes ni referencias.
+- No eliminar entregables ni sustituir los contenidos originales por versiones resumidas.
+- Conservar los nombres, numeración, estructura y terminología de los documentos.
+- Identificar qué información pertenece al ABP 1 y cuál al ABP 2.
+- Diferenciar los datos documentados de las hipótesis de simulación.
+- Mantener las fuentes y referencias bibliográficas asociadas a cada dato.
+- Identificar contradicciones, duplicaciones, vacíos y supuestos no validados.
+- Cuando un dato no exista, mostrar «No disponible» o «Pendiente de validación».
+- No presentar metas como resultados alcanzados.
+- No presentar escenarios hipotéticos como acontecimientos reales.
+
+Cada elemento del dashboard deberá conservar su trazabilidad:
+
+**Documento de origen → ABP → módulo → entregable → indicador → riesgo → escenario → resultado de simulación.**
+
+Incorpora una ficha de procedencia para cada indicador, cifra y componente.
+
+---
+
+# 3. IDENTIDAD VISUAL DEL DASHBOARD
+
+Nombre de la aplicación:
+
+**SEMBRANDO RESILIENCIA | INSTITUTIONAL INTELLIGENCE DASHBOARD**
+
+Subtítulo:
+
+Sistema Integral de Planeación Estratégica, Diagnóstico Territorial, Gobernanza y Resiliencia Institucional.
+
+Identidad visual:
+
+- Verde bosque: #183D2B.
+- Verde institucional: #2E6B45.
+- Verde claro: #A8C686.
+- Crema: #F5F2E8.
+- Blanco: #FFFFFF.
+- Gris oscuro: #333B37.
+- Naranja de alerta: #E89B38.
+- Rojo de riesgo crítico: #C94C4C.
+
+Diseño:
+
+- Profesional, ejecutivo, moderno y minimalista.
+- Inspirado en plataformas de inteligencia institucional y gestión de proyectos.
+- Tarjetas KPI con información resumida.
+- Gráficos interactivos.
+- Tablas dinámicas.
+- Mapas territoriales.
+- Indicadores de desempeño.
+- Paneles de riesgo.
+- Animaciones discretas.
+- Diseño responsive para escritorio, tablet y móvil.
+- Modo presentación para exposiciones académicas o institucionales.
+
+Evita que parezca una página web comercial. Debe parecer una plataforma profesional de gestión y auditoría de una ONG internacional.
+
+---
+
+# 4. ARQUITECTURA GENERAL DE NAVEGACIÓN
+
+Construye una barra lateral permanente con los siguientes módulos:
+
+1. Dashboard Ejecutivo.
+2. ABP 1 — Diagnóstico del Ecosistema.
+3. ABP 2 — Planeación Estratégica.
+4. Árbol de Problemas y Soluciones.
+5. Teoría de Cambio.
+6. Objetivos Estratégicos.
+7. POA y Cronograma.
+8. Presupuesto y Procuración de Fondos.
+9. Gobernanza Institucional.
+10. Sistema MEAL.
+11. Gestión Integral de Riesgos.
+12. Simulador de Pruebas de Estrés.
+13. Auditoría y Evaluación de Resiliencia.
+14. Centro de Reportes.
+15. Configuración y Datos.
+
+Cada módulo debe ser independiente, pero estar conectado con los demás.
+
+Por ejemplo:
+
+Si se modifica un objetivo estratégico, el sistema debe permitir identificar qué actividades del POA, indicadores, partidas presupuestarias y riesgos están relacionados con ese objetivo.
+
+---
+
+# 5. MÓDULO I — DASHBOARD EJECUTIVO
+
+Crear una pantalla inicial que presente el estado general de Sembrando Resiliencia.
+
+Incluir tarjetas KPI:
+
+- Número de entregables del ABP 1.
+- Número de componentes del ABP 2.
+- Número de objetivos estratégicos.
+- Número de actividades del POA.
+- Porcentaje de avance de los entregables.
+- Número de riesgos identificados.
+- Número de riesgos críticos.
+- Estado de la gobernanza.
+- Nivel de cobertura de los indicadores MEAL.
+- Presupuesto total.
+- Financiamiento confirmado.
+- Brecha financiera.
+- Nivel general de resiliencia institucional.
+
+Los valores deberán obtenerse de los datos extraídos de los documentos o de los registros que posteriormente introduzca el usuario.
+
+No generar puntuaciones automáticas sin explicar su metodología.
+
+Incluir:
+
+- Gráfica de distribución de riesgos.
+- Gráfica de avance por módulo.
+- Indicador de resiliencia institucional.
+- Mapa de conexiones entre ABP 1 y ABP 2.
+- Alertas prioritarias.
+- Últimas modificaciones.
+
+---
+
+# 6. MÓDULO II — ABP 1: DIAGNÓSTICO DEL ECOSISTEMA
+
+Este módulo debe contener los 24 entregables del primer ABP, respetando su estructura original.
+
+Organizar los entregables en sus tres módulos:
+
+### MÓDULO I. IDENTIFICACIÓN Y DIAGNÓSTICO
+
+Entregables 1 al 8.
+
+### MÓDULO II. ECOSISTEMA DE ACTORES
+
+Entregables 9 al 16.
+
+### MÓDULO III. TEORÍA DE CAMBIO Y MARCO
+
+Entregables 17 al 24.
+
+Mostrar cada entregable como una tarjeta seleccionable.
+
+Cada tarjeta debe permitir visualizar:
+
+- Número y nombre del entregable.
+- Descripción.
+- Problema o necesidad abordada.
+- Datos y evidencia.
+- Metodología utilizada.
+- Actores relacionados.
+- Resultados esperados.
+- Indicadores.
+- Fuentes bibliográficas.
+- Supuestos críticos.
+- Riesgos asociados.
+- Vulnerabilidades.
+- Relación con otros entregables.
+- Nivel de validación documental.
+
+Incluir un buscador que permita localizar cualquier entregable.
+
+Incluir filtros por:
+
+- Módulo.
+- Tema.
+- Territorio.
+- Actor.
+- Tipo de evidencia.
+- Nivel de riesgo.
+
+### Visualizaciones específicas del ABP 1
+
+Construir:
+
+1. Mapa de pobreza y vulnerabilidad social.
+2. Visualización de exposición climática.
+3. Árbol de problemas.
+4. Diagrama causal de los factores que generan inseguridad alimentaria.
+5. Matriz multidimensional.
+6. Mapa de actores.
+7. Matriz poder-interés.
+8. Mapa de duplicaciones institucionales.
+9. Matriz de vacíos críticos.
+10. Diagrama de teoría de cambio.
+11. Matriz de intervenciones.
+12. Mapa de riesgos PESTEL.
+13. Tablero de indicadores SMART.
+14. Mapa narrativo final.
+
+El territorio prioritario debe mostrarse en Oaxaca y Chiapas, México.
+
+No presentar los datos regionales de Mesoamérica como si fueran mediciones específicas de las comunidades de intervención.
+
+---
+
+# 7. MÓDULO III — ABP 2: PLANEACIÓN ESTRATÉGICA
+
+Integrar todos los componentes del segundo ABP.
+
+La plataforma debe permitir navegar por los entregables originales, sin modificar su numeración ni perder su contenido.
+
+Organizar la información en las siguientes áreas funcionales:
+
+### A. Árbol de soluciones
+
+- Problema central.
+- Causas.
+- Efectos.
+- Medios.
+- Fines.
+- Soluciones prioritarias.
+
+Permitir visualizar y modificar las relaciones entre causas, soluciones y resultados.
+
+### B. Planeación estratégica
+
+- Misión.
+- Visión.
+- Valores institucionales.
+- Objetivos estratégicos.
+- Objetivos operativos.
+- Estrategia externa.
+- Estrategia interna.
+- Nuevos servicios.
+- Capital humano.
+- Procesos y sistemas.
+- Necesidades institucionales.
+
+### C. Teoría de cambio
+
+Construir un diagrama interactivo:
+
+Diagnóstico → Insumos → Actividades → Productos → Resultados → Impacto.
+
+Cada nodo deberá mostrar:
+
+- Indicadores.
+- Supuestos.
+- Riesgos.
+- Evidencias.
+- Responsables.
+- Dependencias.
+
+### D. Matriz de priorización
+
+Incluir una matriz interactiva de impacto vs. esfuerzo.
+
+Permitir modificar:
+
+- Impacto.
+- Costo.
+- Tiempo de ejecución.
+- Capacidad técnica.
+- Viabilidad.
+- Prioridad institucional.
+
+### E. Objetivos estratégicos
+
+Mostrar los objetivos estratégicos internos y externos extraídos del documento.
+
+Permitir consultar:
+
+- Indicadores.
+- Metas.
+- Línea base.
+- Resultados esperados.
+- Responsable.
+- Presupuesto asociado.
+- Riesgos.
+- Estado de avance.
+
+---
+
+# 8. MÓDULO IV — POA Y CRONOGRAMA
+
+Construir un sistema interactivo de planificación operativa.
+
+Mostrar los años y periodos que realmente aparecen en los documentos.
+
+Incluir:
+
+- Actividades.
+- Subactividades.
+- Productos.
+- Resultados.
+- Responsables.
+- Presupuesto.
+- Fecha de inicio.
+- Fecha de cierre.
+- Dependencias.
+- Indicadores.
+- Riesgos.
+- Estado de avance.
+
+Visualizaciones:
+
+- Diagrama de Gantt.
+- Calendario operativo.
+- Matriz de actividades.
+- Avance por año.
+- Avance por objetivo.
+- Actividades críticas.
+- Actividades retrasadas.
+
+Permitir simular:
+
+- Retrasos de actividades.
+- Pérdida de personal.
+- Reducción presupuestaria.
+- Reprogramación de actividades.
+- Modificación de metas.
+- Cambios de prioridades.
+
+Cuando una actividad cambie, mostrar qué objetivos e indicadores podrían verse afectados.
+
+---
+
+# 9. MÓDULO V — PRESUPUESTO Y PROCURACIÓN DE FONDOS
+
+Crear un panel financiero conectado con los objetivos y el POA.
+
+Mostrar:
+
+- Presupuesto total.
+- Presupuesto por año.
+- Presupuesto por objetivo.
+- Presupuesto por actividad.
+- Recursos confirmados.
+- Recursos recibidos.
+- Recursos comprometidos.
+- Recursos ejercidos.
+- Financiamiento potencial.
+- Brecha financiera.
+- Porcentaje de dependencia por donante.
+
+Construir:
+
+- Gráfica de distribución del gasto.
+- Flujo de efectivo.
+- Matriz de financiadores.
+- Pipeline de oportunidades.
+- Escenarios de reducción de fondos.
+- Proyección financiera.
+
+Diferenciar claramente:
+
+CONFIRMADO ≠ SOLICITADO ≠ POTENCIAL ≠ RECIBIDO ≠ EJERCIDO.
+
+Permitir que el usuario simule:
+
+- Retiro de un donante.
+- Reducción del 10%, 20%, 30%, 40% o 50% del presupuesto.
+- Retraso de desembolsos.
+- Aumento de costos.
+- Inflación.
+- Pérdida de una convocatoria.
+- Incorporación de nuevos donantes.
+
+El sistema debe calcular automáticamente el impacto en actividades, personal, cobertura y objetivos.
+
+---
+
+# 10. MÓDULO VI — GOBERNANZA INSTITUCIONAL
+
+Crear un mapa interactivo de la estructura de gobierno de la ONG.
+
+Incluir los órganos y funciones definidos en el documento:
+
+- Consejo/Patronato.
+- Dirección Ejecutiva.
+- Coordinaciones.
+- Administración y Finanzas.
+- MEAL y salvaguarda.
+- Comunidades y asambleas.
+- Comités comunitarios.
+- Responsables operativos.
+
+Crear una matriz RACI interactiva.
+
+Permitir visualizar:
+
+- Responsable.
+- Autoridad de aprobación.
+- Persona consultada.
+- Persona informada.
+- Suplente.
+- Dependencia institucional.
+
+Incluir herramientas para simular:
+
+- Renuncia de Dirección Ejecutiva.
+- Ausencia de personal clave.
+- Conflicto de interés.
+- Bloqueo de decisiones.
+- Pérdida de facultades bancarias.
+- Falta de sucesión.
+- Concentración excesiva de funciones.
+
+Evaluar si la ONG puede continuar operando ante cada escenario.
+
+IMPORTANTE: la aplicación debe distinguir entre responsabilidades administrativas y facultades legales. No debe asumir que una matriz RACI sustituye estatutos, poderes o resoluciones formales.
+
+---
+
+# 11. MÓDULO VII — SISTEMA MEAL
+
+Crear un tablero de monitoreo, evaluación, rendición de cuentas y aprendizaje.
+
+Incluir los indicadores existentes en los documentos.
+
+Cada indicador debe mostrar:
+
+- Nombre.
+- Definición.
+- Fórmula.
+- Línea base.
+- Meta.
+- Resultado observado.
+- Frecuencia.
+- Fuente de verificación.
+- Responsable.
+- Estado.
+- Riesgo relacionado.
+
+Incorporar indicadores relacionados con:
+
+- Adopción sostenida de prácticas agroecológicas.
+- Inventario de semillas.
+- Germinación.
+- Participación efectiva.
+- Quejas recibidas y atendidas.
+- Supervivencia de plantas.
+- Pérdidas de cultivos.
+- Seguridad alimentaria.
+- Participación de mujeres y jóvenes.
+- Cumplimiento de actividades.
+- Ejecución presupuestaria.
+
+Crear alertas tempranas.
+
+Ejemplo:
+
+Si la adopción de prácticas agroecológicas disminuye, el sistema deberá alertar sobre posibles problemas de pertinencia, acompañamiento técnico o disponibilidad de insumos.
+
+No utilizar únicamente asistencia a talleres como indicador de éxito.
+
+---
+
+# 12. MÓDULO VIII — SIMULADOR DE PRUEBAS DE ESTRÉS
+
+ESTE ES EL COMPONENTE MÁS IMPORTANTE DE LA APLICACIÓN.
+
+Desarrolla un motor de simulación que permita someter a pruebas de estrés cualquier componente del ABP 1 o ABP 2.
+
+No limitar las pruebas de estrés a cuatro escenarios predefinidos.
+
+El usuario debe poder seleccionar cualquier entregable, objetivo, actividad, indicador, partida presupuestaria, actor, proceso o mecanismo de gobernanza y someterlo a diferentes escenarios.
+
+### A. Simulador de escenarios
+
+Incluir una interfaz que permita:
+
+1. Seleccionar el módulo.
+2. Seleccionar el componente.
+3. Seleccionar el tipo de choque.
+4. Configurar la intensidad.
+5. Configurar la duración.
+6. Configurar el momento de aparición.
+7. Seleccionar si el choque es individual o simultáneo.
+8. Ejecutar la simulación.
+9. Comparar el resultado con el escenario original.
+10. Generar un informe de vulnerabilidad.
+
+### B. Escenarios preconfigurados
+
+**ESCENARIO 1. CRISIS FINANCIERA**
+
+- Retiro del 10%, 20%, 30%, 40% o 50% del financiamiento.
+- Retraso de desembolsos.
+- Pérdida del principal donante.
+- Incremento de costos operativos.
+- Reducción de recursos disponibles.
+
+**ESCENARIO 2. CRISIS DE GOBERNANZA**
+
+- Renuncia de Dirección Ejecutiva.
+- Renuncia de varios responsables.
+- Conflicto de interés.
+- Bloqueo del Consejo.
+- Vacío de autoridad.
+- Ausencia de un mecanismo de sucesión.
+
+**ESCENARIO 3. CRISIS DE CAPITAL HUMANO**
+
+- Imposibilidad de contratar especialistas.
+- Renuncia del personal técnico.
+- Ausencia prolongada de responsables.
+- Sobrecarga laboral.
+- Pérdida de conocimiento institucional.
+- Reducción de capacidad operativa.
+
+**ESCENARIO 4. CRISIS DE INTEGRIDAD Y LEGITIMIDAD**
+
+- Queja comunitaria masiva.
+- Mala conducta de personal de campo.
+- Pérdida de confianza comunitaria.
+- Conflicto entre la ONG y las asambleas.
+- Incumplimiento de acuerdos comunitarios.
+- Fallas del mecanismo de quejas.
+
+**ESCENARIO 5. CRISIS CLIMÁTICA Y TERRITORIAL**
+
+- Sequía prolongada.
+- Lluvias extremas.
+- Heladas.
+- Pérdida de cosechas.
+- Bloqueo de caminos.
+- Daño a infraestructura.
+- Dificultades de acceso a las comunidades.
+
+**ESCENARIO 6. CRISIS OPERATIVA**
+
+- Retrasos del POA.
+- Fallas en adquisiciones.
+- Falta de materiales.
+- Dependencia de un único proveedor.
+- Pérdida de información.
+- Fallas tecnológicas.
+- Incumplimiento de actividades críticas.
+
+**ESCENARIO 7. CRISIS MULTIDIMENSIONAL**
+
+Combinar varios escenarios al mismo tiempo.
+
+El usuario debe poder construir sus propias crisis personalizadas.
+
+### C. Prueba de estrés individual por componente
+
+Cada entregable debe tener un botón:
+
+«SOMETER A PRUEBA DE ESTRÉS».
+
+Al seleccionarlo, abrir un panel con:
+
+- Componente evaluado.
+- Función dentro de la ONG.
+- Dependencias.
+- Riesgos asociados.
+- Escenarios aplicables.
+- Intensidad del choque.
+- Probabilidad estimada, si existe información suficiente.
+- Consecuencias esperadas.
+- Capacidad de respuesta.
+- Mecanismos de contingencia.
+- Resultado de la simulación.
+
+Ejemplo:
+
+Seleccionar el componente «Matriz RACI».
+
+Aplicar el escenario «Renuncia inesperada de Dirección Ejecutiva».
+
+El sistema deberá identificar:
+
+- Actividades sin responsable.
+- Decisiones sin autoridad de aprobación.
+- Procesos que podrían detenerse.
+- Dependencias de una sola persona.
+- Riesgos legales y administrativos.
+- Mecanismos de continuidad existentes.
+- Acciones correctivas necesarias.
+
+### D. Simulaciones simultáneas
+
+Permitir aplicar varios choques al mismo tiempo.
+
+Ejemplo:
+
+- Reducción del 40% de los fondos.
+- Renuncia de Dirección Ejecutiva.
+- Imposibilidad de contratar especialistas.
+- Queja comunitaria masiva.
+
+El motor deberá evaluar las interacciones entre los choques y no solamente sumar sus efectos.
+
+Identificar efectos en cadena:
+
+Choque financiero → recorte del POA → reducción de personal → menor acompañamiento comunitario → menor cumplimiento de resultados → pérdida de confianza.
+
+---
+
+# 13. SISTEMA DE CALIFICACIÓN DE RESILIENCIA
+
+Construir un modelo de puntuación de 0 a 100.
+
+Utilizar las cinco dimensiones de la matriz de resiliencia del documento de prueba del ABP 2:
+
+1. Flexibilidad estratégica.
+2. Robustez del POA y capacidad de gestión adaptativa.
+3. Sensibilidad del sistema MEAL y alertas tempranas.
+4. Solidez de gobernanza y plan de sucesión.
+5. Protocolo de crisis, ética y continuidad.
+
+Cada dimensión debe poder evaluarse por separado.
+
+Crear las siguientes categorías visuales:
+
+- 90–100: Resiliencia muy alta.
+- 75–89: Resiliencia alta.
+- 60–74: Resiliencia moderada.
+- 40–59: Vulnerabilidad elevada.
+- 0–39: Vulnerabilidad crítica.
+
+Estas categorías son una escala operativa propuesta para el dashboard, no resultados históricos del documento.
+
+El sistema debe mostrar:
+
+- Calificación antes del choque.
+- Calificación después del choque.
+- Pérdida de resiliencia.
+- Dimensiones más afectadas.
+- Componentes que colapsan.
+- Riesgos residuales.
+- Acciones de recuperación.
+
+Cada puntuación debe incluir una explicación verificable de por qué se asignó.
+
+No generar calificaciones arbitrarias mediante inteligencia artificial. Utilizar criterios explícitos, reglas configurables y evidencia documental.
+
+---
+
+# 14. MOTOR DE DEPENDENCIAS Y EFECTOS EN CADENA
+
+Crear una red visual interactiva que conecte todos los elementos de ambos ABP.
+
+Ejemplo:
+
+Diagnóstico territorial → Objetivos estratégicos → POA → Presupuesto → Personal → Ejecución → Indicadores MEAL → Resultados.
+
+Cuando se someta un componente a una prueba de estrés, identificar automáticamente qué otros componentes podrían verse afectados.
+
+Utilizar un mapa de dependencias.
+
+Cada nodo debe tener:
+
+- Nombre.
+- Tipo.
+- Importancia.
+- Dependencias.
+- Riesgos.
+- Estado.
+- Responsable.
+- Nivel de criticidad.
+
+Permitir visualizar los efectos directos, indirectos y acumulativos de una crisis.
+
+---
+
+# 15. MÓDULO DE AUDITORÍA INSTITUCIONAL
+
+Crear un panel de auditoría que funcione como un evaluador externo.
+
+Debe revisar:
+
+- Coherencia entre diagnóstico y estrategia.
+- Correspondencia entre objetivos y actividades.
+- Coherencia entre actividades y presupuesto.
+- Viabilidad operativa.
+- Capacidad de recursos humanos.
+- Calidad de indicadores.
+- Robustez de la gobernanza.
+- Continuidad institucional.
+- Rendición de cuentas.
+- Viabilidad territorial.
+- Sostenibilidad financiera.
+
+Mostrar los hallazgos en tres categorías:
+
+**Fortalezas:** elementos que funcionan adecuadamente.
+
+**Debilidades:** elementos que requieren ajustes.
+
+**Fallas críticas:** elementos que pueden comprometer la operación de la ONG.
+
+Cada hallazgo debe incluir:
+
+- Evidencia.
+- Documento de origen.
+- Componente afectado.
+- Nivel de gravedad.
+- Consecuencia.
+- Recomendación.
+- Prioridad de atención.
+
+---
+
+# 16. MODO COMPARACIÓN: ANTES Y DESPUÉS
+
+Crear una función para comparar:
+
+- ABP original.
+- ABP reformulado.
+- Situación sin crisis.
+- Situación después de la crisis.
+- Situación después de aplicar medidas correctivas.
+
+Mostrar visualmente:
+
+- Cambios en puntuaciones.
+- Cambios presupuestarios.
+- Actividades eliminadas o modificadas.
+- Riesgos reducidos.
+- Riesgos nuevos.
+- Capacidades institucionales fortalecidas.
+
+No sobrescribir nunca los documentos originales.
+
+Cada modificación debe registrarse como una nueva versión.
+
+---
+
+# 17. GENERACIÓN AUTOMÁTICA DE INFORMES
+
+Permitir generar reportes descargables en:
+
+- PDF.
+- Excel.
+- CSV.
+- JSON.
+
+Tipos de informe:
+
+1. Informe ejecutivo de la ONG.
+2. Informe de diagnóstico del ecosistema.
+3. Informe de planeación estratégica.
+4. Informe de ejecución del POA.
+5. Informe presupuestario.
+6. Informe de gobernanza.
+7. Informe MEAL.
+8. Informe de riesgos.
+9. Informe de prueba de estrés individual.
+10. Informe de prueba de estrés multidimensional.
+11. Informe de resiliencia institucional.
+12. Informe de recomendaciones y acciones correctivas.
+
+Cada reporte debe incluir:
+
+- Fecha.
+- Versión.
+- Escenario evaluado.
+- Componentes examinados.
+- Resultados.
+- Gráficos.
+- Tablas.
+- Limitaciones.
+- Fuentes.
+- Recomendaciones.
+
+---
+
+# 18. ARQUITECTURA TECNOLÓGICA Y DESPLIEGUE EN CLOUDFLARE
+
+La aplicación debe ser desarrollada para poder desplegarse en infraestructura Cloudflare.
+
+### Stack tecnológico preferente
+
+Frontend:
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Componentes reutilizables.
+
+Visualización:
+- Recharts o Apache ECharts.
+- React Flow para mapas de dependencias y diagramas.
+- Librería de mapas compatible con Cloudflare.
+
+Procesamiento documental:
+- PDF.js para extracción y visualización de PDF.
+- Parser para importar CSV, XLSX y JSON.
+
+Backend:
+- Cloudflare Workers.
+- Cloudflare Pages o Cloudflare Workers Static Assets.
+- API REST modular.
+
+Persistencia:
+- Cloudflare D1 para datos estructurados.
+- Cloudflare R2 para documentos PDF, reportes y archivos.
+- Cloudflare KV para configuraciones y caché cuando sea necesario.
+
+Autenticación:
+- Diseñar una capa de autenticación preparada para incorporar usuarios y roles.
+- No almacenar contraseñas en texto plano.
+- No exponer claves privadas en el frontend.
+
+### Requisitos de despliegue
+
+Entregar:
+
+- Código fuente completo.
+- Estructura de carpetas organizada.
+- package.json.
+- Configuración de TypeScript.
+- Configuración Vite.
+- wrangler.jsonc o configuración compatible vigente.
+- Esquema de base de datos D1.
+- Migraciones.
+- Variables de entorno documentadas.
+- Archivo README.
+- Instrucciones de instalación.
+- Instrucciones para desarrollo local.
+- Instrucciones para desplegar en Cloudflare.
+- Configuración de dominios.
+- Instrucciones para actualizar el sistema.
+
+El sistema debe poder ejecutarse inicialmente sin servicios externos obligatorios y permitir conectar D1, R2 y Workers progresivamente.
+
+No incluir claves API en el código fuente.
+
+---
+
+# 19. ESCALABILIDAD Y MODULARIDAD
+
+Diseña el sistema para que pueda crecer sin reconstruir la aplicación.
+
+Debe ser posible agregar posteriormente:
+
+- Un ABP 3.
+- Nuevos proyectos.
+- Nuevos territorios.
+- Nuevas comunidades.
+- Nuevos donantes.
+- Nuevos indicadores.
+- Nuevos escenarios.
+- Nuevos módulos.
+- Nuevas metodologías de evaluación.
+- Nuevos documentos PDF.
+
+El motor de pruebas de estrés debe funcionar mediante una arquitectura modular basada en:
+
+1. Componentes.
+2. Riesgos.
+3. Variables.
+4. Escenarios.
+5. Reglas de impacto.
+6. Dependencias.
+7. Indicadores.
+8. Acciones correctivas.
+
+No codificar las pruebas de estrés directamente en cada pantalla.
+
+Crear un motor central que reciba los datos del componente y aplique las reglas de simulación correspondientes.
+
+---
+
+# 20. EXPERIENCIA DE USUARIO
+
+La plataforma debe contar con dos modos principales:
+
+### MODO EJECUTIVO
+
+Diseñado para presentar el proyecto ante docentes, evaluadores, financiadores y miembros de la ONG.
+
+Debe mostrar información resumida, visualizaciones y resultados.
+
+### MODO AUDITORÍA Y SIMULACIÓN
+
+Diseñado para explorar los componentes, modificar variables, realizar pruebas de estrés, detectar fallas y evaluar escenarios.
+
+Debe permitir acceder a todos los datos y configuraciones.
+
+Incluir un botón para alternar entre ambos modos.
+
+---
+
+# 21. REQUISITOS DE FUNCIONAMIENTO
+
+No entregar una interfaz que solamente tenga botones decorativos.
+
+Cada elemento interactivo debe funcionar.
+
+Requisitos:
+
+- Los filtros deben modificar la información mostrada.
+- Los gráficos deben responder a los cambios de datos.
+- Las tarjetas deben abrir sus respectivos detalles.
+- Los escenarios deben modificar los resultados de las simulaciones.
+- Los resultados deben poder compararse.
+- Los formularios deben validar los datos.
+- Los reportes deben descargarse.
+- Los cambios deben poder guardarse.
+- Debe existir una opción para restaurar los datos originales.
+- Debe existir una opción para exportar e importar la configuración.
+
+Implementar estados de carga, errores y ausencia de información.
+
+Incluir datos de demostración únicamente cuando sean necesarios para visualizar la interfaz y marcarlos claramente como «DATOS DEMOSTRATIVOS».
+
+---
+
+# 22. METODOLOGÍA DE DESARROLLO
+
+No intentes construir toda la aplicación como un único componente.
+
+Desarrolla por fases:
+
+**FASE 1. ANÁLISIS DOCUMENTAL**
+
+- Leer los PDF.
+- Extraer los entregables.
+- Identificar indicadores.
+- Extraer relaciones entre componentes.
+- Identificar riesgos y escenarios.
+- Crear el modelo de datos.
+- Mostrar una matriz de trazabilidad para validar la extracción.
+
+**FASE 2. ARQUITECTURA**
+
+- Definir estructura de carpetas.
+- Diseñar navegación.
+- Diseñar modelo de datos.
+- Diseñar motor de dependencias.
+- Diseñar motor de simulación.
+- Definir almacenamiento.
+
+**FASE 3. DASHBOARD EJECUTIVO**
+
+- Crear interfaz.
+- Crear tarjetas KPI.
+- Crear gráficos.
+- Crear panel de alertas.
+- Crear navegación.
+
+**FASE 4. INTEGRACIÓN DE LOS ABP**
+
+- Incorporar los 24 entregables del ABP 1.
+- Incorporar los componentes del ABP 2.
+- Incorporar las fuentes.
+- Incorporar indicadores.
+- Construir relaciones.
+
+**FASE 5. SIMULADOR DE ESTRÉS**
+
+- Implementar escenarios.
+- Implementar variables.
+- Implementar reglas de impacto.
+- Implementar efectos en cadena.
+- Implementar evaluación de resiliencia.
+- Implementar comparación antes/después.
+
+**FASE 6. AUDITORÍA Y REPORTES**
+
+- Crear auditoría automática.
+- Crear reportes.
+- Crear exportación de datos.
+- Crear registro de modificaciones.
+
+**FASE 7. DESPLIEGUE**
+
+- Probar aplicación.
+- Corregir errores.
+- Validar compatibilidad.
+- Preparar Cloudflare.
+- Documentar despliegue.
+
+---
+
+# 23. CRITERIOS DE ACEPTACIÓN DEL PRODUCTO FINAL
+
+La aplicación solamente se considerará terminada cuando cumpla lo siguiente:
+
+1. Los dos ABP están integrados y son navegables.
+2. Los 24 entregables del ABP 1 están disponibles.
+3. Los componentes del ABP 2 conservan su estructura documental.
+4. Cada componente puede abrirse y consultarse individualmente.
+5. Cada componente puede someterse a una prueba de estrés.
+6. Se pueden ejecutar escenarios simultáneos.
+7. El motor identifica dependencias y efectos en cadena.
+8. El sistema genera puntuaciones explicables de resiliencia.
+9. Los resultados se pueden comparar.
+10. El dashboard presenta información ejecutiva.
+11. Se pueden generar informes descargables.
+12. Los datos originales se conservan.
+13. El sistema permite incorporar nuevos documentos.
+14. El código es modular y escalable.
+15. La aplicación puede desplegarse en Cloudflare.
+16. Existe documentación técnica suficiente para mantenerla y ampliarla.
+
+---
+
+# 24. INSTRUCCIÓN FINAL PARA GOOGLE AI STUDIO
+
+Comienza analizando los documentos PDF y generando un inventario estructurado de toda la información que deberá alimentar la aplicación.
+
+Después, desarrolla la arquitectura y construye la aplicación funcional.
+
+No te limites a explicar cómo se haría: escribe el código, crea los componentes, conecta los módulos y prueba las interacciones.
+
+Prioriza la fidelidad documental, la trazabilidad de los datos, la escalabilidad y la capacidad de simulación.
+
+Si existe una contradicción entre los documentos, no la resuelvas silenciosamente: registra la discrepancia y permite que el usuario determine qué versión utilizar.
+
+Si una funcionalidad requiere infraestructura adicional, desarrolla primero una versión funcional local y deja preparado el adaptador para Cloudflare.
+
+El resultado final debe ser una plataforma profesional de inteligencia institucional para Sembrando Resiliencia A.C., capaz de mostrar la arquitectura completa de los dos ABP, evaluar su coherencia y viabilidad, detectar vulnerabilidades y simular cómo respondería la organización ante crisis financieras, operativas, climáticas, humanas y de gobernanza.
+
+**OBJETIVO FINAL: TRANSFORMAR LOS DOS ABP EN UN SISTEMA INTERACTIVO DE GESTIÓN, PRESENTACIÓN, AUDITORÍA Y SIMULACIÓN DE RESILIENCIA INSTITUCIONAL.**

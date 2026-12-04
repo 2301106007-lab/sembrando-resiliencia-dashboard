@@ -1,0 +1,6 @@
+{
+  "name": "Sembrando Resiliencia | Institutional Intelligence Dashboard",
+  "description": "Sistema Integral de Planeación Estratégica, Diagnóstico Territorial, Gobernanza, MEAL y Simulación de Resiliencia Institucional para Sembrando Resiliencia A.C.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

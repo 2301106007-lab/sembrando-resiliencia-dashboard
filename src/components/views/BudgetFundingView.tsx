@@ -123,7 +123,7 @@ export const BudgetFundingView: React.FC = () => {
             <FileSpreadsheet className="w-5 h-5 text-[#2E6B45] shrink-0 mt-0.5" />
             <div className="text-xs space-y-1.5">
               <div className="font-bold text-[#183D2B] text-sm">
-                Procuración para Corregir el Presupuesto · Propuesta Técnica FAA USAID / FHI 360 (24 meses · 2027–2028)
+                Procuración para Corregir el Presupuesto · Propuesta Técnica FAA Subvención FAA (donante no divulgado — confidencial) (24 meses · 2027–2028)
               </div>
               <p className="text-[#333B37]">
                 La solicitud firmada el <strong className="font-mono">{PROPUESTA_META.submissionDate}</strong> por{' '}
@@ -255,12 +255,12 @@ export const BudgetFundingView: React.FC = () => {
         ))}
       </div>
 
-      {/* Módulo Propuesta Técnica FAA Grant Budget (USAID / FHI 360) */}
+      {/* Módulo Propuesta Técnica FAA Grant Budget (Subvención FAA (donante no divulgado — confidencial)) */}
       <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE4D3] pb-3">
           <div>
             <h3 className="text-sm font-bold text-[#183D2B]">
-              Detalle del Presupuesto Corregido · Solicitud Subvención FAA (USAID / FHI 360)
+              Detalle del Presupuesto Corregido · Solicitud Subvención FAA (Subvención FAA (donante no divulgado — confidencial))
             </h3>
             <p className="text-xs text-[#5A655E] mt-0.5">
               {PROPUESTA_META.projectTitle} · Periodo: {PROPUESTA_META.startDate} – {PROPUESTA_META.endDate} · RFC:{' '}
@@ -610,7 +610,7 @@ export const BudgetFundingView: React.FC = () => {
           <div>
             <h3 className="text-sm font-bold text-[#183D2B]">Procuración de Fondos y Fuentes (Confirmado ≠ Solicitado ≠ Potencial ≠ Ejercido Previo)</h3>
             <p className="text-xs text-[#5A655E]">
-              Incluye la solicitud formal FAA USAID / FHI 360 ($11.20M) y los donativos previos documentados ($417k). Puedes actualizar el estatus de cualquier fuente para simular la cobertura presupuestaria.
+              Incluye la solicitud formal FAA Subvención FAA (donante no divulgado — confidencial) ($11.20M) y los donativos previos documentados ($417k). Puedes actualizar el estatus de cualquier fuente para simular la cobertura presupuestaria.
             </p>
           </div>
         </div>

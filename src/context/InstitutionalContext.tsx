@@ -285,7 +285,7 @@ export const InstitutionalProvider: React.FC<{ children: React.ReactNode }> = ({
   const setBudgetMode = (budgetMode: BudgetMode) => {
     const modeLabel =
       budgetMode === 'propuesta_faa_11_2m'
-        ? 'Presupuesto Corregido Propuesta FAA USAID/FHI 360 ($11,204,600 · 24 meses)'
+        ? 'Presupuesto Corregido Propuesta FAA Subvención FAA (donante no divulgado — confidencial) ($11,204,600 · 24 meses)'
         : budgetMode === 'declarado_7_25m'
         ? 'Total declarado ABP 2 ($7,250,000 Año 1 / $18.10M trienal)'
         : 'Suma de partidas ABP 2 ($8,250,000 Año 1 / $19.10M trienal)';

@@ -1,0 +1,27 @@
+import React, { useMemo, useState } from 'react';
+import { useInstitutional } from '../context/InstitutionalContext';
+import { PRESET_SCENARIOS, computeBaselineDimensions, runStressSimulation } from '../engine/stressEngine';
+import { Gauge } from './visuals';
+
+// Graficas y gauges de los resultados del simulador de estres (7 escenarios, 6 choques).
+// Usa el mismo motor aprobado del simulador; no inventa cifras ni escenarios nuevos.
+
+const CAT: Record<string, { bar: string; badge: string }> = {
+  Fuerte: { bar: 'bg-emerald-700', badge: 'bg-emerald-100 text-emerald-800' },
+  Moderada: { bar: 'bg-amber-600', badge: 'bg-amber-100 text-amber-800' },
+  Débil: { bar: 'bg-orange-600', badge: 'bg-orange-100 text-orange-800' },
+  Frágil: { bar: 'bg-red-700', badge: 'bg-red-100 text-red-800' },
+};
+
+export function StressCharts() {
+  const { budgetMode, budgetTotals, objectives, activities, budgetItems, indicators, raciRows, setActiveModule } = useInstitutional();
+  const ctx = useMemo(() => ({ budgetMode, totalBudgetMxn: budgetTotals.total, confirmedFundingMxn: budgetTotals.confirmed, objectives, activities, budgetItems, indicators, raciRows, baselineValidatedCount: indicators.filter((i) => i.baselineValidated).length }), [budgetMode, budgetTotals, objectives, activities, budgetItems, indicators, raciRows]);
+  const baseline = useMemo(() => computeBaselineDimensions(ctx), [ctx]);
+  const baselineOverall = Math.round(baseline.reduce((a, d) => a + d.score, 0) / baseline.length);
+  const results = useMemo(() => PRESET_SCENARIOS.map((p) => runStressSimulation(p.name, p.shocks, ctx)), [ctx]);
+  const [sel, setSel] = useState(0);
+  const selected = results[sel];
+  const worst = results.reduce((m, r) => (r.overallAfter < m.overallAfter ? r : m), results[0]);
+  if (!selected || !worst) return null;
+  return (
+    <section className="bg-white border border-stone-300 rounded-lg p-4">      <div className="text-[11px] font-mono uppercase tracking-widest text-emerald-700">Simulador de estrés · 7 escenarios · 6 choques</div>      <h3 className="text-base font-bold text-emerald-950 mt-0.5">Resultados del simulador de estrés</h3>      <p className="text-xs text-stone-500 mt-1">Mismo motor aprobado del simulador. Pulsa un escenario para ver sus dimensiones.</p>      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">        <Gauge label="Resiliencia global · línea base" value={baselineOverall} min={0} max={100} target={80} unit="puntos" note="Umbral fuerte: 80" />        <Gauge label="Peor escenario" value={worst.overallAfter} min={0} max={100} target={80} unit="puntos" note={worst.scenarioName} />        <div className="bg-white border border-stone-300 rounded-lg p-4 text-center">          <div className="text-xs font-bold uppercase tracking-wide text-emerald-950">Pérdida máxima</div>          <div className="text-3xl font-extrabold text-red-700 mt-2">-{worst.resilienceLoss} puntos</div>          <div className="text-xs text-stone-500 mt-1">{worst.scenarioName} · impacto ${worst.budgetImpactMxn.toLocaleString('es-MX')} MXN</div>          <span className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded-full mt-2 ${CAT[worst.categoryAfter] ? CAT[worst.categoryAfter].badge : ''}`}>{worst.categoryAfter}</span>        </div>      </div>      <div className="mt-4 space-y-2">        {results.map((r, idx) => (          <button key={r.scenarioName} type="button" onClick={() => setSel(idx)} className="w-full text-left bg-stone-50 border border-stone-200 rounded-lg p-2 hover:border-emerald-700">            <div className="flex justify-between text-xs"><span className="font-semibold text-stone-700">{r.scenarioName}</span><span className="font-mono font-bold text-emerald-950">{r.overallAfter} / 100 · {r.categoryAfter}</span></div>            <div className="flex h-3 bg-stone-200 rounded-full mt-1 overflow-hidden"><div className={CAT[r.categoryAfter] ? CAT[r.categoryAfter].bar : 'bg-stone-400'} style={{ flexGrow: r.overallAfter }} /><div style={{ flexGrow: 100 - r.overallAfter }} /></div>          </button>        ))}      </div>      <h4 className="text-sm font-bold text-emerald-950 mt-4">Dimensiones: {selected.scenarioName}</h4>      <div className="mt-2 space-y-2">        {selected.dimensions.map((d) => (          <div key={d.id}>            <div className="flex justify-between text-xs"><span className="font-medium text-stone-700">{d.label}</span><span className="font-mono text-stone-600">{d.beforeScore} a {d.afterScore} puntos ({d.delta > 0 ? '+' : ''}{d.delta})</span></div>            <div className="flex h-2.5 bg-stone-200 rounded-full mt-0.5 overflow-hidden"><div className={CAT[d.categoryAfter] ? CAT[d.categoryAfter].bar : 'bg-stone-400'} style={{ flexGrow: d.afterScore }} /><div style={{ flexGrow: 100 - d.afterScore }} /></div>          </div>        ))}      </div>      {selected.collapsedComponents.length ? (<p className="text-xs text-stone-500 mt-3">Componentes que colapsan: {selected.collapsedComponents.join(', ')}.</p>) : (<p className="text-xs text-emerald-700 mt-3">En este escenario ningún componente colapsa.</p>)}      <button type="button" onClick={() => setActiveModule('stress')} className="mt-4 px-4 py-2 rounded bg-emerald-800 text-white text-sm font-semibold">Abrir el simulador de estrés</button>      <p className="text-[11px] text-stone-500 mt-2">Umbrales: Fuerte 80 a 100, Moderada 60 a 79, Débil 40 a 59, Frágil 0 a 39. Las cifras salen del motor de estrés y del contexto aprobado.</p>    </section>  );}

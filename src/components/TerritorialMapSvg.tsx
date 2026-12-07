@@ -5,8 +5,35 @@ interface TerritorialMapSvgProps {
   compact?: boolean;
 }
 
+type Zona = 'oaxaca' | 'chiapas' | 'mesoamerica';
+type Vista = 'territorio' | 'indicadores';
+type Indicador = 'pobreza' | 'extrema' | 'inseguridad';
+
+/* Siluetas esquemáticas mejoradas (viewBox 0 0 640 360). Oaxaca alargada este-oeste con el Istmo; Chiapas compacta al sureste. Las formas son esquemáticas y no sustituyen cartografía oficial. */
+const RESTO_D = 'M 24,28 L 250,28 L 268,84 L 236,118 L 196,132 L 120,138 L 52,116 L 24,78 Z';
+const OAXACA_D = 'M 150,148 L 196,132 L 248,120 L 292,124 L 318,138 L 330,158 L 336,196 L 322,226 L 288,238 L 250,230 L 212,242 L 178,232 L 152,208 L 140,178 Z';
+const CHIAPAS_D = 'M 334,148 L 388,132 L 436,136 L 452,152 L 448,196 L 428,238 L 414,272 L 380,282 L 352,268 L 338,232 L 338,198 Z';
+const MESO_D = 'M 452,152 L 540,168 L 612,238 L 566,296 L 472,286 L 414,272 L 428,238 L 448,196 Z';
+
+const INDICADORES: Record<Indicador, { nombre: string; corto: string; valores: { oaxaca: number; chiapas: number }; fuente: string }> = {
+  pobreza: { nombre: 'Pobreza multidimensional', corto: 'Pobreza', valores: { oaxaca: 51.6, chiapas: 66.0 }, fuente: 'INEGI, pobreza multidimensional 2024' },
+  extrema: { nombre: 'Pobreza extrema', corto: 'Pobreza extrema', valores: { oaxaca: 16.3, chiapas: 27.1 }, fuente: 'INEGI, pobreza extrema 2024' },
+  inseguridad: { nombre: 'Inseguridad alimentaria moderada + severa', corto: 'Inseg. alimentaria', valores: { oaxaca: 26.9, chiapas: 31.1 }, fuente: 'ENSANUT Continua 2020–2024' },
+};
+
+const lerpColor = (a: string, b: string, t: number) => {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  const pc = pa.map((v, i) => Math.round(v + (pb[i] - v) * t));
+  return `rgb(${pc[0]}, ${pc[1]}, ${pc[2]})`;
+};
+const colorFor = (v: number) => lerpColor('#DCE8D5', '#183D2B', Math.min(1, Math.max(0, (v - 10) / 60)));
+const textoClaro = (v: number) => (v - 10) / 60 > 0.5;
+
 export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = false }) => {
-  const [selectedZone, setSelectedZone] = useState<'oaxaca' | 'chiapas' | 'mesoamerica'>('oaxaca');
+  const [selectedZone, setSelectedZone] = useState<Zona>('oaxaca');
+  const [vista, setVista] = useState<Vista>('territorio');
+  const [indicador, setIndicador] = useState<Indicador>('pobreza');
 
   const zoneDetails = {
     oaxaca: {
@@ -45,6 +72,14 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
   };
 
   const active = zoneDetails[selectedZone];
+  const ind = INDICADORES[indicador];
+  const esInd = vista === 'indicadores';
+  const fillOaxaca = esInd ? colorFor(ind.valores.oaxaca) : selectedZone === 'oaxaca' ? '#183D2B' : '#2E6B45';
+  const fillChiapas = esInd ? colorFor(ind.valores.chiapas) : selectedZone === 'chiapas' ? '#183D2B' : '#2E6B45';
+  const txtOaxaca = esInd ? (textoClaro(ind.valores.oaxaca) ? '#FFFFFF' : '#183D2B') : '#FFFFFF';
+  const txtChiapas = esInd ? (textoClaro(ind.valores.chiapas) ? '#FFFFFF' : '#183D2B') : '#FFFFFF';
+  const subOaxaca = esInd ? (textoClaro(ind.valores.oaxaca) ? '#DDEBD6' : '#3D4A40') : '#DDEBD6';
+  const subChiapas = esInd ? (textoClaro(ind.valores.chiapas) ? '#DDEBD6' : '#3D4A40') : '#DDEBD6';
 
   return (
     <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
@@ -76,104 +111,103 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-1.5 mb-4">
+        <span className="text-xs font-medium text-[#5A655E] mr-1">Vista del mapa:</span>
+        {(['territorio', 'indicadores'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => setVista(v)}
+            className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
+              vista === v
+                ? 'bg-[#2E6B45] text-white border-[#2E6B45]'
+                : 'bg-white text-[#333B37] border-[#D8D3C4] hover:bg-[#F5F2E8]'
+            }`}
+          >
+            {v === 'territorio' ? 'Territorio' : 'Indicadores (coroplético)'}
+          </button>
+        ))}
+        {esInd && (['pobreza', 'extrema', 'inseguridad'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setIndicador(k)}
+            className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
+              indicador === k
+                ? 'bg-[#183D2B] text-white border-[#183D2B]'
+                : 'bg-white text-[#333B37] border-[#D8D3C4] hover:bg-[#F5F2E8]'
+            }`}
+          >
+            {INDICADORES[k].corto}
+          </button>
+        ))}
+      </div>
+
       <div className={`grid gap-5 ${compact ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
         <div className={compact ? '' : 'lg:col-span-7'}>
           <div className="bg-[#F5F2E8] border border-[#D8D3C4] rounded-md p-3">
-            <svg viewBox="0 0 640 318" className="w-full h-auto" role="img" aria-label="Mapa esquemático Oaxaca Chiapas y Mesoamérica">
-              {/* Fondo marítimo / contextual */}
-              <rect x="0" y="0" width="640" height="318" fill="#EDF2EC" rx="6" />
-
-              {/* Contexto Centro México / Norte */}
-              <path
-                d="M 20,25 L 180,25 L 220,95 L 155,145 L 40,120 Z"
-                fill="#E2E6DF"
-                stroke="#B8C2BA"
-                strokeWidth="1.2"
-              />
-              <text x="65" y="75" fontSize="11" fill="#68736C" fontWeight="600">
-                Resto de México
-              </text>
-
-              {/* OAXACA - Territorio Operativo */}
+            <svg viewBox="0 0 640 360" className="w-full h-auto" role="img" aria-label="Mapa esquemático de Oaxaca y Chiapas, México, y Mesoamérica como marco regional">
+              <rect x="0" y="0" width="640" height="360" fill="#EDF2EC" rx="6" />
+              {Array.from({ length: 15 }, (_, i) => (<line key={`v${i}`} x1={(i + 1) * 40} y1="0" x2={(i + 1) * 40} y2="360" stroke="#DFE6DD" strokeWidth="1" />))}
+              {Array.from({ length: 8 }, (_, i) => (<line key={`h${i}`} x1="0" y1={(i + 1) * 40} x2="640" y2={(i + 1) * 40} stroke="#DFE6DD" strokeWidth="1" />))}
+              <text x="24" y="20" fontSize="12" fill="#183D2B" fontWeight="700">Mapa esquemático — Oaxaca y Chiapas, México</text>
+              <text x="612" y="16" fontSize="12" fill="#183D2B" fontWeight="700" textAnchor="middle">N</text>
+              <circle cx="612" cy="32" r="13" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1.2" />
+              <polygon points="612,22 617,40 612,35 607,40" fill="#183D2B" />
+              <path d={RESTO_D} fill="#E2E6DF" stroke="#B8C2BA" strokeWidth="1.2" />
+              <text x="120" y="84" fontSize="11" fill="#68736C" fontWeight="600" textAnchor="middle">Resto de México</text>
               <g onClick={() => setSelectedZone('oaxaca')} className="cursor-pointer">
-                <path
-                  d="M 155,145 L 220,95 L 295,125 L 305,195 L 230,220 L 160,190 Z"
-                  fill={selectedZone === 'oaxaca' ? '#183D2B' : '#2E6B45'}
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                />
-                <text x="230" y="155" fontSize="13" fill="#FFFFFF" fontWeight="700" textAnchor="middle">
-                  OAXACA
-                </text>
-                <text x="230" y="172" fontSize="10" fill="#DDEBD6" fontFamily="monospace" textAnchor="middle">
-                  51.6% pobreza
-                </text>
-                <circle cx="240" cy="188" r="4" fill="#A8C686" />
+                <path d={OAXACA_D} fill={fillOaxaca} stroke="#FFFFFF" strokeWidth={selectedZone === 'oaxaca' ? 3 : 2} />
+                <text x="238" y="180" fontSize="13" fill={txtOaxaca} fontWeight="700" textAnchor="middle">OAXACA</text>
+                <text x="238" y="196" fontSize="10" fill={subOaxaca} fontFamily="monospace" textAnchor="middle">{esInd ? `${ind.valores.oaxaca}%` : '51.6% pobreza'}</text>
               </g>
-
-              {/* Límite interestatal México (NO frontera internacional) */}
-              <line x1="295" y1="125" x2="305" y2="195" stroke="#F5F2E8" strokeWidth="2.5" strokeDasharray="5 3" />
-
-              {/* CHIAPAS - Territorio Operativo */}
               <g onClick={() => setSelectedZone('chiapas')} className="cursor-pointer">
-                <path
-                  d="M 295,125 L 395,130 L 420,195 L 375,245 L 305,195 Z"
-                  fill={selectedZone === 'chiapas' ? '#183D2B' : '#2E6B45'}
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
-                />
-                <text x="357" y="175" fontSize="13" fill="#FFFFFF" fontWeight="700" textAnchor="middle">
-                  CHIAPAS
-                </text>
-                <text x="360" y="192" fontSize="10" fill="#DDEBD6" fontFamily="monospace" textAnchor="middle">
-                  66.0% pobreza
-                </text>
-                <circle cx="355" cy="212" r="4" fill="#A8C686" />
+                <path d={CHIAPAS_D} fill={fillChiapas} stroke="#FFFFFF" strokeWidth={selectedZone === 'chiapas' ? 3 : 2} />
+                <text x="392" y="198" fontSize="13" fill={txtChiapas} fontWeight="700" textAnchor="middle">CHIAPAS</text>
+                <text x="392" y="214" fontSize="10" fill={subChiapas} fontFamily="monospace" textAnchor="middle">{esInd ? `${ind.valores.chiapas}%` : '66.0% pobreza'}</text>
               </g>
-
-              {/* Etiqueta límite interno */}
-              <rect x="300" y="60" width="195" height="22" rx="3" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1" />
-              <text x="308" y="75" fontSize="9.5" fill="#183D2B" fontWeight="600">
-                Límite estatal MX (NO internacional)
-              </text>
-
-              {/* Frontera internacional real México - Guatemala */}
-              <line x1="400" y1="122" x2="380" y2="255" stroke="#C94C4C" strokeWidth="2.5" strokeDasharray="6 4" />
-              <text x="485" y="305" fontSize="9" fill="#C94C4C" fontWeight="700" textAnchor="middle">
-                Frontera internacional MX–GT (sin evidencia de flujo operativo)
-              </text>
-
-              {/* MESOAMÉRICA - Marco Regional de Aprendizaje */}
+              <line x1="332" y1="158" x2="337" y2="200" stroke="#FFFFFF" strokeWidth="2.5" strokeDasharray="5 3" />
+              <line x1="345" y1="106" x2="334" y2="128" stroke="#183D2B" strokeWidth="1" strokeDasharray="2 2" />
+              <rect x="275" y="86" width="210" height="20" rx="3" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1" />
+              <text x="380" y="100" fontSize="9.5" fill="#183D2B" fontWeight="600" textAnchor="middle">Límite estatal MX — NO internacional</text>
+              <polyline points="452,152 448,196 428,238 414,272" fill="none" stroke="#C94C4C" strokeWidth="2.5" strokeDasharray="6 4" />
+              <text x="492" y="308" fontSize="10" fill="#C94C4C" fontWeight="700" textAnchor="middle">Frontera MX–GT (internacional)</text>
               <g onClick={() => setSelectedZone('mesoamerica')} className="cursor-pointer">
-                <path
-                  d="M 412,135 L 535,150 L 615,245 L 555,285 L 445,250 L 395,195 Z"
-                  fill={selectedZone === 'mesoamerica' ? '#D6C49B' : '#EAE4D3'}
-                  stroke="#8C7B56"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 3"
-                />
-                <text x="505" y="195" fontSize="12" fill="#4A4230" fontWeight="700" textAnchor="middle">
-                  MESOAMÉRICA
-                </text>
-                <text x="505" y="212" fontSize="9.5" fill="#5E543D" textAnchor="middle">
-                  Solo marco regional de aprendizaje
-                </text>
-                <text x="505" y="226" fontSize="9.5" fill="#5E543D" fontFamily="monospace" textAnchor="middle">
-                  FAO 74% expo · 52% vul. (ALC)
-                </text>
+                <path d={MESO_D} fill={selectedZone === 'mesoamerica' ? '#D6C49B' : '#EAE4D3'} stroke="#8C7B56" strokeWidth="1.5" strokeDasharray="4 3" />
+                <text x="520" y="214" fontSize="12" fill="#4A4230" fontWeight="700" textAnchor="middle">MESOAMÉRICA</text>
+                <text x="520" y="230" fontSize="9.5" fill="#5E543D" textAnchor="middle">Solo marco regional</text>
+                <text x="520" y="244" fontSize="9.5" fill="#5E543D" textAnchor="middle">de aprendizaje</text>
               </g>
-
-              {/* Leyenda */}
-              <rect x="18" y="242" width="310" height="54" rx="4" fill="#FFFFFF" stroke="#D8D3C4" />
-              <rect x="28" y="254" width="12" height="12" fill="#2E6B45" rx="2" />
-              <text x="46" y="264" fontSize="10" fill="#333B37">
-                Territorio operativo directo (20 → 30 comunidades MX)
-              </text>
-              <rect x="28" y="274" width="12" height="12" fill="#EAE4D3" stroke="#8C7B56" strokeDasharray="2 2" rx="2" />
-              <text x="46" y="284" fontSize="10" fill="#333B37">
-                Marco comparativo regional (sin ejecución directa)
-              </text>
+              <text x="170" y="292" fontSize="11" fill="#7A8A80" fontStyle="italic">Océano Pacífico</text>
+              <text x="24" y="320" fontSize="9" fill="#5A655E">0</text>
+              <text x="70" y="320" fontSize="9" fill="#5A655E" textAnchor="middle">100 km</text>
+              <text x="120" y="320" fontSize="9" fill="#5A655E" textAnchor="middle">200 km</text>
+              <rect x="24" y="324" width="50" height="7" fill="#183D2B" />
+              <rect x="74" y="324" width="50" height="7" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1" />
+              <text x="132" y="331" fontSize="9" fill="#5A655E">Escala aproximada</text>
             </svg>
+          </div>
+          <div className="mt-3 rounded-md border border-[#D8D3C4] bg-white p-3 text-xs text-[#333B37] space-y-2">
+            {esInd ? (
+              <>
+                <p className="font-semibold text-[#183D2B]">{ind.nombre} — {ind.fuente}</p>
+                <div className="flex items-center gap-2">
+                  <span>Menor</span>
+                  <div className="h-3 flex-1 rounded-full" style={{ background: 'linear-gradient(to right, #DCE8D5, #183D2B)' }} />
+                  <span>Mayor</span>
+                </div>
+                <p>Oaxaca: <strong>{ind.valores.oaxaca}%</strong> · Chiapas: <strong>{ind.valores.chiapas}%</strong>. Toca un estado para ver su ficha.</p>
+              </>
+            ) : (
+              <>
+                <p className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-[#2E6B45] shrink-0" /> Territorio operativo directo (Oaxaca y Chiapas, México)</p>
+                <p className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-[#EAE4D3] border border-[#8C7B56] shrink-0" /> Mesoamérica: solo marco regional de aprendizaje, sin ejecución directa</p>
+                <p className="flex items-center gap-2"><span className="inline-block w-8 border-t-2 border-dashed border-[#183D2B] shrink-0" /> Límite estatal MX — NO internacional (Oaxaca–Chiapas)</p>
+                <p className="flex items-center gap-2"><span className="inline-block w-8 border-t-2 border-dashed border-[#C94C4C] shrink-0" /> Frontera internacional MX–GT (sin evidencia de flujo operativo)</p>
+              </>
+            )}
+            <p className="rounded bg-amber-50 border border-amber-200 p-2 text-amber-900">Mapa esquemático: las 30 comunidades exactas están por confirmar (la propuesta aprobada no las nombra).</p>
+            <p className="text-[11px] text-[#5A655E]">Fuente: INEGI, pobreza multidimensional y extrema 2024; ENSANUT Continua 2020–2024, inseguridad alimentaria. Las formas estatales son esquemáticas y no sustituyen cartografía oficial.</p>
           </div>
         </div>
 

@@ -23,6 +23,7 @@ import {
 } from '../../data/abp1Data';
 import { Abp1Deliverable } from '../../types/institutional';
 import { TerritorialMapSvg } from '../TerritorialMapSvg';
+import { StateStatsBars } from '../StateStatsBars';
 
 export const Abp1View: React.FC = () => {
   const { deliverables, openProvenance, openStressTest, setActiveModule } = useInstitutional();
@@ -327,7 +328,10 @@ export const Abp1View: React.FC = () => {
           {/* Viz 1 & 7: Mapa Territorial Oaxaca/Chiapas + Mesoamérica */}
           <div id="sec-geoespacial" className="scroll-mt-24"><TerritorialMapSvg /></div>
 
-          {/* Viz 2: Datos Territoriales vs Contexto FAO */}
+          {/* Barras INEGI/ENSANUT por estado (pobreza, extrema, inseguridad alimentaria) */}
+        <StateStatsBars />
+
+        {/* Viz 2: Datos Territoriales vs Contexto FAO */}
           <div id="sec-transfronterizo" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ShieldAlert, Zap, BookOpen, Layers } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { ABP2_CONTINUITY_BCP } from '../../data/abp2Data';
+import { RiskHeatmap } from '../RiskHeatmap';
 
 export const RiskManagementView: React.FC = () => {
   const { risks, openProvenance, openStressTest, setActiveModule } = useInstitutional();
@@ -34,6 +35,9 @@ export const RiskManagementView: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Registro de 7 Riesgos Institucionales */}
+      <RiskHeatmap risks={risks} />
 
       {/* Registro de 7 Riesgos Institucionales */}
       <div id="gob-riesgos" className="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-24">

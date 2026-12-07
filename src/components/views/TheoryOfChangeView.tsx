@@ -15,6 +15,8 @@ import {
   INSTITUTIONAL_DEPENDENCY_NODES,
 } from '../../engine/dependencyGraph';
 import { ABP1_DELIVERABLES } from '../../data/abp1Data';
+import { TheoryMapSvg } from '../TheoryMapSvg';
+import { StressCharts } from '../StressCharts';
 
 export const TheoryOfChangeView: React.FC = () => {
   const { openProvenance, openStressTest } = useInstitutional();
@@ -76,6 +78,7 @@ export const TheoryOfChangeView: React.FC = () => {
       { id: 'e5', source: 'toc-res1', target: 'toc-imp', markerEnd: { type: MarkerType.ArrowClosed }, style: { stroke: '#183D2B' } },
       { id: 'e6', source: 'toc-res2', target: 'toc-imp', markerEnd: { type: MarkerType.ArrowClosed }, style: { stroke: '#183D2B' } },
       { id: 'e-fb', source: 'toc-res2', target: 'toc-act', label: 'Retroalimentación MEAL por ciclo', type: 'smoothstep', style: { stroke: '#E89B38', strokeDasharray: '4 4' }, labelStyle: { fontSize: 10, fill: '#9C6114' } },
+      { id: 'e-fb2', source: 'toc-imp', target: 'toc-insumos', label: 'Evidencia para la siguiente fase', type: 'smoothstep', style: { stroke: '#E89B38', strokeDasharray: '4 4' }, labelStyle: { fontSize: 10, fill: '#9C6114' } },
     ],
     []
   );
@@ -86,7 +89,7 @@ export const TheoryOfChangeView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+      <div id="toc-cambio" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 1 Entregables 17–19, 24 · Correcciones 6–7</div>
@@ -128,7 +131,7 @@ export const TheoryOfChangeView: React.FC = () => {
       {viewTab === 'toc' && (
         <div className="space-y-5">
           {/* React Flow Canvas */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-4">
+          <div id="toc-indicadores" className="bg-white border border-[#D8D3C4] rounded-lg p-4 scroll-mt-24">
             <div className="flex items-center justify-between mb-2">
               <div className="text-xs font-semibold text-[#183D2B]">
                 Cadena Causal Interactiva con Retroalimentación MEAL (Arrastra o haz zoom)
@@ -145,19 +148,21 @@ export const TheoryOfChangeView: React.FC = () => {
             </div>
           </div>
 
+          <TheoryMapSvg />
+
           {/* Declaración formal y 5 mecanismos (E17) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-3">
+            <div id="toc-justificacion" className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-3 scroll-mt-24">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Declaración Formal de Cambio (E17)</div>
               <p className="text-xs text-[#333B37] leading-relaxed bg-[#F5F2E8] p-3.5 rounded">
                 {e17.description} — Si la ONG acompaña sostenidamente mediante diagnóstico participativo, experimentación agroecológica, conservación de semillas, agua/suelo, inclusión de mujeres y jóvenes y articulación de actores, aumentarán capacidades, organización y adopción; contribuyendo (bajo condiciones externas favorables) a mejorar seguridad alimentaria y medios de vida.
               </p>
-              <div className="bg-[#FFF9ED] border border-[#E89B38]/40 rounded p-3 text-xs text-[#9C6114]">
+              <div id="toc-externos" className="bg-[#FFF9ED] border border-[#E89B38]/40 rounded p-3 text-xs text-[#9C6114] scroll-mt-24">
                 <strong>Condición de contribución (Corrección 7):</strong> La ONG no asume causalidad exclusiva. Precios, clima, políticas públicas, migración y agua modifican los resultados observados.
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-white border border-[#D8D3C4] rounded-lg p-5">
+            <div id="toc-supuestos" className="lg:col-span-7 bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
               <h3 className="text-sm font-bold text-[#183D2B] mb-3">5 Mecanismos Causales Intermedios y Supuestos</h3>
               <div className="space-y-2.5 text-xs">
                 {e17.dataAndEvidence.map((item, idx) => (
@@ -169,6 +174,9 @@ export const TheoryOfChangeView: React.FC = () => {
               </div>
             </div>
           </div>
+        <div id="toc-riesgos" className="scroll-mt-24">
+          <StressCharts />
+        </div>
         </div>
       )}
 

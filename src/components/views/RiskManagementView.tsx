@@ -36,7 +36,7 @@ export const RiskManagementView: React.FC = () => {
       </div>
 
       {/* Registro de 7 Riesgos Institucionales */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div id="gob-riesgos" className="grid grid-cols-1 md:grid-cols-2 gap-4 scroll-mt-24">
         {filtered.map((r) => (
           <div key={r.id} className="bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-col justify-between space-y-3 text-xs">
             <div className="space-y-2">
@@ -103,7 +103,7 @@ export const RiskManagementView: React.FC = () => {
       </div>
 
       {/* Plan de Continuidad Operativa (BCP) y Escenario Mes 18 */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div id="gob-continuidad" className="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-24">
         <div className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4 text-xs">
           <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2">
             <Layers className="w-4 h-4 text-[#2E6B45]" />

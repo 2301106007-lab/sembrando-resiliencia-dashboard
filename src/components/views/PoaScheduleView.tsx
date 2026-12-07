@@ -1,10 +1,21 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarClock, Zap, BookOpen, AlertTriangle, RotateCcw } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 
 export const PoaScheduleView: React.FC = () => {
   const { activities, updateActivity, openProvenance, openStressTest } = useInstitutional();
   const [yearFilter, setYearFilter] = useState<'Todos' | 1 | 2 | 3>('Todos');
+
+  useEffect(() => {
+    const onNavAnchor = (e: Event) => {
+      const anchor = (e as CustomEvent<string>).detail;
+      if (anchor === 'poa-ano1') setYearFilter(1);
+      if (anchor === 'poa-ano2') setYearFilter(2);
+      if (anchor === 'poa-ano3') setYearFilter(3);
+    };
+    window.addEventListener('nav-anchor', onNavAnchor);
+    return () => window.removeEventListener('nav-anchor', onNavAnchor);
+  }, []);
 
   // Simulador interactivo de afectación del POA
   const [simActivityId, setSimActivityId] = useState<string>('poa-y1-5');
@@ -65,6 +76,7 @@ export const PoaScheduleView: React.FC = () => {
           {(['Todos', 1, 2, 3] as const).map((y) => (
             <button
               key={String(y)}
+              id={y === 1 ? 'poa-ano1' : y === 2 ? 'poa-ano2' : y === 3 ? 'poa-ano3' : undefined}
               type="button"
               onClick={() => setYearFilter(y)}
               className={`px-3 py-1.5 text-xs font-semibold rounded border ${

@@ -1,10 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Target, BookOpen, Zap, SlidersHorizontal } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 
 export const ObjectivesView: React.FC = () => {
   const { objectives, updateObjective, activities, indicators, openProvenance, openStressTest } = useInstitutional();
   const [filterType, setFilterType] = useState<'Todos' | 'Externo' | 'Interno / Operativo'>('Todos');
+
+  useEffect(() => {
+    const onNavAnchor = (e: Event) => {
+      const anchor = (e as CustomEvent<string>).detail;
+      if (anchor === 'pe-interna') setFilterType('Interno / Operativo');
+      if (anchor === 'pe-iniciativas') setFilterType('Todos');
+    };
+    window.addEventListener('nav-anchor', onNavAnchor);
+    return () => window.removeEventListener('nav-anchor', onNavAnchor);
+  }, []);
 
   const filtered = objectives.filter((o) => filterType === 'Todos' || o.type === filterType);
 
@@ -22,7 +32,7 @@ export const ObjectivesView: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex gap-1.5">
+        <div id="pe-interna" className="flex gap-1.5 scroll-mt-24">
           {(['Todos', 'Externo', 'Interno / Operativo'] as const).map((t) => (
             <button
               key={t}
@@ -38,7 +48,7 @@ export const ObjectivesView: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div id="pe-iniciativas" className="grid grid-cols-1 lg:grid-cols-2 gap-5 scroll-mt-24">
         {filtered.map((obj) => {
           const linkedActs = activities.filter((a) => a.linkedObjectiveIds.includes(obj.id));
           const linkedInds = indicators.filter((i) => i.linkedObjectiveId === obj.id);

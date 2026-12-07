@@ -62,7 +62,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
   const currentItem = NAV_ITEMS.find((n) => n.id === activeModule) ?? NAV_ITEMS[0];
 
   const handleNav = (id: NavModuleId, anchor?: string) => {
-    setActiveModule(id); if (anchor) { setTimeout(() => { document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350); }
+    setActiveModule(id); if (anchor) { setTimeout(() => { window.dispatchEvent(new CustomEvent('nav-anchor', { detail: anchor })); setTimeout(() => { document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120); }, 350); }
     setMobileMenuOpen(false);
   };
 

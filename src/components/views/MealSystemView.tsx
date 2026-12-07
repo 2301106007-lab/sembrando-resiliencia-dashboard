@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { LineChart, AlertTriangle, CheckCircle2, BookOpen, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
+import { Gauge } from '../visuals';
 
 export const MealSystemView: React.FC = () => {
   const { indicators, updateIndicator, openProvenance, openStressTest } = useInstitutional();
@@ -83,6 +84,22 @@ export const MealSystemView: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Tarjetas gauge MEAL: linea base 2026 frente a meta */}
+      <section id="poa-seguimiento" className="scroll-mt-24">
+        <div className="text-[11px] font-mono uppercase text-[#2E6B45]">MEAL · Linea base 2026 a meta</div>
+        <h3 className="text-base font-bold text-[#183D2B] mt-0.5">Gauges MEAL: de la linea base a la meta</h3>
+        <p className="text-xs text-[#5A655E] mt-1">
+          Los gauges muestran la linea base 2026 frente a la meta aprobada. Las lineas base no cambian; el avance se medira a partir de 2027, cuando inicia la ejecucion.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-3">
+          <Gauge label="Rendimiento de maiz" value={1.1} min={1.1} max={1.43} target={1.43} unit="t/ha" note="Meta ABP 2" />
+          <Gauge label="Diversidad de dieta (HDDS)" value={3.2} min={3.2} max={4.0} target={4.0} unit="puntos" note="Meta 4.0 en los gauges" />
+          <Gauge label="Bancos de semillas" value={0} min={0} max={30} target={30} unit="bancos" />
+          <Gauge label="Promotores formados" value={0} min={0} max={60} target={60} unit="promotores" />
+          <Gauge label="Reserva alimentaria" value={0} min={0} max={3} target={3} unit="meses" />
+        </div>
+      </section>
 
       {/* Lista de Indicadores */}
       <div className="space-y-3">

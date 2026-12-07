@@ -96,7 +96,7 @@ export const TreesView: React.FC = () => {
       </div>
 
       {/* Sección 2: Árbol de Soluciones Editable (ABP 2 Sec. 1.1) */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
+      <div id="arbol-soluciones" className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 2 · Subentregable 1.1 (Pág. 3–4)</div>
@@ -204,7 +204,7 @@ export const TreesView: React.FC = () => {
       </div>
 
       {/* Sección 3: Matriz de Priorización Impacto vs Esfuerzo (ABP 2 Sec. 1.2) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div id="arbol-priorizacion" className="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-24">
         <div className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5">
           <h3 className="text-sm font-bold text-[#183D2B] mb-1">Gráfico Impacto vs. Esfuerzo (Sec. 1.2)</h3>
           <p className="text-xs text-[#5A655E] mb-3">

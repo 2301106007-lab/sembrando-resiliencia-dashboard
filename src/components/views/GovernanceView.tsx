@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Scale, AlertTriangle, ShieldCheck, Zap, BookOpen, CheckCircle2 } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { ABP2_GOVERNANCE_ORGANS } from '../../data/abp2Data';
+import { OrgChartSvg } from '../OrgChartSvg';
+import { StressCharts } from '../StressCharts';
 
 export const GovernanceView: React.FC = () => {
   const { raciRows, updateRaciRow, openProvenance, openStressTest } = useInstitutional();
@@ -12,6 +14,7 @@ export const GovernanceView: React.FC = () => {
   const [councilDeadlock, setCouncilDeadlock] = useState(false);
   const [lostBankPowers, setLostBankPowers] = useState(false);
   const [missingSuccession, setMissingSuccession] = useState(false);
+  const [raciOpen, setRaciOpen] = useState(false);
 
   const govSim = useMemo(() => {
     const blockedProcesses: string[] = [];
@@ -70,7 +73,7 @@ export const GovernanceView: React.FC = () => {
       </div>
 
       {/* Advertencia Legal vs Administrativa */}
-      <div className="bg-[#FFF9ED] border border-[#E89B38]/40 rounded-lg p-4 text-xs text-[#333B37] flex items-start gap-3">
+      <div id="gob-separacion" className="bg-[#FFF9ED] border border-[#E89B38]/40 rounded-lg p-4 text-xs text-[#333B37] flex items-start gap-3 scroll-mt-24">
         <AlertTriangle className="w-5 h-5 text-[#9C6114] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <div className="font-bold text-[#9C6114]">Separación estricta entre facultades jurídicas/bancarias, gestión administrativa y autonomía comunitaria</div>
@@ -80,8 +83,19 @@ export const GovernanceView: React.FC = () => {
         </div>
       </div>
 
+      {/* Organigrama institucional en SVG */}
+      <section id="gob-estructura" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
+        <h3 className="text-sm font-bold text-[#183D2B]">Organigrama institucional</h3>
+        <p className="text-xs text-[#5A655E] mt-1">
+          Cada nivel proviene de ABP2_GOVERNANCE_ORGANS; las cajas muestran el órgano y su primera función clave. Sin cargos inventados.
+        </p>
+        <div className="overflow-x-auto mt-3">
+          <OrgChartSvg organs={ABP2_GOVERNANCE_ORGANS} />
+        </div>
+      </section>
+
       {/* Mapa de Órganos */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div id="gob-funciones" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 scroll-mt-24">
         {ABP2_GOVERNANCE_ORGANS.map((org) => (
           <div key={org.id} className="bg-white border border-[#D8D3C4] rounded-lg p-4 flex flex-col justify-between space-y-3 text-xs">
             <div className="space-y-2">
@@ -116,16 +130,18 @@ export const GovernanceView: React.FC = () => {
       </div>
 
       {/* Matriz RACI Editable */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
+      <div id="gob-decisiones" className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h3 className="text-sm font-bold text-[#183D2B]">Matriz RACI Editable (10 Procesos y Decisiones Críticas · Pág. 39–40)</h3>
+            <button type="button" onClick={() => setRaciOpen(!raciOpen)} className="text-xs font-semibold px-3 py-1.5 rounded bg-[#E8F5E9] text-[#2E6B45] border border-[#2E6B45] mt-2">{raciOpen ? 'Ocultar matriz RACI' : 'Mostrar matriz RACI'}</button>
             <p className="text-xs text-[#5A655E]">
               R = Responsable de ejecutar · A = Autoridad que aprueba · C = Consultado · I = Informado. Ajusta los códigos para evaluar concentración.
             </p>
           </div>
         </div>
 
+        {raciOpen ? (
         <table className="w-full text-xs text-left border-collapse min-w-[900px]">
           <thead>
             <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
@@ -172,8 +188,13 @@ export const GovernanceView: React.FC = () => {
               </tr>
             ))}
           </tbody>
-        </table>
+                </table>
+        ) : (
+          <p className="text-xs text-[#5A655E] mt-3">Matriz colapsada: {raciRows.length} procesos con Responsable y Aprobador distintos. Despliégala con el botón para ver y editar las celdas.</p>
+        )}
       </div>
+
+      <StressCharts />
 
       {/* Simulador de Choque de Gobernanza */}
       <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
@@ -218,7 +239,7 @@ export const GovernanceView: React.FC = () => {
               <p className="mt-1.5 text-[#333B37]">{govSim.verdict}</p>
             </div>
 
-            <div className="bg-[#FBF9F4] p-4 rounded">
+            <div id="gob-transparencia" className="bg-[#FBF9F4] p-4 rounded scroll-mt-24">
               <div className="font-bold text-[#183D2B] mb-1.5 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#2E6B45]" /> Procesos impactados y salvaguardas aplicables
               </div>

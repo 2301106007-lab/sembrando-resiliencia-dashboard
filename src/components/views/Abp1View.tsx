@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -27,6 +27,17 @@ import { TerritorialMapSvg } from '../TerritorialMapSvg';
 export const Abp1View: React.FC = () => {
   const { deliverables, openProvenance, openStressTest, setActiveModule } = useInstitutional();
   const [activeTab, setActiveTab] = useState<'entregables' | 'visualizaciones' | 'correcciones'>('entregables');
+
+  useEffect(() => {
+    const onNavAnchor = (e: Event) => {
+      const anchor = (e as CustomEvent<string>).detail;
+      if (anchor === 'sec-problema' || anchor === 'sec-poblacion' || anchor === 'sec-vacios') setActiveTab('entregables');
+      if (anchor === 'sec-geoespacial' || anchor === 'sec-transfronterizo' || anchor === 'sec-actores' || anchor === 'sec-duplicaciones' || anchor === 'sec-barreras' || anchor === 'sec-oportunidad') setActiveTab('visualizaciones');
+      if (anchor === 'sec-metodo' || anchor === 'sec-diferenciador') setActiveTab('correcciones');
+    };
+    window.addEventListener('nav-anchor', onNavAnchor);
+    return () => window.removeEventListener('nav-anchor', onNavAnchor);
+  }, []);
 
   // Search & 6 filters
   const [search, setSearch] = useState('');
@@ -107,7 +118,7 @@ export const Abp1View: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Cabecera documental */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+      <div id="sec-problema" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase tracking-wider text-[#2E6B45]">
@@ -144,7 +155,7 @@ export const Abp1View: React.FC = () => {
       {/* TAB 1: 24 ENTREGABLES CON BUSCADOR Y 6 FILTROS */}
       {activeTab === 'entregables' && (
         <div className="space-y-5">
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-4 space-y-3">
+          <div id="sec-poblacion" className="bg-white border border-[#D8D3C4] rounded-lg p-4 space-y-3 scroll-mt-24">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative flex-1 min-w-[240px]">
                 <Search className="w-4 h-4 text-[#5A655E] absolute left-3 top-2.5" />
@@ -251,7 +262,7 @@ export const Abp1View: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div id="sec-vacios" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 scroll-mt-24">
             {filtered.map((d) => (
               <div
                 key={d.id}
@@ -314,10 +325,10 @@ export const Abp1View: React.FC = () => {
       {activeTab === 'visualizaciones' && (
         <div className="space-y-6">
           {/* Viz 1 & 7: Mapa Territorial Oaxaca/Chiapas + Mesoamérica */}
-          <TerritorialMapSvg />
+          <div id="sec-geoespacial" className="scroll-mt-24"><TerritorialMapSvg /></div>
 
           {/* Viz 2: Datos Territoriales vs Contexto FAO */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+          <div id="sec-transfronterizo" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h3 className="text-sm font-bold text-[#183D2B]">
@@ -341,7 +352,7 @@ export const Abp1View: React.FC = () => {
           </div>
 
           {/* Viz 6 & 10: Mapa de Actores (Poder vs Interés) y Matriz */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div id="sec-actores" className="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-24">
             <div className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5">
               <h3 className="text-sm font-bold text-[#183D2B] mb-1">Matriz Dinámica Poder × Interés (E11)</h3>
               <p className="text-xs text-[#5A655E] mb-3">Tamaño proporcional al riesgo de dependencia operativa</p>
@@ -388,7 +399,7 @@ export const Abp1View: React.FC = () => {
           </div>
 
           {/* Viz 12: Duplicaciones y Solapamiento */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
+          <div id="sec-duplicaciones" className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto scroll-mt-24">
             <h3 className="text-sm font-bold text-[#183D2B] mb-3">Análisis de Duplicaciones y Regla de Valor Agregado (E12)</h3>
             <table className="w-full text-xs text-left border-collapse">
               <thead>
@@ -413,7 +424,7 @@ export const Abp1View: React.FC = () => {
           </div>
 
           {/* Viz 11: PESTEL y Riesgos ABP 1 */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+          <div id="sec-barreras" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
             <h3 className="text-sm font-bold text-[#183D2B] mb-3">Matriz PESTEL de Riesgos Estructurales (E21)</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {ABP1_PESTEL_RISKS.map((r) => (
@@ -433,7 +444,7 @@ export const Abp1View: React.FC = () => {
           </div>
 
           {/* Accesos directos a visualizaciones integradas */}
-          <div className="bg-[#FBF9F4] border border-[#D8D3C4] rounded-lg p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div id="sec-oportunidad" className="bg-[#FBF9F4] border border-[#D8D3C4] rounded-lg p-4 flex flex-wrap items-center justify-between gap-3 text-xs scroll-mt-24">
             <span>
               <strong>Visualizaciones complementarias integradas en sus módulos especializados:</strong> Árbol de Problemas & 5 Porqués, Teoría de Cambio (E17–E19) e Indicadores SMART (E22–E23).
             </span>
@@ -452,11 +463,11 @@ export const Abp1View: React.FC = () => {
       {/* TAB 3: 8 CORRECCIONES METODOLÓGICAS Y BIBLIOGRAFÍA */}
       {activeTab === 'correcciones' && (
         <div className="space-y-5">
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+          <div id="sec-metodo" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
             <h3 className="text-sm font-bold text-[#183D2B] mb-3">
               Cuadro de las 8 Correcciones Metodológicas Incorporadas (ABP 1 Pág. 2, 18)
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="sec-diferenciador" className="grid grid-cols-1 md:grid-cols-2 gap-3 scroll-mt-24">
               {ABP1_CORRECTIONS.map((c) => (
                 <div key={c.id} className="bg-[#FBF9F4] rounded p-3.5 text-xs">
                   <div className="flex items-center justify-between font-mono text-[11px] text-[#2E6B45] font-semibold">

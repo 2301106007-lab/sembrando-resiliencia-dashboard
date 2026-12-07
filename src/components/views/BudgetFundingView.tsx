@@ -3,6 +3,11 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 
 import { Wallet, AlertTriangle, Plus, Zap, BookOpen, CheckCircle2, FileSpreadsheet } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { DonorFundingRecord } from '../../types/institutional';
+import { ProcurementPlan } from '../ProcurementPlan';
+import { BuyerPersonas } from '../BuyerPersonas';
+import { DonorJourney } from '../DonorJourney';
+import { CampaignCards } from '../CampaignCards';
+import { DonorLandings } from '../DonorLandings';
 import {
   PROPUESTA_ACTIVITIES,
   PROPUESTA_BUDGET_SUMMARY,
@@ -249,7 +254,7 @@ export const BudgetFundingView: React.FC = () => {
       </div>
 
       {/* Módulo Propuesta Técnica FAA Grant Budget (Subvención FAA (donante no divulgado — confidencial)) */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
+      <div id="di-presupuestos" className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE4D3] pb-3">
           <div>
             <h3 className="text-sm font-bold text-[#183D2B]">
@@ -713,6 +718,14 @@ export const BudgetFundingView: React.FC = () => {
           </button>
         </form>
       </div>
+
+      {/* Tabla de Partidas Presupuestarias Originales ABP 2 */}
+
+      <ProcurementPlan />
+      <BuyerPersonas />
+      <DonorJourney />
+      <CampaignCards />
+      <DonorLandings />
 
       {/* Tabla de Partidas Presupuestarias Originales ABP 2 */}
       <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">

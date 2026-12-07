@@ -2,7 +2,7 @@ import React from 'react';
 
 export interface GanttActivity {
   id: string;
-  title: string;
+  name: string;
   year: number;
   quarterStart: number;
   quarterEnd: number;
@@ -20,6 +20,7 @@ const ESTADOS = [
   { nombre: 'En curso', color: '#183D2B' },
   { nombre: 'Planificado', color: '#94A3B8' },
   { nombre: 'Retrasada', color: '#C94C4C' },
+  { nombre: 'Condicionada', color: '#E89B38' },
 ];
 
 const colorEstado = (s: string) => ESTADOS.find((e) => e.nombre === s)?.color ?? '#94A3B8';
@@ -44,8 +45,8 @@ export const PoaGantt: React.FC<{ activities: GanttActivity[] }> = ({ activities
             const span = a.quarterEnd - a.quarterStart + 1;
             return (
               <div key={a.id} className="grid items-center border-t border-slate-100" style={{ gridTemplateColumns: '220px repeat(12, minmax(0, 1fr))' }}>
-                <div className="py-2 pr-2 text-xs text-slate-700">{a.title}</div>
-                <div className="h-4 rounded-full" style={{ gridColumn: `${start + 1} / span ${span}`, backgroundColor: colorEstado(a.status) }} title={`${a.title} · T${a.quarterStart}–T${a.quarterEnd} ${a.year} · ${a.status}`} />
+                <div className="py-2 pr-2 text-xs text-slate-700">{a.name}</div>
+                <div className="h-4 rounded-full" style={{ gridColumn: `${start + 1} / span ${span}`, backgroundColor: colorEstado(a.status) }} title={`${a.name} · T${a.quarterStart}–T${a.quarterEnd} ${a.year} · ${a.status}`} />
               </div>
             );
           })}
@@ -56,6 +57,7 @@ export const PoaGantt: React.FC<{ activities: GanttActivity[] }> = ({ activities
           <span key={e.nombre} className="flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm" style={{ backgroundColor: e.color }} />{e.nombre}</span>
         ))}
       </div>
+      <p className="mt-3 text-xs text-slate-500">Hito Mes 18 (T2 2028): escenario de estrés combinado.</p>
       <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
         <p className="text-sm font-semibold text-slate-900">Presupuesto aprobado por año (propuesta FAA)</p>
         {ANOS.map((y) => (

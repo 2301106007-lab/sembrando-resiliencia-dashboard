@@ -3,6 +3,7 @@ import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, Tooltip, ResponsiveContaine
 import { GitBranch, Edit3, Check, BookOpen, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { ABP1_DELIVERABLES } from '../../data/abp1Data';
+import { ProblemTreeSvg } from '../ProblemTreeSvg';
 
 export const TreesView: React.FC = () => {
   const { solutionTree, updateSolutionRow, prioritization, updatePrioritization, openProvenance, openStressTest } =
@@ -42,6 +43,7 @@ export const TreesView: React.FC = () => {
           </button>
         </div>
 
+        <ProblemTreeSvg />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
           <div className="lg:col-span-7 space-y-3">
             <div className="bg-[#FFF4F4] border border-[#C94C4C]/30 rounded p-3.5">

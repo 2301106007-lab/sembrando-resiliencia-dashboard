@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarClock, Zap, BookOpen, AlertTriangle, RotateCcw } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
+import { PoaGantt } from '../PoaGantt';
 
 export const PoaScheduleView: React.FC = () => {
   const { activities, updateActivity, openProvenance, openStressTest } = useInstitutional();
@@ -89,63 +90,9 @@ export const PoaScheduleView: React.FC = () => {
         </div>
       </div>
 
-      {/* Gantt Chart 12 Trimestres */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-bold text-[#183D2B]">Cronograma Gantt Trienal (Q1–Q12 · 36 Meses)</h3>
-          <div className="text-[11px] text-[#9C6114] font-semibold">Hito Mes 18 (Q6): Escenario de estrés combinado</div>
-        </div>
-        <div className="min-w-[820px]">
-          <div className="grid grid-cols-16 gap-1 text-[10px] font-mono text-[#5A655E] pb-2 border-b border-[#D8D3C4]">
-            <div className="col-span-4 font-bold text-[#183D2B]">Actividad POA / Periodo</div>
-            {Array.from({ length: 12 }, (_, idx) => (
-              <div
-                key={idx}
-                className={`text-center font-semibold py-0.5 rounded ${
-                  idx + 1 === 6 ? 'bg-[#FFF4F4] text-[#C94C4C]' : ''
-                }`}
-              >
-                Q{idx + 1}
-              </div>
-            ))}
-          </div>
 
-          <div className="divide-y divide-[#EAE4D3]">
-            {filtered.map((act) => (
-              <div key={act.id} className="grid grid-cols-16 gap-1 items-center py-2 text-xs">
-                <div className="col-span-4 pr-2">
-                  <div className="font-semibold text-[#183D2B] leading-tight" title={act.name}>
-                    A{act.year} · {act.name}
-                  </div>
-                  <div className="text-[10px] text-[#5A655E] flex items-center gap-2">
-                    <span>{act.period}</span>
-                    {act.isCritical && <span className="text-[#C94C4C] font-semibold">· Crítica</span>}
-                  </div>
-                </div>
-                {Array.from({ length: 12 }, (_, idx) => {
-                  const q = idx + 1;
-                  const active = q >= act.quarterStart && q <= act.quarterEnd;
-                  const barColor =
-                    act.status === 'Retrasada'
-                      ? 'bg-[#C94C4C]'
-                      : act.status === 'Condicionada'
-                      ? 'bg-[#E89B38]'
-                      : 'bg-[#2E6B45]';
-                  return (
-                    <div key={q} className="h-5 flex items-center">
-                      {active ? (
-                        <div className={`w-full h-3.5 rounded-sm ${barColor}`} title={`${act.name} (Q${act.quarterStart}–Q${act.quarterEnd})`} />
-                      ) : (
-                        <div className="w-full h-1 bg-[#F0ECE0] rounded-sm" />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Simulador de Afectación del POA */}
+      <PoaGantt activities={filtered} />
 
       {/* Simulador de Afectación del POA */}
       <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">

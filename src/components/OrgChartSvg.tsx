@@ -3,7 +3,7 @@ import React, { useMemo } from 'react';
 // Organigrama en SVG, generado a partir de ABP2_GOVERNANCE_ORGANS (sin cargos inventados).
 // Cada nivel del dato es un piso del organigrama; las cajas muestran nombre y funcion.
 
-type Organ = { name: string; level: string; role: string; succession: string };
+type Organ = { name: string; level: string; functions?: string[]; legalVsAdminNote?: string };
 
 const PALETTE = [
   { box: 'fill-emerald-50 stroke-emerald-800', title: 'fill-emerald-950', sub: 'fill-emerald-800', label: 'fill-emerald-800' },
@@ -13,8 +13,8 @@ const PALETTE = [
   { box: 'fill-violet-50 stroke-violet-800', title: 'fill-violet-950', sub: 'fill-violet-800', label: 'fill-violet-800' },
 ];
 
-function wrapText(text: string, maxChars: number): string[] {
-  const words = text.split(' ');
+function wrapText(text: string | undefined, maxChars: number): string[] {
+  const words = (text ? text : '').split(' ');
   const lines: string[] = []; 
   let current = ''; 
   words.forEach((w) => {
@@ -51,7 +51,7 @@ export function OrgChartSvg({ organs }: { organs: Organ[] }) {
             {tier.items.map((o, oi) => {
               const x = gap + oi * (boxW + gap);
               const nameLines = wrapText(o.name, 26);
-              const roleLines = wrapText(o.role, 30);
+              const roleLines = wrapText(o.functions && o.functions[0] ? o.functions[0] : o.legalVsAdminNote, 30);
               return (
                 <g key={o.name}>
                   <rect x={x} y={y} width={boxW} height="86" rx="8" className={palette.box} strokeWidth="1.5" />

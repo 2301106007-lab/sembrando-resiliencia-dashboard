@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BookOpen, AlertTriangle, CheckCircle2, Users, FileCheck2, Compass, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
+import { Abp2IdentityDiagram } from '../Abp2IdentityDiagram';
 import {
   ABP2_DOCUMENT_META,
   ABP2_HUMAN_CAPITAL,
@@ -15,6 +16,16 @@ import {
 export const Abp2View: React.FC = () => {
   const { openProvenance, openStressTest, setActiveModule } = useInstitutional();
   const [section, setSection] = useState<'identidad' | 'estrategia' | 'iniciativas' | 'capital' | 'bibliografia'>('identidad');
+
+  useEffect(() => {
+    const onNavAnchor = (e: Event) => {
+      const anchor = (e as CustomEvent<string>).detail;
+      if (anchor === 'pe-externa' || anchor === 'pe-matriz') setSection('estrategia');
+      if (anchor === 'pe-identidad') setSection('identidad');
+    };
+    window.addEventListener('nav-anchor', onNavAnchor);
+    return () => window.removeEventListener('nav-anchor', onNavAnchor);
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -61,7 +72,7 @@ export const Abp2View: React.FC = () => {
 
       {/* SECCIÓN 1: IDENTIDAD, VALORES Y PROPUESTA DE VALOR */}
       {section === 'identidad' && (
-        <div className="space-y-5">
+        <div id="pe-identidad" className="space-y-5 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Objetivo Central (Pág. 1–2)</div>
@@ -91,6 +102,8 @@ export const Abp2View: React.FC = () => {
               </div>
             </div>
           </div>
+
+          <Abp2IdentityDiagram values={ABP2_VALUES} />
 
           {/* 7 Valores Institucionales */}
           <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
@@ -148,7 +161,7 @@ export const Abp2View: React.FC = () => {
 
       {/* SECCIÓN 2: CRECIMIENTO, UNIDAD MÓVIL Y 3 PROCESOS */}
       {section === 'estrategia' && (
-        <div className="space-y-5">
+        <div id="pe-externa" className="space-y-5 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-3">
               <div className="flex items-center justify-between">
@@ -225,6 +238,21 @@ export const Abp2View: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+          <div id="pe-matriz" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
+            <h3 className="text-sm font-bold text-[#183D2B]">Matriz estratégica (Subentregable 2.2 y 2.4)</h3>
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs">
+              <span className="px-3 py-2 rounded bg-[#F5F2E8] border border-[#D8D3C4] font-semibold text-[#183D2B]">Oaxaca</span>
+              <span className="font-bold text-[#2E6B45]">→</span>
+              <span className="px-3 py-2 rounded bg-[#183D2B] text-white font-semibold">Matriz multicriterio (Oaxaca / Chiapas)</span>
+              <span className="font-bold text-[#2E6B45]">←</span>
+              <span className="px-3 py-2 rounded bg-[#F5F2E8] border border-[#D8D3C4] font-semibold text-[#183D2B]">Chiapas</span>
+            </div>
+            <ul className="text-xs text-[#333B37] space-y-1 mt-3 list-disc pl-5">
+              <li>Subactividad: Aplicación de matriz multicriterio (Oaxaca/Chiapas).</li>
+              <li>Verificación: Expedientes de entregables y matriz de seguimiento.</li>
+              <li>Criterios y puntajes: por confirmar — el ABP 2 registra la matriz como entregable 2.4 sin publicar sus criterios ni puntajes en el tablero.</li>
+            </ul>
           </div>
         </div>
       )}

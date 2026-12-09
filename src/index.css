@@ -311,3 +311,21 @@ div[style*="linear-gradient(90deg, #DCE8D5, #183D2B)"] { background-image: linea
     background: #FFFFFF !important;
   }
 }
+/* Organigrama: el nivel en ambar pasa a azul (paleta verde/blanco/azul/negro).
+   Solo se reasignan las utilidades fill/stroke de SVG, para no tocar los
+   avisos de advertencia que usan bg-/text- ambar como semaforo. */
+.fill-amber-50 { fill: #EFF6FF; }
+.fill-amber-100 { fill: #DBEAFE; }
+.fill-amber-200 { fill: #BFDBFE; }
+.fill-amber-300 { fill: #93C5FD; }
+.fill-amber-500 { fill: #3B82F6; }
+.fill-amber-600 { fill: #2563EB; }
+.fill-amber-700 { fill: #1D4ED8; }
+.fill-amber-800 { fill: #1E40AF; }
+.fill-amber-900 { fill: #172554; }
+.fill-amber-950 { fill: #0A1633; }
+.stroke-amber-500 { stroke: #2563EB; }
+.stroke-amber-600 { stroke: #2563EB; }
+.stroke-amber-700 { stroke: #1D4ED8; }
+.stroke-amber-800 { stroke: #1E40AF; }
+.stroke-amber-900 { stroke: #172554; }

@@ -1,43 +1,313 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
-@layer base {
-  :root {
-    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    --color-forest: #183D2B;
-    --color-institutional: #2E6B45;
-    --color-sage: #A8C686;
-    --color-cream: #F5F2E8;
-    --color-ink: #333B37;
-    --color-alert: #E89B38;
-    --color-critical: #C94C4C;
-  }
+/* ==========================================================================
+   TEMA INSTITUCIONAL - Sembrando Resiliencia
+   Paleta unica de toda la app: VERDE, BLANCO, AZUL y NEGRO.
+   Inspiracion Pokemon FORMAL: tarjetas con bordes redondeados tipo
+   insignia/medalla (.sr-badge), encabezados de color solido, sensacion
+   limpia y juvenil, sin personajes, imagenes ni logotipos de Pokemon,
+   sin caricaturas. Tipografia legible y academica (Plus Jakarta Sans /
+   JetBrains Mono). Los datos siguen viendose como un dashboard
+   institucional: no se toca ningun dato ni cifra, solo color y forma.
+   Todas las variables de color viven en este archivo (@theme y :root).
+   Los colores antiguos (crema/beige #F5F2E8, #D8D3C4 y naranja #E89B38)
+   se reasignan aqui mismo a la nueva paleta, para que el cambio sea
+   consistente en todas las secciones sin tocar la logica de cada vista.
+   Colores semanticos que se conservan solo como semaforo: --color-alert
+   (ambar) para advertencias y --color-critical (rojo) para riesgo critico
+   o efectos negativos. Todo lo demas es verde, blanco, azul o negro.
+   ========================================================================== */
 
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest: #0A3D1E;
+  --color-institutional: #0F7A37;
+  --color-poke-green: #16A34A;
+  --color-poke-blue: #1D4ED8;
+  --color-poke-blue-bright: #2563EB;
+  --color-ink: #0B0F0E;
+  --color-paper: #FFFFFF;
+  --color-surface: #F2F7F3;
+  --color-surface-blue: #EEF4FB;
+  --color-line: #CBD5E1;
+  --color-sage: #7ED491;
+  --color-cream: #FFFFFF;
+  --color-alert: #D97706;
+  --color-critical: #B91C1C;
+  --color-emerald-50: #EFF8F1;
+  --color-emerald-100: #DCEFE2;
+  --color-emerald-200: #BCE0C8;
+  --color-emerald-300: #8ACBA2;
+  --color-emerald-400: #4CAF6E;
+  --color-emerald-500: #1E9E4A;
+  --color-emerald-600: #0F7A37;
+  --color-emerald-700: #0B5C2A;
+  --color-emerald-800: #0A3D1E;
+  --color-emerald-900: #0A2E18;
+  --color-emerald-950: #062A14;
+  --color-green-50: #EFF8F1;
+  --color-green-100: #DCEFE2;
+  --color-green-200: #BCE0C8;
+  --color-green-300: #8ACBA2;
+  --color-green-400: #4CAF6E;
+  --color-green-500: #1E9E4A;
+  --color-green-600: #0F7A37;
+  --color-green-700: #0B5C2A;
+  --color-green-800: #0A3D1E;
+  --color-green-900: #0A2E18;
+  --color-green-950: #062A14;
+  --color-blue-50: #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-400: #60A5FA;
+  --color-blue-500: #3B82F6;
+  --color-blue-600: #2563EB;
+  --color-blue-700: #1D4ED8;
+  --color-blue-800: #1E40AF;
+  --color-blue-900: #172554;
+  --color-blue-950: #0A1633;
+  --color-sky-50: #EFF6FF;
+  --color-sky-100: #E0F2FE;
+  --color-sky-200: #BAE6FD;
+  --color-sky-300: #7DD3FC;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+  --color-sky-600: #0284C7;
+  --color-sky-700: #0369A1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0C4A6E;
+  --color-sky-950: #082F49;
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #EEF4FB;
+  --color-slate-200: #DCE6F2;
+  --color-slate-300: #C3D2E4;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #0B0F0E;
+  --color-slate-950: #05080A;
+  --color-stone-50: #F8FAFC;
+  --color-stone-100: #EEF4FB;
+  --color-stone-200: #E2E8F0;
+  --color-stone-300: #CBD5E1;
+  --color-stone-400: #94A3B8;
+  --color-stone-500: #64748B;
+  --color-stone-600: #475569;
+  --color-stone-700: #334155;
+  --color-stone-800: #1E293B;
+  --color-stone-900: #0F172A;
+  --color-stone-950: #020617;
+  --color-gray-50: #F8FAFC;
+  --color-gray-100: #EEF4FB;
+  --color-gray-200: #E2E8F0;
+  --color-gray-300: #CBD5E1;
+  --color-gray-400: #94A3B8;
+  --color-gray-500: #64748B;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1E293B;
+  --color-gray-900: #0B0F0E;
+  --color-gray-950: #05080A;
+  --color-zinc-50: #F8FAFC;
+  --color-zinc-100: #EEF4FB;
+  --color-zinc-200: #E2E8F0;
+  --color-zinc-300: #CBD5E1;
+  --color-zinc-400: #94A3B8;
+  --color-zinc-500: #64748B;
+  --color-zinc-600: #475569;
+  --color-zinc-700: #334155;
+  --color-zinc-800: #1E293B;
+  --color-zinc-900: #0B0F0E;
+  --color-zinc-950: #05080A;
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #EEF4FB;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0B0F0E;
+  --color-neutral-950: #05080A;
+}
+
+:root {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest: #0A3D1E;
+  --color-institutional: #0F7A37;
+  --color-poke-green: #16A34A;
+  --color-poke-blue: #1D4ED8;
+  --color-poke-blue-bright: #2563EB;
+  --color-sage: #7ED491;
+  --color-cream: #FFFFFF;
+  --color-ink: #0B0F0E;
+  --color-alert: #D97706;
+  --color-critical: #B91C1C;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: #FFFFFF;
+    color: #0B0F0E;
   }
-
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
   }
-
   .font-mono, .tabular-nums {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+  ::selection {
+    background-color: rgb(37 99 235 / 0.18);
+    color: #0A3D1E;
+  }
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+  .leaflet-container {
+    background: #EEF4FB;
+    font-family: var(--font-sans);
+  }
+  .recharts-wrapper:focus {
+    outline: none;
+  }
+  .recharts-cartesian-axis-tick text {
+    fill: #475569;
+  }
 }
+
+@layer components {
+  .sr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1.5px solid #0F7A37;
+    background-color: #EFF8F1;
+    color: #0B5C2A;
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    line-height: 1.4;
+  }
+  .sr-badge--blue {
+    border-color: #1D4ED8;
+    background-color: #EFF6FF;
+    color: #1E40AF;
+  }
+  .sr-card {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgb(11 15 14 / 0.05);
+  }
+}
+
+/* Reasignacion de los colores heredados (clases Tailwind arbitrarias).
+   Reglas sin capa para imponerse a las utilidades generadas. */
+.bg-\[\#183D2B\] { background-color: #0A3D1E; }
+.bg-\[\#2E6B45\] { background-color: #0F7A37; }
+.bg-\[\#F5F2E8\] { background-color: #EEF4FB; }
+.bg-\[\#EAE4D3\] { background-color: #DBEAFE; }
+.bg-\[\#FBF9F4\] { background-color: #FFFFFF; }
+.bg-\[\#E89B38\] { background-color: #1D4ED8; }
+.bg-\[\#d48827\] { background-color: #1E40AF; }
+.bg-\[\#FFF9ED\] { background-color: #EFF6FF; }
+.bg-\[\#7FB069\] { background-color: #2563EB; }
+.bg-\[\#122F21\] { background-color: #062A14; }
+.bg-\[\#D8D3C4\] { background-color: #DCE6F2; }
+.bg-\[\#E6E0D0\] { background-color: #E8EEF5; }
+.bg-\[\#E8E3D5\] { background-color: #E8EEF5; }
+.hover\:bg-\[\#2E6B45\]:hover { background-color: #0B5C2A; }
+.hover\:bg-\[\#E89B38\]:hover { background-color: #1E40AF; }
+.hover\:bg-\[\#EAE4D3\]:hover { background-color: #DBEAFE; }
+.hover\:bg-\[\#F5F2E8\]:hover { background-color: #EEF4FB; }
+.hover\:bg-\[\#d48827\]:hover { background-color: #1E40AF; }
+.text-\[\#183D2B\] { color: #0A3D1E; }
+.text-\[\#2E6B45\] { color: #0F7A37; }
+.text-\[\#333B37\] { color: #0B0F0E; }
+.text-\[\#5A655E\] { color: #475569; }
+.text-\[\#A8C686\] { color: #7ED491; }
+.text-\[\#E89B38\] { color: #1D4ED8; }
+.text-\[\#9C6114\] { color: #1E40AF; }
+.text-\[\#68736C\] { color: #64748B; }
+.text-\[\#3D4A40\] { color: #334155; }
+.hover\:text-\[\#183D2B\]:hover { color: #0F7A37; }
+.border-\[\#183D2B\] { border-color: #0F7A37; }
+.border-\[\#2E6B45\] { border-color: #0F7A37; }
+.border-\[\#D8D3C4\] { border-color: #CBD5E1; }
+.border-\[\#EAE4D3\] { border-color: #CBD5E1; }
+.border-\[\#E6E0D0\] { border-color: #CBD5E1; }
+.border-\[\#E8E3D5\] { border-color: #CBD5E1; }
+.border-\[\#E89B38\] { border-color: #1D4ED8; }
+.border-\[\#A8C686\] { border-color: #7ED491; }
+.border-\[\#B8C2BA\] { border-color: #B6C6D8; }
+.border-\[\#E89B38\]\/40 { border-color: rgb(29 78 216 / 0.4); }
+.border-\[\#E89B38\]\/50 { border-color: rgb(29 78 216 / 0.5); }
+.selection\:bg-\[\#2E6B45\]\/20::selection { background-color: rgb(37 99 235 / 0.2); }
+.selection\:text-\[\#183D2B\]::selection { color: #0A3D1E; }
+[class*="rounded-full"][class*="bg-"] {
+  box-shadow: inset 0 0 0 1px rgb(11 15 14 / 0.10);
+}
+
+/* Graficos y mapas: atributos fill / stroke en SVG y Recharts. */
+[fill="#183D2B"] { fill: #0A3D1E; }
+[fill="#2E6B45"] { fill: #0F7A37; }
+[fill="#7FB069"] { fill: #2563EB; }
+[fill="#A8C686"] { fill: #7ED491; }
+[fill="#F5F2E8"] { fill: #EEF4FB; }
+[fill="#FDFCF8"] { fill: #FFFFFF; }
+[fill="#F0F7F2"] { fill: #EDF7F0; }
+[fill="#E89B38"] { fill: #2563EB; }
+[fill="#DCE8D5"] { fill: #DBEAFE; }
+[fill="#D6C49B"] { fill: #BFDBFE; }
+[fill="#EAE4D3"] { fill: #DBEAFE; }
+[fill="#E2E6DF"] { fill: #E8EEF5; }
+[fill="#EDF2EC"] { fill: #F2F7FB; }
+[fill="#9C6114"] { fill: #1E40AF; }
+[fill="#333B37"] { fill: #0B0F0E; }
+[fill="#5A655E"] { fill: #475569; }
+[fill="#68736C"] { fill: #64748B; }
+[fill="#3D4A40"] { fill: #334155; }
+[stroke="#2E6B45"] { stroke: #0F7A37; }
+[stroke="#E89B38"] { stroke: #2563EB; }
+[stroke="#A8C686"] { stroke: #7ED491; }
+[stroke="#B8C2BA"] { stroke: #B6C6D8; }
+[stroke="#DFE6DD"] { stroke: #DCE6F2; }
+[stroke="#D6C49B"] { stroke: #93C5FD; }
+
+/* Estilos en linea (React Flow, leyendas y barras de Gantt / presupuesto). */
+div[style*="#183D2B"][style*="background"], span[style*="#183D2B"][style*="background"] { background-color: #0A3D1E !important; }
+div[style*="#2E6B45"][style*="background"], span[style*="#2E6B45"][style*="background"] { background-color: #0F7A37 !important; }
+div[style*="#E89B38"][style*="background"], span[style*="#E89B38"][style*="background"] { background-color: #2563EB !important; }
+div[style*="linear-gradient(90deg, #DCE8D5, #183D2B)"] { background-image: linear-gradient(90deg, #DBEAFE, #0F7A37) !important; }
+.react-flow__node[style*="#183D2B"] { background-color: #0A3D1E !important; border-color: #7ED491 !important; }
+.react-flow__edge-path[style*="#E89B38"] { stroke: #2563EB !important; }
+.react-flow__controls button { background: #FFFFFF; color: #0B0F0E; border-color: #CBD5E1; }
+.react-flow__attribution { background: transparent; color: #64748B; }
 
 @media print {
   aside, .no-print {
     display: none !important;
   }
-  main {
-    margin: 0 !important;
-    padding: 0 !important;
+  body {
+    background: #FFFFFF !important;
   }
 }

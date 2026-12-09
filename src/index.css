@@ -329,3 +329,15 @@ div[style*="linear-gradient(90deg, #DCE8D5, #183D2B)"] { background-image: linea
 .stroke-amber-700 { stroke: #1D4ED8; }
 .stroke-amber-800 { stroke: #1E40AF; }
 .stroke-amber-900 { stroke: #172554; }
+/* Estilos en linea serializados como rgb(): React escribe los colores
+   hexadecimales como rgb(r, g, b) en el atributo style. Barras del Gantt,
+   leyendas y fondos que usan los hex antiguos (naranja #E89B38 de las
+   actividades 'Condicionada', verdes y crema heredados). */
+[style*="rgb(232, 155, 56)"][style*="background"] { background-color: #2563EB !important; }
+[style*="rgb(24, 61, 43)"][style*="background"] { background-color: #0A3D1E !important; }
+[style*="rgb(46, 107, 69)"][style*="background"] { background-color: #0F7A37 !important; }
+[style*="rgb(127, 176, 105)"][style*="background"] { background-color: #2563EB !important; }
+[style*="rgb(245, 242, 232)"][style*="background"] { background-color: #EEF4FB !important; }
+[style*="rgb(232, 155, 56)"][style*="fill"] { fill: #2563EB !important; }
+[style*="rgb(46, 107, 69)"][style*="fill"] { fill: #0F7A37 !important; }
+[style*="rgb(24, 61, 43)"][style*="fill"] { fill: #0A3D1E !important; }

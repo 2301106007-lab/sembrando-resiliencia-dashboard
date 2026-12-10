@@ -29,7 +29,7 @@ export function Gauge({ label, value, min, max, target, unit, note, baseline, ta
         <g className="text-stone-200"><path d="M 22 95 A 78 78 0 0 1 178 95" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" /></g>
         <g className={s.text}><path d={vd} fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" /></g>
         <text x="100" y="88" textAnchor="middle" fontSize="22" fontWeight="800" fill="currentColor" className="text-emerald-950">{value}</text>
-        <text x="100" y="104" textAnchor="middle" fontSize="11" fill="currentColor" className="text-stone-500">{unit} - meta {target}</text>
+        <text x="100" y="104" textAnchor="middle" fontSize="11" fill="currentColor" className="text-stone-500">{unit} - meta {targetLabel ?? target}</text>
       </svg>
       <span className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${s.badge}`}>{s.label}</span>
       <div className="text-[11px] text-stone-500 mt-1">Linea base {baseline ?? min} {unit} a meta {targetLabel ?? target} {unit}{note ? ` - ${note}` : ''}</div>

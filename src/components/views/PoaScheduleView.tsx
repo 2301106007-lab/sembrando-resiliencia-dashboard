@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CalendarClock, Zap, BookOpen, AlertTriangle, RotateCcw } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
-import { PoaGantt } from '../PoaGantt';
+import { PoaGantt } from '../PoaGantt'; import { DetailFold } from '../DetailFold';
 
 export const PoaScheduleView: React.FC = () => {
   const { activities, updateActivity, openProvenance, openStressTest } = useInstitutional();
@@ -103,7 +103,7 @@ export const PoaScheduleView: React.FC = () => {
               Simulador de Afectación del POA (Retraso, Falta de Personal, Recorte Presupuestario)
             </h3>
             <p className="text-xs text-[#5A655E]">
-              Evalúa cómo el retraso o recorte de un paquete altera la ventana agrícola local e impacta objetivos e indicadores MEAL.
+              <DetailFold title="Qué evalúa este simulador" subtitle="Retraso o recorte de un paquete · Ventana agrícola local · Objetivos e indicadores MEAL · Toca para leer el detalle">Evalúa cómo el retraso o recorte de un paquete altera la ventana agrícola local e impacta objetivos e indicadores MEAL.</DetailFold>
             </p>
           </div>
           <button
@@ -240,8 +240,8 @@ export const PoaScheduleView: React.FC = () => {
                 </td>
                 <td className="py-2.5 pr-3">
                   <div className="font-bold text-[#183D2B]">{a.name}</div>
-                  <div className="text-[11px] text-[#5A655E] mt-0.5">Producto: {a.verifiableProduct}</div>
-                  <div className="text-[11px] text-[#2E6B45]">Depende de: {a.mainDependency}</div>
+                  <DetailFold title="Producto verificable y dependencia" subtitle="Producto y dependencia principal de esta actividad · Toca para leer el detalle"><div className="text-[11px] text-[#5A655E] mt-0.5">Producto: {a.verifiableProduct}</div>
+                  <div className="text-[11px] text-[#2E6B45]">Depende de: {a.mainDependency}</div></DetailFold>
                 </td>
                 <td className="py-2.5 pr-3">{a.responsible}</td>
                 <td className="py-2.5 pr-3 font-mono tabular-nums whitespace-nowrap">

@@ -90,7 +90,7 @@ export const ExecutiveDashboardView: React.FC = () => {
   ];
 
   const radarData = (lastSimulation ? lastSimulation.dimensions : baselineDimensions).map((d) => ({
-    dimension: d.name.replace(/^\d+\.\s*/, ''),
+    dimension: ({ 'Flexibilidad estratégica': 'Flexibilidad', 'Robustez del POA y gestión adaptativa': 'POA y adaptación', 'Sensibilidad del sistema MEAL y alertas tempranas': 'MEAL y alertas', 'Solidez de gobernanza y plan de sucesión': 'Gobernanza y sucesión', 'Protocolo de crisis, ética y continuidad': 'Crisis y continuidad' } as Record<string, string>)[d.name.replace(/^\d+\.\s*/, '')] ?? d.name.replace(/^\d+\.\s*/, ''),
     Base: d.beforeScore,
     PostChoque: d.afterScore,
   }));

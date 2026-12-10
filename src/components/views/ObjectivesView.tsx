@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Target, BookOpen, Zap, SlidersHorizontal } from 'lucide-react';
-import { useInstitutional } from '../../context/InstitutionalContext';
+import { useInstitutional } from '../../context/InstitutionalContext'; import { DetailFold } from '../DetailFold';
 
 export const ObjectivesView: React.FC = () => {
   const { objectives, updateObjective, activities, indicators, openProvenance, openStressTest } = useInstitutional();
@@ -28,7 +28,7 @@ export const ObjectivesView: React.FC = () => {
             Objetivos Estratégicos Externos (OEE 1–4) e Internos (OEI 1–2)
           </h2>
           <p className="text-xs text-[#5A655E] mt-1">
-            Cada objetivo enlaza sus metas provisionales, estado de línea base, presupuesto, actividades del POA e indicadores MEAL.
+            <DetailFold title="Qué enlaza cada objetivo" subtitle="Metas provisionales · Línea base · Presupuesto · POA e indicadores MEAL · Toca para leer el detalle">Cada objetivo enlaza sus metas provisionales, estado de línea base, presupuesto, actividades del POA e indicadores MEAL.</DetailFold>
           </p>
         </div>
 
@@ -74,7 +74,7 @@ export const ObjectivesView: React.FC = () => {
                   </select>
                 </div>
 
-                <p className="text-xs text-[#333B37]">{obj.description}</p>
+                <DetailFold title="Descripción del objetivo" subtitle="Qué busca este objetivo · Metas, presupuesto y responsable abajo · Toca para leer el detalle"><p className="text-xs text-[#333B37]">{obj.description}</p></DetailFold>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#FBF9F4] p-3 rounded">
                   <div>

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 
 const COLS = [
-{ id: 'toc-insumos', x: 16, title: 'INSUMOS', fill: '#183D2B', color: '#FFFFFF', items: ['Financiamiento plurianual', '10 técnicos · 60 promotores', 'Alianzas · MEAL offline'] },
-{ id: 'toc-actividades', x: 196, title: 'ACTIVIDADES', fill: '#2E6B45', color: '#FFFFFF', items: ['Diagnóstico participativo', 'Escuelas de Campo (ECA)', 'Bancos de semillas', 'Suelo y agua · Gobernanza'] },
-{ id: 'toc-outputs', x: 376, title: 'PRODUCTOS', fill: '#F5F2E8', color: '#183D2B', items: ['Promotores activos', 'Parcelas y bancos (10–30)', 'Acuerdos · Registros MEAL'] },
-{ id: 'toc-outcomes', x: 556, title: 'RESULTADOS', fill: '#FFFFFF', color: '#183D2B', items: ['R1–2 Capacidades y adopción', 'R3–4 Diversificación y HDDS', 'Reservas y respuesta a choques'] },
-{ id: 'toc-impacto', x: 736, title: 'IMPACTO', fill: '#183D2B', color: '#A8C686', items: ['Sistemas alimentarios', 'más resilientes en', 'Oaxaca y Chiapas'] },
+{ id: 'mapa-insumos', x: 16, title: 'INSUMOS', fill: '#183D2B', color: '#FFFFFF', items: ['Financiamiento plurianual', '10 técnicos · 60 promotores', 'Alianzas · MEAL offline'] },
+{ id: 'mapa-actividades', x: 196, title: 'ACTIVIDADES', fill: '#2E6B45', color: '#FFFFFF', items: ['Diagnóstico participativo', 'Escuelas de Campo (ECA)', 'Bancos de semillas', 'Suelo y agua · Gobernanza'] },
+{ id: 'mapa-outputs', x: 376, title: 'PRODUCTOS', fill: '#F5F2E8', color: '#183D2B', items: ['Promotores activos', 'Parcelas y bancos (10–30)', 'Acuerdos · Registros MEAL'] },
+{ id: 'mapa-outcomes', x: 556, title: 'RESULTADOS', fill: '#FFFFFF', color: '#183D2B', items: ['R1–2 Capacidades y adopción', 'R3–4 Diversificación y HDDS', 'Reservas y respuesta a choques'] },
+{ id: 'mapa-impacto', x: 736, title: 'IMPACTO', fill: '#183D2B', color: '#A8C686', items: ['Sistemas alimentarios', 'más resilientes en', 'Oaxaca y Chiapas'] },
 ];
 
 export const TheoryMapSvg: React.FC = () => {

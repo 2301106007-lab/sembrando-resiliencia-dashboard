@@ -60,6 +60,7 @@
   --color-green-900: #0A2E18;
   --color-green-950: #062A14;
   --color-blue-50: #EFF6FF;
+
   --color-blue-100: #DBEAFE;
   --color-blue-200: #BFDBFE;
   --color-blue-300: #93C5FD;
@@ -341,3 +342,9 @@ div[style*="linear-gradient(90deg, #DCE8D5, #183D2B)"] { background-image: linea
 [style*="rgb(232, 155, 56)"][style*="fill"] { fill: #2563EB !important; }
 [style*="rgb(46, 107, 69)"][style*="fill"] { fill: #0F7A37 !important; }
 [style*="rgb(24, 61, 43)"][style*="fill"] { fill: #0A3D1E !important; }
+
+/* Auditoría visual: acordeones y lectura más escaneable (sin tocar datos) */
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary:focus-visible, button:focus-visible { outline: 2px solid #0F7A37; outline-offset: 2px; }
+details[open] { border-color: #0F7A37; }

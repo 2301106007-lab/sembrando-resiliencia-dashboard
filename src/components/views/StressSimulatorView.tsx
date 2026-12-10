@@ -35,7 +35,7 @@ export const StressSimulatorView: React.FC = () => {
     lastSimulation,
     setLastSimulation,
     createSnapshot,
-    setActiveModule, baselineOverall,
+    setActiveModule,
   } = useInstitutional();
 
   const [selectedPresetId, setSelectedPresetId] = useState<string>('preset-mes18');

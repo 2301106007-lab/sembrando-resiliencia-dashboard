@@ -3,7 +3,7 @@ import { Scale, AlertTriangle, ShieldCheck, Zap, BookOpen, CheckCircle2 } from '
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { ABP2_GOVERNANCE_ORGANS } from '../../data/abp2Data';
 import { OrgChartSvg } from '../OrgChartSvg';
-import { StressCharts } from '../StressCharts';
+import { StressCharts } from '../StressCharts'; import { DetailFold } from '../DetailFold';
 
 export const GovernanceView: React.FC = () => {
   const { raciRows, updateRaciRow, openProvenance, openStressTest } = useInstitutional();
@@ -78,7 +78,7 @@ export const GovernanceView: React.FC = () => {
         <div className="space-y-1">
           <div className="font-bold text-[#9C6114]">Separación estricta entre facultades jurídicas/bancarias, gestión administrativa y autonomía comunitaria</div>
           <p>
-            Según ABP 2 (Pág. 39–42): (1) La matriz RACI es una guía administrativa y <strong>no sustituye estatutos ni poderes notariales/bancarios</strong>; (2) El umbral de gastos extraordinarios de <strong>MXN $250,000</strong> requiere formalización en política financiera; (3) La columna comunitaria <strong>no traslada responsabilidades legales o financieras</strong> de la ONG a las asambleas.
+            <DetailFold title="Advertencia legal: qué no sustituye la matriz RACI" subtitle="RACI es guía administrativa · Umbral de gastos extraordinarios: MXN $250,000 · La columna comunitaria no traslada responsabilidades · Toca para leer el detalle" kicker="Umbral: MXN $250,000">Según ABP 2 (Pág. 39–42): (1) La matriz RACI es una guía administrativa y <strong>no sustituye estatutos ni poderes notariales/bancarios</strong>; (2) El umbral de gastos extraordinarios de <strong>MXN $250,000</strong> requiere formalización en política financiera; (3) La columna comunitaria <strong>no traslada responsabilidades legales o financieras</strong> de la ONG a las asambleas.</DetailFold>
           </p>
         </div>
       </div>
@@ -104,7 +104,7 @@ export const GovernanceView: React.FC = () => {
                 <span>{org.canApproveBankPayments ? 'Facultad bancaria' : 'Sin firma bancaria'}</span>
               </div>
               <h3 className="text-sm font-bold text-[#183D2B]">{org.name}</h3>
-              <p className="text-[11px] text-[#5A655E] bg-[#FBF9F4] p-2 rounded">{org.legalVsAdminNote}</p>
+              <DetailFold title="Nota legal del órgano" subtitle="Qué distingue lo jurídico de lo administrativo en este órgano · Toca para leer el detalle"><p className="text-[11px] text-[#5A655E] bg-[#FBF9F4] p-2 rounded">{org.legalVsAdminNote}</p></DetailFold>
               <div>
                 <div className="font-semibold text-[#183D2B] mb-1">Funciones clave</div>
                 <ul className="space-y-0.5 list-disc pl-4 text-[#333B37]">
@@ -251,7 +251,7 @@ export const GovernanceView: React.FC = () => {
                 </ul>
               )}
               <div className="mt-3 pt-2 border-t border-[#EAE4D3] text-[11px] text-[#5A655E]">
-                <strong>Protocolo ético y quejas (Sec. 4.5):</strong> Canales presenciales, telefónicos, buzones y remotos; prohibida la remisión de denuncias contra la Dirección a la propia persona señalada.
+                <strong>Protocolo ético y quejas (Sec. 4.5):</strong> <DetailFold title="Protocolo ético y de quejas" subtitle="Canales presenciales, telefónicos, buzones y remotos · Las denuncias contra la Dirección no se remiten a la propia persona señalada · Toca para leer el detalle">Canales presenciales, telefónicos, buzones y remotos; prohibida la remisión de denuncias contra la Dirección a la propia persona señalada.</DetailFold>
               </div>
             </div>
           </div>

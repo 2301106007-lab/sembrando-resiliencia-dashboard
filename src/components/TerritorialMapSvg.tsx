@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Info, ShieldAlert } from 'lucide-react';
+import { MapPin, Info, ShieldAlert } from 'lucide-react'; import { DetailFold } from './DetailFold';
 
 interface TerritorialMapSvgProps {
   compact?: boolean;

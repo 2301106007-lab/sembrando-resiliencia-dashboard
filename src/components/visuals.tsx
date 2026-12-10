@@ -14,7 +14,7 @@ export function semaforo(pct: number): Semaforo {
   return { bar: 'bg-red-700', text: 'text-red-700', badge: 'bg-red-100 text-red-800', label: 'Rojo - rezago' };
 }
 
-export function Gauge({ label, value, min, max, target, unit, note }: { label: string; value: number; min: number; max: number; target: number; unit: string; note?: string }) {
+export function Gauge({ label, value, min, max, target, unit, note, baseline, targetLabel }: { label: string; value: number; min: number; max: number; target: number; unit: string; note?: string; baseline?: number; targetLabel?: string }) {
   const pct = Math.max(0, Math.min(100, ((value - min) / (max - min)) * 100));
   const s = semaforo((value / target) * 100);
   const angle = (pct / 100) * 180;
@@ -23,7 +23,7 @@ export function Gauge({ label, value, min, max, target, unit, note }: { label: s
   const y = 95 - 78 * Math.sin(rad);
   const vd = `M 22 95 A 78 78 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`;
   return (
-    <div className="bg-white border border-stone-300 rounded-lg p-4 text-center" role="img" aria-label={`${label}: ${value} ${unit}, meta ${target} ${unit}`}>
+    <div className="bg-white border border-stone-300 rounded-lg p-4 text-center" role="img" aria-label={`${label}: ${value} ${unit}, meta ${targetLabel ?? target} ${unit}`}>
       <div className="text-xs font-bold uppercase tracking-wide text-emerald-950">{label}</div>
       <svg viewBox="0 0 200 110" className="w-full max-w-[220px] mx-auto" aria-hidden="true">
         <g className="text-stone-200"><path d="M 22 95 A 78 78 0 0 1 178 95" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" /></g>
@@ -32,7 +32,7 @@ export function Gauge({ label, value, min, max, target, unit, note }: { label: s
         <text x="100" y="104" textAnchor="middle" fontSize="11" fill="currentColor" className="text-stone-500">{unit} - meta {target}</text>
       </svg>
       <span className={`inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${s.badge}`}>{s.label}</span>
-      <div className="text-[11px] text-stone-500 mt-1">Linea base {min} {unit} a meta {target} {unit}{note ? ` - ${note}` : ''}</div>
+      <div className="text-[11px] text-stone-500 mt-1">Linea base {baseline ?? min} {unit} a meta {targetLabel ?? target} {unit}{note ? ` - ${note}` : ''}</div>
     </div>
   );
 }

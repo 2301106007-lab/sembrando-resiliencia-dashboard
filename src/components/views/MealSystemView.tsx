@@ -94,7 +94,7 @@ export const MealSystemView: React.FC = () => {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-3">
           <Gauge label="Rendimiento de maiz" value={1.1} min={1.1} max={1.43} target={1.43} unit="t/ha" note="Meta ABP 2" />
-          <Gauge label="Diversidad de dieta (HDDS)" value={3.2} min={3.2} max={4.0} target={4.0} unit="puntos" note="Meta 4.0 en los gauges" />
+          <Gauge label="Diversidad de dieta (HDDS)" value={3.2} min={3.2} max={4.0} target={4.0} unit="puntos" note="Meta aprobada: HDDS 4.0" targetLabel="4.0" />
           <Gauge label="Bancos de semillas" value={0} min={0} max={30} target={30} unit="bancos" />
           <Gauge label="Promotores formados" value={0} min={0} max={60} target={60} unit="promotores" />
           <Gauge label="Reserva alimentaria" value={0} min={0} max={3} target={3} unit="meses" />

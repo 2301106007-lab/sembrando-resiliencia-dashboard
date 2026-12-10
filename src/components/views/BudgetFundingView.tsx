@@ -3,7 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 
 import { Wallet, AlertTriangle, Plus, Zap, BookOpen, CheckCircle2, FileSpreadsheet } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { DonorFundingRecord } from '../../types/institutional';
-import { ProcurementPlan } from '../ProcurementPlan';
+import { ProcurementPlan } from '../ProcurementPlan'; import { DetailFold } from '../DetailFold';
 import { BuyerPersonas } from '../BuyerPersonas';
 import { DonorJourney } from '../DonorJourney';
 import { CampaignCards } from '../CampaignCards';
@@ -129,12 +129,12 @@ export const BudgetFundingView: React.FC = () => {
               <div className="font-bold text-[#183D2B] text-sm">
                 Procuración para Corregir el Presupuesto · Propuesta Técnica FAA Subvención FAA (donante no divulgado — confidencial) (24 meses · 2027–2028)
               </div>
-              <p className="text-[#333B37]">
+              <DetailFold title="Detalle de la corrección presupuestaria" subtitle="Propuesta Técnica FAA, 24 meses · Toca para leer el detalle" kicker="MXN $11,204,600 solicitados"><p className="text-[#333B37]">
                 La solicitud firmada el <strong className="font-mono">{PROPUESTA_META.submissionDate}</strong> por{' '}
                 <strong>{PROPUESTA_META.legalRepresentative}</strong> corrige la estructura genérica del ABP 2 ($18.10M / $19.10M en 36 meses) hacia un presupuesto detallado por partidas para 24 meses (01/01/2027–31/12/2028) por{' '}
                 <strong className="font-mono text-[#183D2B]">MXN $11,204,600.00</strong> (ajuste de alcance de{' '}
                 <strong className="font-mono">-{reductionVsAbp2Declared.toLocaleString('es-MX')} MXN</strong> frente a ABP 2 trienal).
-              </p>
+              </p></DetailFold>
             </div>
           </div>
 
@@ -181,10 +181,10 @@ export const BudgetFundingView: React.FC = () => {
             <AlertTriangle className="w-4 h-4 text-[#C94C4C] shrink-0 mt-0.5" />
             <div>
               <div className="font-bold text-[#C94C4C]">Discrepancia ABP 2 Año 1: MXN $1,000,000 (Pág. 7, 29–30)</div>
-              <p className="text-[#333B37] mt-0.5">
+              <DetailFold title="Detalle: discrepancia de $1,000,000" subtitle="Año 1: 6 partidas vs. total declarado · Toca para leer el detalle"><p className="text-[#333B37] mt-0.5">
                 Las 6 partidas del Año 1 suman <strong className="font-mono">$8,250,000</strong> frente al techo declarado de{' '}
                 <strong className="font-mono">$7,250,000</strong> ($18.1M vs. $19.1M trienal).
-              </p>
+              </p></DetailFold>
             </div>
           </div>
 
@@ -194,12 +194,12 @@ export const BudgetFundingView: React.FC = () => {
               <div className="font-bold text-[#9C6114]">
                 Revisión de Fórmula en Hoja FAA: MXN $791,750 (Propuesta Pág. 1–4)
               </div>
-              <p className="text-[#333B37] mt-0.5">
+              <DetailFold title="Detalle: revisión de fórmula FAA" subtitle="$791,750 de diferencia en la base · Toca para leer el detalle"><p className="text-[#333B37] mt-0.5">
                 Salarios ($3,150,000) + Equipo ($118,000) + Actividades ($6,126,250) ={' '}
                 <strong className="font-mono">$9,394,250</strong> directos (+ $1,018,600 indirectos 10% ={' '}
                 <strong className="font-mono">$10,412,850</strong>), mientras la celda de base declarada ($10,186,000) arroja{' '}
                 <strong className="font-mono">$11,204,600</strong>. Confirmar base Minimis con RSA/FHI 360.
-              </p>
+              </p></DetailFold>
             </div>
           </div>
         </div>
@@ -349,7 +349,7 @@ export const BudgetFundingView: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5 bg-[#FBF9F4] border border-[#EAE4D3] rounded p-4 space-y-2.5">
-              <div className="font-bold text-[#183D2B]">¿Qué corrige frente al ABP 2?</div>
+              <DetailFold title="Qué corrige frente al ABP 2" subtitle="Sustituye globales, elimina equipos inviables, ajusta plantilla y separa MEAL · Toca para ver el detalle">
               <ul className="space-y-1.5 text-[#333B37] list-disc pl-4">
                 <li>
                   <strong>Sustituye globales opacos:</strong> Desglosa costos de Años 2 y 3 que en ABP 2 figuraban como montos únicos ($5.67M y $5.18M) mediante precios unitarios para 30 comunidades y 600 familias.
@@ -363,7 +363,7 @@ export const BudgetFundingView: React.FC = () => {
                 <li>
                   <strong>Separa MEAL y Salvaguardas:</strong> Asigna $288k salarial (40% LOE) + $456,250 operativos (3.3.1) + $11k exclusivos para canal de quejas (3.2.1).
                 </li>
-              </ul>
+              </ul></DetailFold>
             </div>
           </div>
         )}

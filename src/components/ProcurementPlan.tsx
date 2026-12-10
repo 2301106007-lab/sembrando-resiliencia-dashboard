@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle, Handshake, Megaphone, Target, Users } from 'lucide-react';
+import { ExampleCampaign } from './ExampleCampaign';
 
 const motor1 = [
   { fuente: 'Extensión FAA — canal confidencial', monto: '$3,000,000', prob: '0.4', pond: '$1,200,000' },
@@ -21,7 +22,7 @@ export const ProcurementPlan: React.FC = () => {
     <section id="di-procuracion" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Plan de procuración 2029</p>
       <h2 className="mt-1 text-lg font-bold text-slate-900">Tres motores para sostener el 2029</h2>
-      <p className="mt-1 max-w-3xl text-sm text-slate-600">La procuración no es una sola apuesta: combina grandes donantes, donantes recurrentes y campañas. La meta de cada motor es una suma de aspiraciones por canal. El monto ponderado es una expectativa estadística, no dinero comprometido ni recibido.</p>
+      <p className="mt-1 max-w-3xl text-sm text-slate-600">Tres motores: grandes donantes, donantes recurrentes y campañas. El ponderado es una expectativa estadística, no dinero recibido.</p>
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <div className="rounded-xl border border-slate-200 p-4">
           <div className="flex items-center gap-2"><Handshake className="h-5 w-5 text-emerald-700" /><h3 className="font-semibold text-slate-900">Motor 1 · Grandes donantes</h3></div>
@@ -62,7 +63,8 @@ export const ProcurementPlan: React.FC = () => {
           <p className="mt-3 text-xs text-slate-600">Siete campañas entre enero de 2027 y marzo de 2029. Cada una recorre la mini-ruta completa, con seguimiento a cada donante nuevo.</p>
         </div>
       </div>
-      <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">Lectura: la meta no es dinero en caja. El ponderado combina monto y probabilidad de cada canal para priorizar el esfuerzo; solo se cuenta como ingreso cuando el donante confirma.</p>
+      <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">Lectura: la meta no es dinero en caja; el ponderado prioriza el esfuerzo y solo se cuenta como ingreso cuando el donante confirma.</p>
+      <ExampleCampaign />
     </section>
   );
 };

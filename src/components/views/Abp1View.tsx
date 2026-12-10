@@ -23,7 +23,7 @@ import {
 } from '../../data/abp1Data';
 import { Abp1Deliverable } from '../../types/institutional';
 import { TerritorialMapSvg } from '../TerritorialMapSvg';
-import { StateStatsBars } from '../StateStatsBars';
+import { StateStatsBars } from '../StateStatsBars'; import { DetailFold } from '../DetailFold';
 
 export const Abp1View: React.FC = () => {
   const { deliverables, openProvenance, openStressTest, setActiveModule } = useInstitutional();

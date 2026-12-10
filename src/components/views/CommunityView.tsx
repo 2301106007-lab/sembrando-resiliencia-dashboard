@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, Globe, Info, Layers, ShieldAlert, Sprout, Target, TrendingUp, Users } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
-import { TerritorialMapSvg } from '../TerritorialMapSvg';
+import { TerritorialMapSvg } from '../TerritorialMapSvg'; import { DetailFold } from '../DetailFold';
 
 const GLOSSARY: { term: string; plain: string }[] = [
   { term: 'ABP', plain: 'Los dos documentos del proyecto: ABP 1 es el diagnóstico (qué pasa en el territorio) y ABP 2 es el plan (qué vamos a hacer).' },
@@ -22,7 +22,7 @@ export const CommunityView: React.FC = () => {
       <section className="rounded-2xl bg-[#f0fdf4] border border-[#bbf7d0] p-6 md:p-10">
         <div className="flex items-center gap-2 text-[#166534] text-xs font-bold uppercase tracking-widest"><Sprout className="w-4 h-4" /> Para las comunidades · Oaxaca y Chiapas</div>
         <h1 className="text-3xl md:text-4xl font-extrabold text-[#0b3d1e] mt-3 leading-tight">Sembrando Resiliencia, explicado en palabras sencillas</h1>
-        <p className="text-gray-700 mt-3 max-w-2xl text-base md:text-lg">Somos una organización que trabaja con familias campesinas para que haya más comida, más semillas guardadas y más fuerza frente a la sequía. Esta página explica el proyecto sin palabras difíciles.</p>
+        <p className="text-gray-700 mt-3 max-w-2xl text-base md:text-lg"><DetailFold title="Qué es Sembrando Resiliencia" subtitle="Más comida, más semillas guardadas y más fuerza frente a la sequía · Toca para leer el detalle">Somos una organización que trabaja con familias campesinas para que haya más comida, más semillas guardadas y más fuerza frente a la sequía. Esta página explica el proyecto sin palabras difíciles.</DetailFold></p>
         <div className="flex flex-wrap gap-3 mt-6">
           <button onClick={go('cover')} className="bg-[#0b3d1e] text-white font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">Ver la portada para financiadores <ArrowRight className="w-4 h-4" /></button>
           <button onClick={go('executive')} className="bg-white border border-[#166534] text-[#0b3d1e] font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">Ver el tablero general</button>

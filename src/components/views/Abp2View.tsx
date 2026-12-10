@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, AlertTriangle, CheckCircle2, Users, FileCheck2, Compass, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
-import { Abp2IdentityDiagram } from '../Abp2IdentityDiagram';
+import { Abp2IdentityDiagram } from '../Abp2IdentityDiagram'; import { DetailFold } from '../DetailFold';
 import {
   ABP2_DOCUMENT_META,
   ABP2_HUMAN_CAPITAL,
@@ -76,11 +76,11 @@ export const Abp2View: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Objetivo Central (Pág. 1–2)</div>
-              <p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.centralObjective}</p>
+              <DetailFold title="Objetivo central" subtitle="Qué busca el ABP 2 · Pág. 1–2 · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.centralObjective}</p></DetailFold>
             </div>
             <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Misión Institucional (1.2.1)</div>
-              <p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.mission}</p>
+              <DetailFold title="Misión institucional" subtitle="Sec. 1.2.1 · Dimensiones de la misión · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.mission}</p></DetailFold>
               <div className="pt-2 border-t border-[#EAE4D3] space-y-1 text-[11px]">
                 {ABP2_IDENTITY.missionDimensions.map((d) => (
                   <div key={d.label}>
@@ -91,7 +91,7 @@ export const Abp2View: React.FC = () => {
             </div>
             <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Visión 2029 y Metas Verificables</div>
-              <p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.vision}</p>
+              <DetailFold title="Visión 2029" subtitle="Metas verificables y cautela · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.vision}</p></DetailFold>
               <ul className="pt-2 border-t border-[#EAE4D3] space-y-1 text-[11px] text-[#333B37]">
                 {ABP2_IDENTITY.visionVerifiableResults.map((r, i) => (
                   <li key={i}>{r}</li>
@@ -152,7 +152,7 @@ export const Abp2View: React.FC = () => {
               </div>
               <div className="bg-[#F5F2E8] p-4 rounded">
                 <div className="font-bold text-[#183D2B] mb-2">Diferenciación y Cautela</div>
-                <p className="leading-relaxed">{ABP2_IDENTITY.valueProposition.differentiation}</p>
+                <DetailFold title="Diferenciación y cautela" subtitle="Qué distingue a la ONG · Propuesta de valor · Toca para leer el detalle"><p className="leading-relaxed">{ABP2_IDENTITY.valueProposition.differentiation}</p></DetailFold>
               </div>
             </div>
           </div>
@@ -210,7 +210,7 @@ export const Abp2View: React.FC = () => {
                 </button>
               </div>
               <p className="text-xs text-[#333B37]">
-                El documento concluye que adquirir una unidad móvil propia exige inversión elevada, calibración y especialistas difíciles de sostener.
+                <DetailFold title="Por qué se pospone la unidad móvil" subtitle="Inversión elevada, calibración y especialistas difíciles de sostener · Toca para leer el detalle">El documento concluye que adquirir una unidad móvil propia exige inversión elevada, calibración y especialistas difíciles de sostener.</DetailFold>
               </p>
               <div className="bg-[#FFF4F4] border border-[#C94C4C]/30 p-3 rounded text-xs text-[#333B37]">
                 <strong className="text-[#C94C4C]">Regla de integridad técnica:</strong> Cuando falten especialistas, no se deben sustituir análisis microbiológicos especializados por pruebas básicas presentándolas como equivalentes. Alternativa válida: convenios con ECOSUR, INIFAP o universidades.
@@ -268,7 +268,7 @@ export const Abp2View: React.FC = () => {
                   <span>{init.provenance.pageRef}</span>
                 </div>
                 <h3 className="text-base font-bold text-[#183D2B] mt-1">{init.name}</h3>
-                <p className="text-xs text-[#333B37] mt-1.5">{init.description}</p>
+                <DetailFold title="Descripción de la iniciativa" subtitle="Qué hace esta iniciativa · Alcance, actividades y productos abajo · Toca para leer el detalle"><p className="text-xs text-[#333B37] mt-1.5">{init.description}</p></DetailFold>
                 <div className="mt-2 bg-[#F5F2E8] p-2.5 rounded text-[11px] text-[#183D2B]">
                   <strong>Alcance planeado:</strong> {init.plannedTargetsNote}
                 </div>
@@ -360,7 +360,7 @@ export const Abp2View: React.FC = () => {
             Bibliografía Completa en Estilo Oxford (ABP 2 Pág. 53–54)
           </h3>
           <p className="text-xs text-[#5A655E] mb-4">
-            Distingue las referencias verificadas de las obras marcadas explícitamente en el documento para cotejo bibliográfico antes de entrega formal.
+            <DetailFold title="Cómo leer la bibliografía" subtitle="Referencias verificadas y obras por cotejar · 25 referencias · Toca para leer el detalle">Distingue las referencias verificadas de las obras marcadas explícitamente en el documento para cotejo bibliográfico antes de entrega formal.</DetailFold>
           </p>
           <div className="divide-y divide-[#EAE4D3] text-xs">
             {ABP2_OXFORD_BIBLIOGRAPHY.map((b, idx) => (

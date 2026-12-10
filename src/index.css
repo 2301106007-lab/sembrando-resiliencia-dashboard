@@ -348,3 +348,16 @@ details summary { cursor: pointer; list-style: none; }
 details summary::-webkit-details-marker { display: none; }
 details summary:focus-visible, button:focus-visible { outline: 2px solid #0F7A37; outline-offset: 2px; }
 details[open] { border-color: #0F7A37; }
+
+/* ==========================================================================
+   DESPLEGABLES .sr-fold — segunda pasada visual.
+   El titulo, el subtitulo y la cifra clave quedan visibles; el texto
+   completo queda plegado detras del boton (no se elimina ni se acorta
+   nada). Mismo estilo de acordeon que el Plan de procuracion.
+   ========================================================================== */
+.sr-fold > summary { list-style: none; }
+.sr-fold > summary::-webkit-details-marker { display: none; }
+.sr-fold .sr-fold-less { display: none; }
+.sr-fold[open] .sr-fold-more { display: none; }
+.sr-fold[open] .sr-fold-less { display: inline; }
+.sr-fold > summary:focus-visible { outline: 3px solid #0F7A37; outline-offset: 2px; border-radius: 0.5rem; }

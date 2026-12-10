@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { LineChart, AlertTriangle, CheckCircle2, BookOpen, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
-import { Gauge } from '../visuals';
+import { Gauge } from '../visuals'; import { DetailFold } from '../DetailFold';
+
 
 export const MealSystemView: React.FC = () => {
   const { indicators, updateIndicator, openProvenance, openStressTest } = useInstitutional();
@@ -47,21 +48,21 @@ export const MealSystemView: React.FC = () => {
             {validatedCount} / {indicators.length}
           </div>
           <div className="text-[11px] text-[#9C6114] mt-1">
-            Valores 2026 (1.1 t/ha, 55%, HDDS 3.2, 4.5 meses) requieren procedimiento de validación en 6 pasos (Meses 1–6).
+            <DetailFold title="Validación de la línea base 2026" subtitle="1.1 t/ha, 55%, HDDS 3.2 y 4.5 meses · Procedimiento en 6 pasos (Meses 1–6) · Toca para leer el detalle">Valores 2026 (1.1 t/ha, 55%, HDDS 3.2, 4.5 meses) requieren procedimiento de validación en 6 pasos (Meses 1–6).</DetailFold>
           </div>
         </div>
         <div className="bg-white border border-[#D8D3C4] rounded-lg p-4">
           <div className="text-[11px] text-[#5A655E]">Alertas tempranas activas</div>
           <div className="text-2xl font-bold font-mono text-[#C94C4C] mt-1 tabular-nums">{alertCount}</div>
           <div className="text-[11px] text-[#5A655E] mt-1">
-            Regla: Caída en adopción, HDDS o germinación obliga a revisar pertinencia técnica antes de expandir cobertura.
+            <DetailFold title="Regla de alerta temprana" subtitle="Caída en adopción, HDDS o germinación · Revisión técnica antes de expandir cobertura · Toca para leer el detalle">Regla: Caída en adopción, HDDS o germinación obliga a revisar pertinencia técnica antes de expandir cobertura.</DetailFold>
           </div>
         </div>
         <div className="bg-white border border-[#D8D3C4] rounded-lg p-4 flex flex-col justify-between">
           <div>
             <div className="text-[11px] font-bold text-[#183D2B]">Regla de integridad MEAL (Pág. 20–21, 32)</div>
             <p className="text-[11px] text-[#333B37] mt-1">
-              El sistema opera sin conexión en comunidades rurales y prohíbe cambiar metas retroactivamente para ocultar bajo desempeño.
+              <DetailFold title="Detalle de la regla de integridad" subtitle="Sin conexión en comunidades rurales · Metas sin cambios retroactivos · Toca para leer el detalle">El sistema opera sin conexión en comunidades rurales y prohíbe cambiar metas retroactivamente para ocultar bajo desempeño.</DetailFold>
             </p>
           </div>
           <button
@@ -90,7 +91,7 @@ export const MealSystemView: React.FC = () => {
         <div className="text-[11px] font-mono uppercase text-[#2E6B45]">MEAL · Linea base 2026 a meta</div>
         <h3 className="text-base font-bold text-[#183D2B] mt-0.5">Gauges MEAL: de la linea base a la meta</h3>
         <p className="text-xs text-[#5A655E] mt-1">
-          Los gauges muestran la linea base 2026 frente a la meta aprobada. Las lineas base no cambian; el avance se medira a partir de 2027, cuando inicia la ejecucion.
+          <DetailFold title="Cómo leer los gauges MEAL" subtitle="Línea base 2026 frente a la meta aprobada · Las líneas base no cambian · Toca para leer el detalle" kicker="1.1 → 1.43 t/ha · HDDS 3.2 → 4.0">Los gauges muestran la linea base 2026 frente a la meta aprobada. Las lineas base no cambian; el avance se medira a partir de 2027, cuando inicia la ejecucion.</DetailFold>
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-3">
           <Gauge label="Rendimiento de maiz" value={1.1} min={1.1} max={1.43} target={1.43} unit="t/ha" note="Meta ABP 2" />

@@ -89,9 +89,9 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
             <MapPin className="w-4 h-4 text-[#2E6B45]" />
             Delimitación Territorial Corregida (ABP 1 Entregable 8 · Correcciones 1–5)
           </h3>
-          <p className="text-xs text-[#5A655E] mt-0.5">
+          <DetailFold title="Delimitación territorial" subtitle="Territorio operativo nacional vs. marco regional · Toca para leer el detalle"><p className="text-xs text-[#5A655E] mt-0.5">
             Separación estricta entre territorio operativo nacional (Oaxaca y Chiapas) y marco regional de aprendizaje (Mesoamérica).
-          </p>
+          </p></DetailFold>
         </div>
         <div className="flex items-center gap-1.5">
           {(['oaxaca', 'chiapas', 'mesoamerica'] as const).map((z) => (
@@ -231,7 +231,7 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
               ) : (
                 <Info className="w-4 h-4 text-[#2E6B45] shrink-0 mt-0.5" />
               )}
-              <span>{active.note}</span>
+              <DetailFold title="Nota de la zona" subtitle={`Detalle de ${active.title} · Toca para leer el detalle`}><span>{active.note}</span></DetailFold>
             </div>
           </div>
         </div>

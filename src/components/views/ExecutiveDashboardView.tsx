@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { getResilienceCategory } from '../../engine/stressEngine';
-import { TerritorialMapSvg } from '../TerritorialMapSvg';
+import { TerritorialMapSvg } from '../TerritorialMapSvg'; import { DetailFold } from '../DetailFold';
 
 export const ExecutiveDashboardView: React.FC = () => {
   const {
@@ -205,12 +205,12 @@ export const ExecutiveDashboardView: React.FC = () => {
           <div className="font-bold text-[#183D2B] text-sm">
             Procuración de Fondos para Corregir el Presupuesto · Solicitud FAA Subvención FAA (donante no divulgado — confidencial) (24 meses · 2027–2028)
           </div>
-          <p className="text-[#333B37]">
+          <DetailFold title="Detalle del presupuesto por partida" subtitle="600 familias / 30 comunidades · Toca para leer el detalle" kicker={`MXN $11,204,600 solicitados · Brecha remanente: MXN $${financialGapMxn.toLocaleString('es-MX')}`}><p className="text-[#333B37]">
             La Propuesta Técnica (17 nov 2026) detalla el presupuesto por partida para 600 familias / 30 comunidades por{' '}
             <strong className="font-mono tabular-nums text-[#183D2B]">MXN $11,204,600</strong> solicitados ($3.15M salarios + $118k equipo + $6.13M actividades + $1.02M indirectos 10%; suma directa $10,412,850 vs fórmula $11,204,600), más{' '}
             <strong className="font-mono tabular-nums">$417,000</strong> en donaciones previas (W.K. Kellogg y PPD–PNUD/FMAM). Brecha remanente frente al techo activo:{' '}
             <strong className="font-mono tabular-nums text-[#C94C4C]">MXN ${financialGapMxn.toLocaleString('es-MX')}</strong>.
-          </p>
+          </p></DetailFold>
         </div>
         <div className="flex flex-wrap gap-2 shrink-0">
           {budgetMode !== 'propuesta_faa_11_2m' && (
@@ -264,27 +264,27 @@ export const ExecutiveDashboardView: React.FC = () => {
           <div className="space-y-2.5 text-xs">
             <div className="bg-[#FFF4F4] border border-[#C94C4C]/30 rounded p-3">
               <div className="font-bold text-[#C94C4C]">1. Discrepancia de MXN $1,000,000 en Año 1 (ABP 2 pág. 7, 29–30)</div>
-              <p className="text-[#333B37] mt-0.5">
+              <DetailFold title="Detalle: discrepancia de $1,000,000" subtitle="Año 1: 6 partidas vs. total declarado · Toca para leer el detalle"><p className="text-[#333B37] mt-0.5">
                 Las 6 partidas suman $8,250,000 frente al total declarado de $7,250,000 ($18.1M vs $19.1M trienal). El sistema permite alternar ambos criterios sin ocultar la diferencia.
-              </p>
+              </p></DetailFold>
             </div>
             <div className="bg-[#FFF9ED] border border-[#E89B38]/40 rounded p-3">
               <div className="font-bold text-[#9C6114]">2. Línea Base 2026 sin validación de campo (ABP 2 pág. 24)</div>
-              <p className="text-[#333B37] mt-0.5">
+              <DetailFold title="Detalle: línea base 2026 sin validar" subtitle="1.1 t/ha, HDDS 3.2 y 4.5 meses de déficit · Toca para leer el detalle"><p className="text-[#333B37] mt-0.5">
                 Las cifras 1.1 t/ha, 55% pérdida por canícula, HDDS 3.2 y 4.5 meses de déficit son propuestas por validar en Meses 1–6. Las metas (+30%, 300 ha, 600 familias) son provisionales.
-              </p>
+              </p></DetailFold>
             </div>
             <div className="bg-[#FFF4F4] border border-[#C94C4C]/30 rounded p-3">
               <div className="font-bold text-[#C94C4C]">3. Procuración en curso ($11.20M solicitados · ${confirmedFundingMxn.toLocaleString('es-MX')} confirmados)</div>
-              <p className="text-[#333B37] mt-0.5">
+              <DetailFold title="Detalle: procuración en curso" subtitle="$11,204,600 confirmados · Toca para leer el detalle"><p className="text-[#333B37] mt-0.5">
                 La solicitud FAA Subvención FAA (donante no divulgado — confidencial) ($11,204,600) y las donaciones previas ($417,000 Kellogg y PPD–PNUD) están documentadas; el financiamiento futuro sigue pendiente de adjudicación formal y los complementos ABP 2 están marcados como DEMO.
-              </p>
+              </p></DetailFold>
             </div>
             <div className="bg-[#F5F2E8] border border-[#D8D3C4] rounded p-3">
               <div className="font-bold text-[#183D2B]">4. Asimetría Chiapas y Concentración RACI</div>
-              <p className="text-[#333B37] mt-0.5">
+              <DetailFold title="Detalle: asimetría Chiapas y RACI" subtitle="Dependencias estatales por identificar · Toca para leer el detalle"><p className="text-[#333B37] mt-0.5">
                 Pendiente identificar dependencias estatales en Chiapas equivalentes a SEFADER Oaxaca (E9) y formalizar umbral de gasto MXN $250,000 en poderes bancarios.
-              </p>
+              </p></DetailFold>
             </div>
           </div>
         </div>

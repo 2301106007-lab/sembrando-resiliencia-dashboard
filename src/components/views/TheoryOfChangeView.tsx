@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ReactFlow,
   Background,
@@ -21,7 +21,7 @@ import { StressCharts } from '../StressCharts';
 export const TheoryOfChangeView: React.FC = () => {
   const { openProvenance, openStressTest } = useInstitutional();
   const [viewTab, setViewTab] = useState<'toc' | 'dependencies'>('toc');
-  const [selectedNodeId, setSelectedNodeId] = useState<string>('node-presupuesto');
+  const [selectedNodeId, setSelectedNodeId] = useState<string>('node-presupuesto'); /* Anclas toc-* del menú: muestra la pestaña toc para que la sección exista y el desplazamiento aterrice en ella. */ useEffect(() => { const onNavAnchor = (e: Event) => { const anchor = (e as CustomEvent<string>).detail; if (anchor.startsWith('toc-')) setViewTab('toc'); }; window.addEventListener('nav-anchor', onNavAnchor); return () => window.removeEventListener('nav-anchor', onNavAnchor); }, []);
 
   const e17 = ABP1_DELIVERABLES.find((d) => d.number === 17)!;
   const e18 = ABP1_DELIVERABLES.find((d) => d.number === 18)!;
@@ -131,24 +131,9 @@ export const TheoryOfChangeView: React.FC = () => {
       {viewTab === 'toc' && (
         <div className="space-y-5">
           {/* React Flow Canvas */}
-          <div id="toc-indicadores" className="bg-white border border-[#D8D3C4] rounded-lg p-4 scroll-mt-24">
-            <div className="flex items-center justify-between mb-2">
-              <div className="text-xs font-semibold text-[#183D2B]">
-                Cadena Causal Interactiva con Retroalimentación MEAL (Arrastra o haz zoom)
-              </div>
-              <div className="text-[11px] text-[#9C6114] font-medium">
-                Regla: Cada transición tiene indicadores propios para no confundir productos con impacto
-              </div>
-            </div>
-            <div className="h-[340px] border border-[#EAE4D3] rounded bg-[#FBF9F4]">
-              <ReactFlow nodes={tocNodes} edges={tocEdges} fitView>
-                <Background gap={18} color="#E2DDD0" />
-                <Controls />
-              </ReactFlow>
-            </div>
-          </div>
+          {/* Diagrama interactivo retirado: el mapa estático de abajo es el diagrama principal y estable. */}
 
-          <TheoryMapSvg />
+          <TheoryMapSvg />{[{ id: 'toc-actividades', title: 'Actividades / Intervenciones', items: ['Diagnóstico participativo', 'Escuelas de Campo (ECA)', 'Bancos de semillas', 'Suelo y agua', 'Gobernanza'] }, { id: 'toc-outputs', title: 'Outputs / Productos', items: ['Promotores activos', 'Parcelas y bancos (10–30)', 'Acuerdos firmados', 'Registros MEAL'] }, { id: 'toc-outcomes', title: 'Outcomes / Resultados', items: ['R1–2 Capacidades demostradas y adopción sostenida', 'R3–4 Diversificación, HDDS, reservas y mayor capacidad de respuesta ante choques', 'Metas aprobadas: rendimiento de maíz 1.43 t/ha y HDDS 4.0'] }, { id: 'toc-impacto', title: 'Impacto', items: ['Sistemas alimentarios más resilientes en Oaxaca y Chiapas', 'Impacto contributivo (Corrección 7): la ONG no asume causalidad exclusiva'] }, { id: 'toc-indicadores', title: 'Indicadores de cambio', items: ['Cada transición tiene indicadores propios para no confundir productos con impacto', 'Mecanismos 1–5: de insumos a actividades', 'Experimentación: de productos a resultados 1–2', 'Reglas locales: de productos a resultados 3–4', 'Retroalimentación MEAL por ciclo y evidencia para la siguiente fase'] }].map((s) => (<section key={s.id} id={s.id} className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24"><h3 className="text-sm font-bold text-[#183D2B]">{s.title}</h3><ul className="mt-2 space-y-1.5 text-xs text-[#333B37]">{s.items.map((it) => (<li key={it} className="flex items-start gap-2"><ArrowRight className="w-3.5 h-3.5 text-[#2E6B45] shrink-0 mt-0.5" /><span>{it}</span></li>))}</ul></section>))}
 
           {/* Declaración formal y 5 mecanismos (E17) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

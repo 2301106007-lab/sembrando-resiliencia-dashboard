@@ -523,45 +523,45 @@ export const Abp1View: React.FC = () => {
             <div className="p-6 overflow-y-auto space-y-4 text-xs text-[#333B37] flex-1">
               <div className="bg-[#F5F2E8] p-3.5 rounded">
                 <div className="font-bold text-[#183D2B] mb-1">Descripción y Problema que atiende</div>
-                <p>{selectedDeliverable.description}</p>
+                <DetailFold title="Descripción completa" subtitle="El texto completo del entregable · Toca para leer el detalle" kicker={selectedDeliverable.modulo + ' · ' + selectedDeliverable.tema}><p>{selectedDeliverable.description}</p></DetailFold>
                 <p className="mt-1.5 text-[#5A655E]"><strong>Problema:</strong> {selectedDeliverable.problemAddressed}</p>
               </div>
               <div>
-                <div className="font-bold text-[#183D2B] mb-1">Datos, evidencia y contenido documental</div>
+                <DetailFold title="Datos, evidencia y contenido documental" subtitle="Fuentes y contenido del entregable · Toca para ver el detalle">
                 <ul className="space-y-1 list-disc pl-4">
                   {selectedDeliverable.dataAndEvidence.map((item, idx) => (
                     <li key={idx}>{item}</li>
                   ))}
-                </ul>
+                </ul></DetailFold>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="bg-[#FBF9F4] p-3 rounded">
                   <div className="font-bold text-[#183D2B] mb-1">Metodología y Actores</div>
-                  <p>{selectedDeliverable.methodology}</p>
+                  <DetailFold title="Metodología completa" subtitle="Cómo se construyó este entregable · Toca para leer el detalle"><p>{selectedDeliverable.methodology}</p></DetailFold>
                   <p className="mt-1.5 text-[#5A655E]"><strong>Actores:</strong> {selectedDeliverable.relatedActors.join(', ')}</p>
                 </div>
                 <div className="bg-[#FBF9F4] p-3 rounded">
                   <div className="font-bold text-[#183D2B] mb-1">Indicadores y Resultados Esperados</div>
-                  <p>{selectedDeliverable.expectedResults.join('; ')}</p>
+                  <DetailFold title="Resultados esperados" subtitle="Qué se espera lograr con este entregable · Toca para ver el detalle"><p>{selectedDeliverable.expectedResults.join('; ')}</p></DetailFold>
                   <p className="mt-1.5 text-[#5A655E]"><strong>Indicadores:</strong> {selectedDeliverable.indicators.join(' · ')}</p>
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="bg-[#FFF9ED] p-3 rounded">
-                  <div className="font-bold text-[#9C6114] mb-1">Supuestos Críticos</div>
+                  <DetailFold title="Supuestos críticos" subtitle="Condiciones que se dan por sentadas · Toca para ver el detalle">
                   <ul className="space-y-1">
                     {selectedDeliverable.criticalAssumptions.map((c, idx) => (
                       <li key={idx}>• {c}</li>
                     ))}
-                  </ul>
+                  </ul></DetailFold>
                 </div>
                 <div className="bg-[#FFF4F4] p-3 rounded">
-                  <div className="font-bold text-[#C94C4C] mb-1">Riesgos y Vulnerabilidades</div>
+                  <DetailFold title="Riesgos y vulnerabilidades" subtitle="Qué puede salir mal y cómo se vigila · Toca para ver el detalle">
                   <ul className="space-y-1">
                     {selectedDeliverable.associatedRisks.concat(selectedDeliverable.vulnerabilities).map((r, idx) => (
                       <li key={idx}>• {r}</li>
                     ))}
-                  </ul>
+                  </ul></DetailFold>
                 </div>
               </div>
               <div className="text-[11px] text-[#5A655E]">

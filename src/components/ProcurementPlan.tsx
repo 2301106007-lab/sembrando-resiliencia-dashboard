@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, Coins, FlaskConical, Leaf, Rocket, Sparkles, Sprout, Target, Trophy, Wheat, Wind } from 'lucide-react';
+import { AlertTriangle, Award, BookOpen, Coins, FlaskConical, Flower2, Globe, HeartHandshake, Landmark, Leaf, Rocket, Sparkles, Sprout, Sun, Target, Trophy, Utensils, Wheat, Wind } from 'lucide-react';
 import { ExampleCampaign } from './ExampleCampaign';
 
 const motor1 = [
@@ -49,6 +49,30 @@ const coberturaPisoSinFaaPct = (ponderadoSinExtensionFaa / PISO_2029_MXN) * 100;
 const coberturaMetaPct = (ponderadoConIndividuales / META_2029_MXN) * 100;
 const faltanteMetaMxn = META_2029_MXN - ponderadoConIndividuales;
 
+// Fuentes nuevas de la búsqueda profunda del 11 dic 2026. Probabilidades
+// CONDICIONALES: suponen figura jurídica A.C. donataria, comunidades
+// nombradas y resultados 2027 documentados; sin esos desbloqueos la
+// probabilidad efectiva hoy es cercana a cero. Nada es dinero confirmado.
+const TIPO_CAMBIO_MXN_EUR_APROX = 20; // aproximado, declarado donde se usa
+
+const fuentesNuevas2029 = [
+  { fuente: 'Fondo Semillas (vía colectiva de mujeres)', monto: 900000, prob: 0.3, cierre: 'Bienal, siguiente hacia inicios 2028', nota: 'Rango $600,000–$1,200,000; se suma el punto medio declarado. Liderazgo mayoritario de mujeres por confirmar; no exige donataria propia (vía aliada).' },
+  { fuente: 'Actinver Apoya', monto: 500000, prob: 0.3, cierre: 'Anual, edición 2028', nota: 'Solo A.C. donataria autorizada; no IAP.' },
+  { fuente: 'Laboratorios Sophia (Corporativa de Fundaciones)', monto: 500000, prob: 0.25, cierre: 'Anual, edición 2028', nota: 'Donataria + mínimo 3 años de constitución A.C.' },
+  { fuente: 'Fundación Merced · Impulsa Social', monto: 1000000, prob: 0.2, cierre: 'Anual, edición 2028', nota: 'Monto en 2 años; Eco-Transforma $500,000 es la alternativa. Donataria; cupos mínimos.' },
+  { fuente: 'St Andrews Prize · USD 95,000', monto: 95000 * TIPO_CAMBIO_MXN_USD, prob: 0.2, cierre: 'Anual, postular 2027 o 2028', nota: 'Impacto tangible demostrable.' },
+  { fuente: 'Food Planet Prize · finalista USD 150,000', monto: 150000 * TIPO_CAMBIO_MXN_USD, prob: 0.1, cierre: 'Nominar antes de may 2028', nota: 'Ganador USD 1,500,000. Premia potencial futuro; huella pública por construir.' },
+  { fuente: 'Zayed Sustainability Prize · finalista USD 100,000', monto: 100000 * TIPO_CAMBIO_MXN_USD, prob: 0.1, cierre: 'Cierre ~jun 2028', nota: 'Ganador USD 1,000,000. Resultados probados.' },
+  { fuente: 'Premios Biodiversidad Fundación BBVA · €250,000', monto: 250000 * TIPO_CAMBIO_MXN_EUR_APROX, prob: 0.1, cierre: 'Anual, postular 2028/2029', nota: 'Monto aproximado en MXN con TC ~20 MXN/EUR declarado. Reconoce resultados concluidos y medidos.' },
+];
+
+const ponderadoFuentesNuevas = fuentesNuevas2029.reduce((s, r) => s + r.monto * r.prob, 0);
+const ponderadoRutaAmpliada = ponderadoRuta2029 + ponderadoFuentesNuevas;
+const ponderadoAmpliadaConIndividuales = ponderadoRutaAmpliada + INDIVIDUALES_2029_MXN;
+const coberturaMetaAmpliadaPct = (ponderadoAmpliadaConIndividuales / META_2029_MXN) * 100;
+const faltanteMetaAmpliadaMxn = META_2029_MXN - ponderadoAmpliadaConIndividuales;
+const coberturaPisoAmpliadaPct = (ponderadoRutaAmpliada / PISO_2029_MXN) * 100;
+
 const fmtMxn = (n: number) => `$${Math.round(n).toLocaleString('es-MX')}`;
 
 // --- Decoración (solo ilustración SVG en línea; sin cifras ni texto) ---
@@ -63,6 +87,17 @@ const rutaIconoClases = [
   'bg-yellow-100 text-yellow-800',
   'bg-indigo-100 text-indigo-800',
   'bg-teal-100 text-teal-800',
+];
+const fuentesNuevasIconos = [Flower2, Landmark, BookOpen, HeartHandshake, Globe, Utensils, Sun, Award];
+const fuentesNuevasIconoClases = [
+  'bg-pink-100 text-pink-800',
+  'bg-blue-100 text-blue-800',
+  'bg-violet-100 text-violet-800',
+  'bg-rose-100 text-rose-800',
+  'bg-sky-100 text-sky-800',
+  'bg-orange-100 text-orange-800',
+  'bg-amber-100 text-amber-800',
+  'bg-emerald-100 text-emerald-800',
 ];
 
 const MaizeStalk: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) => (
@@ -300,6 +335,57 @@ export const ProcurementPlan: React.FC = () => {
             <li>Global EbA Fund: hasta USD 500,000 ≈ {fmtMxn(500000 * TIPO_CAMBIO_MXN_USD)}; ventana hacia sep 2027; exige entidad legalmente reconocida y trabajo existente.</li>
           </ul>
           <p className="mt-2 flex items-start gap-1.5 rounded-md bg-amber-50 p-2"><AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" /><span><span className="font-semibold text-slate-900">Bloqueado hoy — no contado en la ruta:</span> HCLTech USD 250,000–500,000, cierra 24 ene 2027, exige ONG registrada mínimo 3 años.</span></p>
+        </div>
+        <div className="mt-4">
+          <h4 className="text-sm font-bold text-[#183D2B]">Fuentes nuevas · búsqueda profunda 11 dic 2026</h4>
+          <p className="mt-1 flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900"><AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" /><span>Probabilidades <strong>condicionales</strong>: suponen figura jurídica A.C. donataria, comunidades nombradas y resultados 2027 documentados. Sin esos desbloqueos, la probabilidad efectiva hoy es cercana a cero. Nada de esto es dinero confirmado; confirmado para 2029 sigue en $0.</span></p>
+          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+            <table className="w-full min-w-[680px] text-left text-xs">
+              <thead><tr className="bg-[#1D4ED8] text-white"><th className="px-3 py-2 font-medium">Fuente</th><th className="px-3 py-2 text-right font-medium">Monto solicitado/techo (MXN)</th><th className="px-3 py-2 text-right font-medium">Prob. condicional</th><th className="px-3 py-2 text-right font-medium">Ponderado (MXN)</th><th className="px-3 py-2 font-medium">Ciclo/cierre</th><th className="px-3 py-2 font-medium">Bloqueador o nota</th></tr></thead>
+              <tbody>
+                {fuentesNuevas2029.map((r, i) => {
+                  const Icono = fuentesNuevasIconos[i];
+                  return (
+                  <tr key={r.fuente} className={`border-t border-slate-100 transition-colors hover:bg-sky-50 ${i % 2 === 1 ? 'bg-[#FBF9F4]' : 'bg-white'}`}>
+                    <td className="px-3 py-2 font-medium text-slate-900"><span className="flex items-center gap-2"><span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${fuentesNuevasIconoClases[i]}`}><Icono className="h-4 w-4" /></span>{r.fuente}</span></td>
+                    <td className="px-3 py-2 text-right">{fmtMxn(r.monto)}</td>
+                    <td className="px-3 py-2 text-right">{r.prob.toFixed(2)}</td>
+                    <td className="px-3 py-2 text-right font-medium">{fmtMxn(r.monto * r.prob)}</td>
+                    <td className="px-3 py-2">{r.cierre}</td>
+                    <td className="px-3 py-2 text-slate-600">{r.nota}</td>
+                  </tr>
+                  );
+                })}
+                <tr className="border-t-2 border-[#1D4ED8] bg-sky-100/70 font-semibold text-slate-900">
+                  <td className="px-3 py-2">Subtotal fuentes nuevas</td>
+                  <td className="px-3 py-2 text-right">{fmtMxn(fuentesNuevas2029.reduce((s, r) => s + r.monto, 0))}</td>
+                  <td className="px-3 py-2" />
+                  <td className="px-3 py-2 text-right">{fmtMxn(ponderadoFuentesNuevas)}</td>
+                  <td className="px-3 py-2" colSpan={2} />
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-3 rounded-lg border border-slate-200 border-l-4 border-l-[#2E6B45] bg-gradient-to-r from-[#F3F8EC] to-white p-3 text-xs text-slate-600">
+            <p className="flex items-center gap-1.5 font-semibold text-slate-900"><Sprout aria-hidden="true" className="h-4 w-4 text-[#2E6B45]" />Cultivo relacional / monto no publicado — NO sumados al ponderado:</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li><strong className="text-slate-900">Brot für die Welt y Misereor</strong> (Alemania): socios nuevos en Latinoamérica, seguridad alimentaria y semillas; monto no publicado; figura legal y cofinanciamiento.</li>
+              <li><strong className="text-slate-900">Thousand Currents y Christensen Fund:</strong> encaje temático exacto (soberanía de semillas en México; pueblos indígenas); acceso relacional, sin convocatoria abierta.</li>
+              <li><strong className="text-slate-900">Bosch Community Fund México:</strong> solo por invitación; acepta patrocinador fiscal donatario.</li>
+              <li><strong className="text-slate-900">Japón APC</strong> (Embajada): hasta ¥20,000,000 para infraestructura/equipamiento (no salarios); exige figura jurídica; sin conversión a MXN en esta ruta.</li>
+              <li><strong className="text-slate-900">Whitley Awards:</strong> £50,000; México elegible; exige éxito previo medible; sin conversión a MXN en esta ruta.</li>
+            </ul>
+          </div>
+          <div className="mt-3 rounded-lg border border-emerald-200 bg-gradient-to-b from-emerald-50/70 to-white p-3 text-xs">
+            <p className="font-semibold text-slate-900">Cobertura con la ruta ampliada (expectativa condicional a los desbloqueos)</p>
+            <p className="mt-1 text-slate-600">Ponderado ruta original: <strong className="text-slate-900">{fmtMxn(ponderadoRuta2029)}</strong> · + fuentes nuevas: <strong className="text-slate-900">{fmtMxn(ponderadoFuentesNuevas)}</strong> = ponderado ruta ampliada: <strong className="text-slate-900">{fmtMxn(ponderadoRutaAmpliada)}</strong>; con donantes individuales meta ({fmtMxn(INDIVIDUALES_2029_MXN)}): <strong className="text-slate-900">{fmtMxn(ponderadoAmpliadaConIndividuales)}</strong>.</p>
+            <div className="mt-3">
+              <div className="flex flex-wrap justify-between gap-1"><span className="text-slate-600">Cobertura de la meta · ruta ampliada condicional (ponderado ampliado + individuales)</span><strong className="text-slate-900">{coberturaMetaAmpliadaPct.toFixed(1)}% · {fmtMxn(ponderadoAmpliadaConIndividuales)} de {fmtMxn(META_2029_MXN)}</strong></div>
+              <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full" style={{ width: `${Math.min(100, coberturaMetaAmpliadaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #1D4ED8, #2E7D6B, #A8C686)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
+              <p className="mt-1 text-slate-500">Faltan {fmtMxn(faltanteMetaAmpliadaMxn)} en expectativa condicional. Lectura original sin fuentes nuevas: {coberturaMetaPct.toFixed(1)}% de la meta. Expectativa estadística condicionada a figura jurídica, comunidades nombradas y resultados 2027; no caja.</p>
+            </div>
+            <p className="mt-2 text-slate-600">Cobertura del piso · ruta ampliada condicional: <strong className="text-slate-900">{Math.round(coberturaPisoAmpliadaPct)}%</strong> ({fmtMxn(ponderadoRutaAmpliada)} de {fmtMxn(PISO_2029_MXN)}), frente a {Math.round(coberturaPisoPct)}% de la ruta original.</p>
+          </div>
         </div>
         <details className="mt-3 rounded-lg border border-slate-200 bg-white p-3">
           <summary className="cursor-pointer list-none text-xs font-semibold text-emerald-800">Ver más · Los tres desbloqueos de la ruta</summary>

@@ -17,6 +17,17 @@ import {
 import { ABP1_DELIVERABLES } from '../../data/abp1Data';
 import { TheoryMapSvg } from '../TheoryMapSvg'; import { DetailFold } from '../DetailFold';
 import { StressCharts } from '../StressCharts';
+import { SectionArt } from '../SectionArt';
+const SeedDivider: React.FC = () => (
+  <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1 select-none">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A8C686] to-[#2E6B45]" />
+    {[0,1,2,3,4,5,6].map((i) => (
+      <svg key={i} viewBox="0 0 24 24" className="h-4 w-4 shrink-0"><path d="M12 21v-8" stroke="#2E6B45" strokeWidth="2" strokeLinecap="round" fill="none"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7Z" fill="#A8C686"/><path d="M12 11c0-4-3-6-7-6 0 4 3 7 7 6Z" fill="#2E6B45"/></svg>
+    ))}
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#A8C686] to-[#2E6B45]" />
+  </div>
+);
+
 
 export const TheoryOfChangeView: React.FC = () => {
   const { openProvenance, openStressTest } = useInstitutional();
@@ -93,7 +104,7 @@ export const TheoryOfChangeView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 1 Entregables 17–19, 24 · Correcciones 6–7</div>
-            <h2 className="text-lg font-bold text-[#183D2B] flex items-center gap-2 mt-0.5">
+            <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2 mt-0.5">
               <Network className="w-5 h-5 text-[#2E6B45]" />
               Teoría de Cambio, Mecanismos Verificables y Red de Dependencias Sistémicas
             </h2>
@@ -128,6 +139,8 @@ export const TheoryOfChangeView: React.FC = () => {
         </div>
       </div>
 
+      <SectionArt variant="comunidad" className="h-24 w-full overflow-hidden rounded-lg shadow-sm" />
+
       {viewTab === 'toc' && (
         <div className="space-y-5">
           {/* React Flow Canvas */}
@@ -137,7 +150,7 @@ export const TheoryOfChangeView: React.FC = () => {
 
           {/* Declaración formal y 5 mecanismos (E17) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div id="toc-justificacion" className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-3 scroll-mt-24">
+            <div id="toc-justificacion" className="lg:col-span-5 bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm space-y-3 scroll-mt-24">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Declaración Formal de Cambio (E17)</div>
               <DetailFold title="Declaración formal de cambio" subtitle="La hipótesis causal de la Teoría de Cambio (E17) · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed bg-[#F5F2E8] p-3.5 rounded">
                 {e17.description} — Si la ONG acompaña sostenidamente mediante diagnóstico participativo, experimentación agroecológica, conservación de semillas, agua/suelo, inclusión de mujeres y jóvenes y articulación de actores, aumentarán capacidades, organización y adopción; contribuyendo (bajo condiciones externas favorables) a mejorar seguridad alimentaria y medios de vida.
@@ -148,7 +161,7 @@ export const TheoryOfChangeView: React.FC = () => {
             </div>
 
             <div id="toc-supuestos" className="lg:col-span-7 bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
-              <h3 className="text-sm font-bold text-[#183D2B] mb-3">5 Mecanismos Causales Intermedios y Supuestos</h3>
+              <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-3">5 Mecanismos Causales Intermedios y Supuestos</h3>
               <div className="space-y-2.5 text-xs">
                 <DetailFold title="Mecanismos en detalle" subtitle="Aprendizaje, recursos, gobernanza, diversificación y restauración · Toca para ver el detalle">{e17.dataAndEvidence.map((item, idx) => (
                   <div key={idx} className="bg-[#FBF9F4] p-3 rounded flex items-start gap-2">
@@ -165,10 +178,11 @@ export const TheoryOfChangeView: React.FC = () => {
         </div>
       )}
 
+      <SeedDivider />
       {viewTab === 'dependencies' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-6 bg-white border border-[#D8D3C4] rounded-lg p-5">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-1">Nodos Críticos del Sistema (16 Componentes Conectados)</h3>
+            <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-1">Nodos Críticos del Sistema (16 Componentes Conectados)</h3>
             <p className="text-xs text-[#5A655E] mb-3">Haz clic en cualquier nodo para inspeccionar su cadena de impacto aguas arriba y aguas abajo.</p>
             <div className="space-y-2 max-h-[500px] overflow-y-auto pr-1">
               {INSTITUTIONAL_DEPENDENCY_NODES.map((node) => {

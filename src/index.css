@@ -156,17 +156,46 @@
 }
 
 @layer base {
+  /* ======================================================================
+     PASE DE LEGIBILIDAD GLOBAL (11 dic 2026)
+     Letras y titulos mas faciles de leer en todas las secciones:
+     base tipografica ligeramente mayor (17px escala el sistema rem de
+     Tailwind), interlineado mas amplio en texto corrido, titulos mas
+     grandes y con mas peso, y celdas de tabla con mas aire y un minimo
+     de tamano. Todo vive en @layer base, asi que las utilidades
+     Tailwind (text-*, leading-*, p-*) de cada vista siguen ganando
+     donde ya estan aplicadas. Sin !important, sin tocar la paleta ni
+     las reasignaciones de color, y sin tocar datos ni texto.
+     ====================================================================== */
   html {
+    font-size: 17px;
     scroll-behavior: smooth;
   }
   body {
     font-family: var(--font-sans);
     background-color: #FFFFFF;
     color: #0B0F0E;
+    line-height: 1.6;
+  }
+  p, li {
+    line-height: 1.65;
   }
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+  h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+  h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+  h3 { font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+  th, td {
+    padding-block: 0.55rem;
+    font-size: max(0.85rem, 1em);
+    line-height: 1.45;
   }
   .font-mono, .tabular-nums {
     font-family: var(--font-mono);

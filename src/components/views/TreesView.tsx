@@ -4,6 +4,17 @@ import { GitBranch, Edit3, Check, BookOpen, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { ABP1_DELIVERABLES } from '../../data/abp1Data';
 import { ProblemTreeSvg } from '../ProblemTreeSvg';
+import { SectionArt } from '../SectionArt';
+const SeedDivider: React.FC = () => (
+  <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1 select-none">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A8C686] to-[#2E6B45]" />
+    {[0,1,2,3,4,5,6].map((i) => (
+      <svg key={i} viewBox="0 0 24 24" className="h-4 w-4 shrink-0"><path d="M12 21v-8" stroke="#2E6B45" strokeWidth="2" strokeLinecap="round" fill="none"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7Z" fill="#A8C686"/><path d="M12 11c0-4-3-6-7-6 0 4 3 7 7 6Z" fill="#2E6B45"/></svg>
+    ))}
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#A8C686] to-[#2E6B45]" />
+  </div>
+);
+
 
 export const TreesView: React.FC = () => {
   const { solutionTree, updateSolutionRow, prioritization, updatePrioritization, openProvenance, openStressTest } =
@@ -24,12 +35,13 @@ export const TreesView: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <SectionArt variant="semillas" className="h-24 w-full overflow-hidden rounded-lg shadow-sm" />
       {/* Sección 1: Árbol de Problemas (ABP 1 E4 & E5) */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#EAE4D3]">
           <div>
             <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 1 · Entregables 4 y 5 (Pág. 4–6)</div>
-            <h2 className="text-base font-bold text-[#183D2B] flex items-center gap-2">
+            <h2 className="text-lg md:text-xl font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2">
               <GitBranch className="w-4 h-4 text-[#2E6B45]" />
               Árbol de Problemas y Análisis Causal (5 Porqués) — Oaxaca y Chiapas
             </h2>
@@ -97,12 +109,13 @@ export const TreesView: React.FC = () => {
         </div>
       </div>
 
+      <SeedDivider />
       {/* Sección 2: Árbol de Soluciones Editable (ABP 2 Sec. 1.1) */}
       <div id="arbol-soluciones" className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 2 · Subentregable 1.1 (Pág. 3–4)</div>
-            <h3 className="text-base font-bold text-[#183D2B]">
+            <h3 className="text-lg font-extrabold tracking-tight text-[#183D2B]">
               Árbol de Soluciones: Relación Problema → Solución → Mecanismo de Cambio → Resultado Verificable
             </h3>
           </div>
@@ -205,10 +218,11 @@ export const TreesView: React.FC = () => {
         </table>
       </div>
 
+      <SeedDivider />
       {/* Sección 3: Matriz de Priorización Impacto vs Esfuerzo (ABP 2 Sec. 1.2) */}
       <div id="arbol-priorizacion" className="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-24">
         <div className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5">
-          <h3 className="text-sm font-bold text-[#183D2B] mb-1">Gráfico Impacto vs. Esfuerzo (Sec. 1.2)</h3>
+          <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-1">Gráfico Impacto vs. Esfuerzo (Sec. 1.2)</h3>
           <p className="text-xs text-[#5A655E] mb-3">
             Los puntajes (1–10) pueden ajustarse en la tabla contigua para simular cambios de priorización.
           </p>
@@ -233,7 +247,7 @@ export const TreesView: React.FC = () => {
 
         <div className="lg:col-span-7 bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-[#183D2B]">Matriz de Priorización Editable (5 Niveles)</h3>
+            <h3 className="text-base font-extrabold tracking-tight text-[#183D2B]">Matriz de Priorización Editable (5 Niveles)</h3>
             <button
               type="button"
               onClick={() =>

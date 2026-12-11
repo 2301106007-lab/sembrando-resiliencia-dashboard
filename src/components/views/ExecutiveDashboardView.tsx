@@ -26,6 +26,17 @@ import {
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { getResilienceCategory } from '../../engine/stressEngine';
 import { TerritorialMapSvg } from '../TerritorialMapSvg'; import { DetailFold } from '../DetailFold';
+import { SectionArt } from '../SectionArt';
+const SeedDivider: React.FC = () => (
+  <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1 select-none">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A8C686] to-[#2E6B45]" />
+    {[0,1,2,3,4,5,6].map((i) => (
+      <svg key={i} viewBox="0 0 24 24" className="h-4 w-4 shrink-0"><path d="M12 21v-8" stroke="#2E6B45" strokeWidth="2" strokeLinecap="round" fill="none"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7Z" fill="#A8C686"/><path d="M12 11c0-4-3-6-7-6 0 4 3 7 7 6Z" fill="#2E6B45"/></svg>
+    ))}
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#A8C686] to-[#2E6B45]" />
+  </div>
+);
+
 
 export const ExecutiveDashboardView: React.FC = () => {
   const {
@@ -148,7 +159,7 @@ export const ExecutiveDashboardView: React.FC = () => {
           <div className="text-[11px] font-mono uppercase tracking-wider text-[#A8C686]">
             Sembrando Resiliencia A.C. · Sistema Integral 2026–2029
           </div>
-          <h2 className="text-xl font-bold mt-1">
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mt-1">
             Tablero Ejecutivo de Planeación, Diagnóstico Territorial y Resiliencia
           </h2>
           <p className="text-xs text-white/80 mt-1 max-w-3xl">
@@ -198,6 +209,8 @@ export const ExecutiveDashboardView: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <SectionArt variant="grafico" className="h-24 w-full overflow-hidden rounded-lg shadow-sm" />
 
       {/* Tarjeta directa de Procuración para Corregir el Presupuesto */}
       <section aria-label="Procuración y corrección presupuestaria" className="bg-white border border-[#2E6B45]/40 rounded-lg p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -249,7 +262,7 @@ export const ExecutiveDashboardView: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div className="lg:col-span-6 bg-white border border-[#D8D3C4] rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2">
+            <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-[#C94C4C]" />
               Alertas Documentales y Operativas Prioritarias
             </h3>
@@ -293,7 +306,7 @@ export const ExecutiveDashboardView: React.FC = () => {
         <div className="lg:col-span-6 bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2">
+              <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#2E6B45]" />
                 Arquitectura de Trazabilidad ABP 1 ↔ ABP 2
               </h3>
@@ -394,8 +407,8 @@ export const ExecutiveDashboardView: React.FC = () => {
 
       {/* Gráficas: Radar Resiliencia, Distribución de Riesgos, Avance POA */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-          <h3 className="text-sm font-bold text-[#183D2B] mb-1">Índice de Resiliencia (5 Dimensiones)</h3>
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm">
+          <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-1">Índice de Resiliencia (5 Dimensiones)</h3>
           <p className="text-[11px] text-[#5A655E] mb-3">
             Escala operativa 0–100 · {lastSimulation ? `Comparando Base vs. ${lastSimulation.scenarioName}` : 'Línea base documental'}
           </p>
@@ -415,8 +428,8 @@ export const ExecutiveDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-          <h3 className="text-sm font-bold text-[#183D2B] mb-1">Distribución de Riesgos Institucionales</h3>
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm">
+          <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-1">Distribución de Riesgos Institucionales</h3>
           <p className="text-[11px] text-[#5A655E] mb-3">7 riesgos maestros del ABP 2 (ISO 31000)</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -434,8 +447,8 @@ export const ExecutiveDashboardView: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-          <h3 className="text-sm font-bold text-[#183D2B] mb-1">Presupuesto y Avance POA (2026–2029)</h3>
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm">
+          <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-1">Presupuesto y Avance POA (2026–2029)</h3>
           <p className="text-[11px] text-[#5A655E] mb-3">Millones MXN por año vs. avance físico de arranque (%)</p>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
@@ -452,12 +465,13 @@ export const ExecutiveDashboardView: React.FC = () => {
       </div>
 
       {/* Mapa territorial compacto */}
+      <SeedDivider />
       <TerritorialMapSvg compact />
 
       {/* Bitácora de modificaciones y trazabilidad */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2">
+          <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#2E6B45]" />
             Bitácora de Cambios, Simulaciones y Trazabilidad
           </h3>

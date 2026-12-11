@@ -4,6 +4,7 @@ import { Wallet, AlertTriangle, Plus, Zap, BookOpen, CheckCircle2, FileSpreadshe
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { DonorFundingRecord } from '../../types/institutional';
 import { ProcurementPlan } from '../ProcurementPlan'; import { DetailFold } from '../DetailFold';
+import { SectionArt } from '../SectionArt';
 import { BuyerPersonas } from '../BuyerPersonas';
 import { DonorJourney } from '../DonorJourney';
 import { CampaignCards } from '../CampaignCards';
@@ -19,6 +20,22 @@ import {
   PROPUESTA_SALARIES,
   PROPUESTA_TIMELINE,
 } from '../../data/propuestaTecnicaData';
+
+const SeedDivider = () => (
+  <div aria-hidden="true" className="flex items-center gap-3 py-0.5">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A8C686] to-[#2E6B45]/60" />
+    <svg width="132" height="20" viewBox="0 0 132 20" fill="none" className="shrink-0">
+      <ellipse cx="10" cy="14" rx="5" ry="3.2" fill="#C9A227" transform="rotate(-18 10 14)" />
+      <path d="M32 17v-7M32 10c-4 0-6-2.4-6.4-6C29.4 4.4 31.6 6.6 32 10Zm0 0c.4-3.4 2.6-5.6 6.4-6-.4 3.6-2.4 6-6.4 6Z" stroke="#2E6B45" strokeWidth="1.8" strokeLinecap="round" fill="#A8C686" />
+      <ellipse cx="54" cy="14" rx="5" ry="3.2" fill="#2E6B45" transform="rotate(16 54 14)" />
+      <path d="M66 3c3.2 3.6 4.8 6 4.8 8.2a4.8 4.8 0 1 1-9.6 0C61.2 9 62.8 6.6 66 3Z" fill="#3B82C4" />
+      <ellipse cx="86" cy="14" rx="5" ry="3.2" fill="#C9A227" transform="rotate(-16 86 14)" />
+      <path d="M104 17v-7M104 10c-4 0-6-2.4-6.4-6 3.8.4 6 2.6 6.4 6Zm0 0c.4-3.4 2.6-5.6 6.4-6-.4 3.6-2.4 6-6.4 6Z" stroke="#2E6B45" strokeWidth="1.8" strokeLinecap="round" fill="#A8C686" />
+      <ellipse cx="124" cy="14" rx="5" ry="3.2" fill="#2E6B45" transform="rotate(18 124 14)" />
+    </svg>
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#A8C686] to-[#2E6B45]/60" />
+  </div>
+);
 
 export const BudgetFundingView: React.FC = () => {
   const {
@@ -120,13 +137,16 @@ export const BudgetFundingView: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-[#2E6B45]/30 shadow-sm">
+        <SectionArt variant="grafico" className="h-24 w-full" />
+      </div>
       {/* Banner de Conciliación Presupuestaria: ABP 2 vs Propuesta Técnica FAA Subvención FAA (donante no divulgado — confidencial) */}
-      <div className="bg-white border border-[#2E6B45]/50 rounded-lg p-5 space-y-4">
+      <div className="bg-gradient-to-br from-white via-[#FBF9F4] to-[#EDF5EE] border border-[#2E6B45]/50 border-t-4 border-t-[#2E6B45] rounded-2xl shadow-sm p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <FileSpreadsheet className="w-5 h-5 text-[#2E6B45] shrink-0 mt-0.5" />
+            <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#183D2B] text-[#A8C686] ring-2 ring-[#A8C686]/60 shadow-sm"><FileSpreadsheet className="w-5 h-5" /></span>
             <div className="text-xs space-y-1.5">
-              <div className="font-bold text-[#183D2B] text-sm">
+              <div className="font-extrabold tracking-tight text-[#183D2B] text-base lg:text-xl leading-snug">
                 Procuración para Corregir el Presupuesto · Propuesta Técnica FAA Subvención FAA (donante no divulgado — confidencial) (24 meses · 2027–2028)
               </div>
               <DetailFold title="Detalle de la corrección presupuestaria" subtitle="Propuesta Técnica FAA, 24 meses · Toca para leer el detalle" kicker="MXN $11,204,600 solicitados"><p className="text-[#333B37]">
@@ -245,19 +265,20 @@ export const BudgetFundingView: React.FC = () => {
             color: financialGapMxn === 0 ? 'text-[#2E6B45]' : 'text-[#C94C4C]',
           },
         ].map((card) => (
-          <div key={card.label} className="bg-white border border-[#D8D3C4] rounded-lg p-3.5">
-            <div className="text-[11px] text-[#5A655E]">{card.label}</div>
-            <div className={`text-base font-bold font-mono tabular-nums mt-1 ${card.color}`}>{card.val}</div>
+          <div key={card.label} className="relative overflow-hidden bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-xl shadow-sm p-3.5">
+            <div className="text-[11px] font-bold uppercase tracking-wide text-[#5A655E]">{card.label}</div>
+            <div className={`text-lg font-extrabold font-mono tabular-nums mt-1 ${card.color}`}>{card.val}</div>
             <div className="text-[10px] text-[#5A655E] mt-1">{card.sub}</div>
           </div>
         ))}
       </div>
 
       {/* Módulo Propuesta Técnica FAA Grant Budget (Subvención FAA (donante no divulgado — confidencial)) */}
-      <div id="di-presupuestos" className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
+      <SeedDivider />
+      <div id="di-presupuestos" className="bg-white border border-[#D8D3C4] border-t-4 border-t-[#183D2B] rounded-2xl shadow-sm p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE4D3] pb-3">
           <div>
-            <h3 className="text-sm font-bold text-[#183D2B]">
+            <h3 className="text-base lg:text-lg font-extrabold tracking-tight text-[#183D2B]">
               Detalle del Presupuesto Corregido · Solicitud Subvención FAA (Subvención FAA (donante no divulgado — confidencial))
             </h3>
             <p className="text-xs text-[#5A655E] mt-0.5">
@@ -302,7 +323,7 @@ export const BudgetFundingView: React.FC = () => {
             <div className="lg:col-span-7 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
+                  <tr className="border-b-2 border-[#2E6B45]/40 bg-[#EDF5EE] text-[#183D2B]">
                     <th className="py-2 pr-3">Capítulo FAA Grant Budget</th>
                     <th className="py-2 pr-3 text-right">Monto (MXN)</th>
                     <th className="py-2 text-right">% s/ Suma Directa</th>
@@ -373,7 +394,7 @@ export const BudgetFundingView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
+                  <tr className="border-b-2 border-[#2E6B45]/40 bg-[#EDF5EE] text-[#183D2B]">
                     <th className="py-2 pr-3">A. Puesto / Categoría</th>
                     <th className="py-2 pr-3 text-right">Sueldo Mensual</th>
                     <th className="py-2 pr-3 text-center">#</th>
@@ -514,8 +535,8 @@ export const BudgetFundingView: React.FC = () => {
 
       {/* Gráfica y Clasificación Esencial vs Aplazable */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-6 bg-white border border-[#D8D3C4] rounded-lg p-5">
-          <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2 mb-3">
+        <div className="lg:col-span-6 bg-gradient-to-b from-white to-[#F2F7FB] border border-[#D8D3C4] border-t-4 border-t-[#3B82C4] rounded-2xl shadow-sm p-5">
+          <h3 className="text-base lg:text-lg font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2 mb-3">
             <Wallet className="w-4 h-4 text-[#2E6B45]" /> Comparativa ABP 2 vs. Propuesta Corregida FAA (MXN)
           </h3>
           <div className="h-60">
@@ -534,8 +555,8 @@ export const BudgetFundingView: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-6 bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
-          <h3 className="text-sm font-bold text-[#183D2B]">Protección Financiera ante Crisis (Esencial vs. Aplazable · ABP 2 Pág. 7)</h3>
+        <div className="lg:col-span-6 bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-2xl shadow-sm p-5 space-y-4">
+          <h3 className="text-base lg:text-lg font-extrabold tracking-tight text-[#183D2B]">Protección Financiera ante Crisis (Esencial vs. Aplazable · ABP 2 Pág. 7)</h3>
           <div className="grid grid-cols-3 gap-3 text-xs">
             <div className="bg-[#F5F2E8] p-3 rounded">
               <div className="text-[11px] font-semibold text-[#183D2B]">Costos Esenciales</div>
@@ -603,10 +624,11 @@ export const BudgetFundingView: React.FC = () => {
       </div>
 
       {/* Procuración de Fondos y Pipeline (con cambio interactivo de estatus) */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
+      <SeedDivider />
+      <div className="bg-white border border-[#D8D3C4] border-t-4 border-t-[#A8C686] rounded-2xl shadow-sm p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#183D2B]">Procuración de Fondos y Fuentes (Confirmado ≠ Solicitado ≠ Potencial ≠ Ejercido Previo)</h3>
+            <h3 className="text-base lg:text-lg font-extrabold tracking-tight text-[#183D2B]">Procuración de Fondos y Fuentes (Confirmado ≠ Solicitado ≠ Potencial ≠ Ejercido Previo)</h3>
             <p className="text-xs text-[#5A655E]">
               Incluye la solicitud formal FAA Subvención FAA (donante no divulgado — confidencial) ($11.20M) y los donativos previos documentados ($417k). Puedes actualizar el estatus de cualquier fuente para simular la cobertura presupuestaria.
             </p>
@@ -616,7 +638,7 @@ export const BudgetFundingView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
+              <tr className="border-b-2 border-[#2E6B45]/40 bg-[#EDF5EE] text-[#183D2B]">
                 <th className="py-2 pr-3">Fuente / Donante</th>
                 <th className="py-2 pr-3">Estatus</th>
                 <th className="py-2 pr-3">Monto (MXN)</th>
@@ -721,6 +743,7 @@ export const BudgetFundingView: React.FC = () => {
 
       {/* Tabla de Partidas Presupuestarias Originales ABP 2 */}
 
+      <SeedDivider />
       <ProcurementPlan />
       <BuyerPersonas />
       <DonorJourney />
@@ -728,13 +751,13 @@ export const BudgetFundingView: React.FC = () => {
       <DonorLandings />
 
       {/* Tabla de Partidas Presupuestarias Originales ABP 2 */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
-        <h3 className="text-sm font-bold text-[#183D2B] mb-3">
+      <div className="bg-white border border-[#D8D3C4] border-t-4 border-t-[#183D2B] rounded-2xl shadow-sm p-5 overflow-x-auto">
+        <h3 className="text-base lg:text-lg font-extrabold tracking-tight text-[#183D2B] mb-3">
           Desglose Base ABP 2 (Año 1 Detallado · Años 2–3 Globales para Referencia Comparativa)
         </h3>
         <table className="w-full text-xs text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
+            <tr className="border-b-2 border-[#2E6B45]/40 bg-[#EDF5EE] text-[#183D2B]">
               <th className="py-2 pr-3">Año</th>
               <th className="py-2 pr-3">Partida</th>
               <th className="py-2 pr-3">Clasificación</th>

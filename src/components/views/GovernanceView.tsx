@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { SectionArt } from '../SectionArt';
 import { Scale, AlertTriangle, ShieldCheck, Zap, BookOpen, CheckCircle2 } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { ABP2_GOVERNANCE_ORGANS } from '../../data/abp2Data';
@@ -41,12 +42,13 @@ export const GovernanceView: React.FC = () => {
   }, [execResignation, undeclaredConflict, councilDeadlock, lostBankPowers, missingSuccession]);
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+        <div className="space-y-6">
+      <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-[#D8D3C4] shadow-sm"><SectionArt variant="gobernanza" className="h-24 w-full" /></div>
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 2 · Sección 4 Gobernanza, Ética y Toma de Decisiones (Pág. 35–46)</div>
-            <h2 className="text-lg font-bold text-[#183D2B] flex items-center gap-2 mt-0.5">
+            <h2 className="text-xl font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2 mt-0.5">
               <Scale className="w-5 h-5 text-[#2E6B45]" />
               Gobernanza Institucional, Matriz RACI Editable y Simulador de Sucesión
             </h2>
@@ -84,8 +86,9 @@ export const GovernanceView: React.FC = () => {
       </div>
 
       {/* Organigrama institucional en SVG */}
-      <section id="gob-estructura" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
-        <h3 className="text-sm font-bold text-[#183D2B]">Organigrama institucional</h3>
+      <div aria-hidden="true" className="h-3 rounded-full opacity-80" style={{ backgroundImage: 'radial-gradient(circle at 6px 50%, #2E6B45 3px, transparent 4px), radial-gradient(circle at 18px 50%, #A8C686 3px, transparent 4px)', backgroundSize: '24px 12px' }} />
+      <section id="gob-estructura" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 scroll-mt-24">
+        <h3 className="text-base font-bold text-[#183D2B]">Organigrama institucional</h3>
         <p className="text-xs text-[#5A655E] mt-1">
           Cada nivel proviene de ABP2_GOVERNANCE_ORGANS; las cajas muestran el órgano y su primera función clave. Sin cargos inventados.
         </p>
@@ -97,13 +100,13 @@ export const GovernanceView: React.FC = () => {
       {/* Mapa de Órganos */}
       <div id="gob-funciones" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 scroll-mt-24">
         {ABP2_GOVERNANCE_ORGANS.map((org) => (
-          <div key={org.id} className="bg-white border border-[#D8D3C4] rounded-lg p-4 flex flex-col justify-between space-y-3 text-xs">
+          <div key={org.id} className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-4 flex flex-col justify-between space-y-3 text-xs">
             <div className="space-y-2">
               <div className="flex items-center justify-between text-[11px] font-mono text-[#2E6B45] font-semibold">
                 <span>{org.level}</span>
                 <span>{org.canApproveBankPayments ? 'Facultad bancaria' : 'Sin firma bancaria'}</span>
               </div>
-              <h3 className="text-sm font-bold text-[#183D2B]">{org.name}</h3>
+              <h3 className="text-base font-bold text-[#183D2B]">{org.name}</h3>
               <DetailFold title="Nota legal del órgano" subtitle="Qué distingue lo jurídico de lo administrativo en este órgano · Toca para leer el detalle"><p className="text-[11px] text-[#5A655E] bg-[#FBF9F4] p-2 rounded">{org.legalVsAdminNote}</p></DetailFold>
               <div>
                 <div className="font-semibold text-[#183D2B] mb-1">Funciones clave</div>
@@ -130,10 +133,10 @@ export const GovernanceView: React.FC = () => {
       </div>
 
       {/* Matriz RACI Editable */}
-      <div id="gob-decisiones" className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto scroll-mt-24">
+      <div id="gob-decisiones" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 overflow-x-auto scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 className="text-sm font-bold text-[#183D2B]">Matriz RACI Editable (10 Procesos y Decisiones Críticas · Pág. 39–40)</h3>
+            <h3 className="text-base font-bold text-[#183D2B]">Matriz RACI Editable (10 Procesos y Decisiones Críticas · Pág. 39–40)</h3>
             <button type="button" onClick={() => setRaciOpen(!raciOpen)} className="text-xs font-semibold px-3 py-1.5 rounded bg-[#E8F5E9] text-[#2E6B45] border border-[#2E6B45] mt-2">{raciOpen ? 'Ocultar matriz RACI' : 'Mostrar matriz RACI'}</button>
             <p className="text-xs text-[#5A655E]">
               R = Responsable de ejecutar · A = Autoridad que aprueba · C = Consultado · I = Informado. Ajusta los códigos para evaluar concentración.
@@ -197,8 +200,8 @@ export const GovernanceView: React.FC = () => {
       <StressCharts />
 
       {/* Simulador de Choque de Gobernanza */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-        <h3 className="text-sm font-bold text-[#183D2B] mb-3">Simulador de Choque de Gobernanza, Conflicto de Interés y Sucesión</h3>
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
+        <h3 className="text-base font-bold text-[#183D2B] mb-3">Simulador de Choque de Gobernanza, Conflicto de Interés y Sucesión</h3>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
           <div className="lg:col-span-5 space-y-2 bg-[#FBF9F4] p-4 rounded">
             <div className="font-semibold text-[#183D2B] mb-1">Activa eventos de falla institucional:</div>

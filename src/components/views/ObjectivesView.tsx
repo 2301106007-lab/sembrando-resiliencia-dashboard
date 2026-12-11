@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SectionArt } from '../SectionArt';
 import { Target, BookOpen, Zap, SlidersHorizontal } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext'; import { DetailFold } from '../DetailFold';
 
@@ -19,11 +20,12 @@ export const ObjectivesView: React.FC = () => {
   const filtered = objectives.filter((o) => filterType === 'Todos' || o.type === filterType);
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-6">
+      <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-[#D8D3C4] shadow-sm"><SectionArt variant="grafico" className="h-24 w-full" /></div>
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 2 · Sección 2.2, 2.3 y 2.4 Matriz Estratégica</div>
-          <h2 className="text-lg font-bold text-[#183D2B] flex items-center gap-2 mt-0.5">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2 mt-0.5">
             <Target className="w-5 h-5 text-[#2E6B45]" />
             Objetivos Estratégicos Externos (OEE 1–4) e Internos (OEI 1–2)
           </h2>
@@ -48,20 +50,21 @@ export const ObjectivesView: React.FC = () => {
         </div>
       </div>
 
+      <div aria-hidden="true" className="h-3 rounded-full opacity-80" style={{ backgroundImage: 'radial-gradient(circle at 6px 50%, #2E6B45 3px, transparent 4px), radial-gradient(circle at 18px 50%, #A8C686 3px, transparent 4px)', backgroundSize: '24px 12px' }} />
       <div id="pe-iniciativas" className="grid grid-cols-1 lg:grid-cols-2 gap-5 scroll-mt-24">
         {filtered.map((obj) => {
           const linkedActs = activities.filter((a) => a.linkedObjectiveIds.includes(obj.id));
           const linkedInds = indicators.filter((i) => i.linkedObjectiveId === obj.id);
 
           return (
-            <div key={obj.id} className="bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-col justify-between space-y-4">
+            <div key={obj.id} className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-[11px] font-mono font-semibold text-[#2E6B45] uppercase">
                       {obj.code} · {obj.type} · {obj.provenance.pageRef}
                     </div>
-                    <h3 className="text-base font-bold text-[#183D2B] mt-0.5">{obj.title}</h3>
+                    <h3 className="text-lg font-extrabold tracking-tight text-[#183D2B] mt-0.5">{obj.title}</h3>
                   </div>
                   <select
                     value={obj.status}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { SectionArt } from '../SectionArt';
 import { CalendarClock, Zap, BookOpen, AlertTriangle, RotateCcw } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { PoaGantt } from '../PoaGantt'; import { DetailFold } from '../DetailFold';
@@ -63,11 +64,12 @@ export const PoaScheduleView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-6">
+      <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-[#D8D3C4] shadow-sm"><SectionArt variant="milpa" className="h-24 w-full" /></div>
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 2 · Sección 3 Plan Operativo Anual (2026–2029)</div>
-          <h2 className="text-lg font-bold text-[#183D2B] flex items-center gap-2 mt-0.5">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2 mt-0.5">
             <CalendarClock className="w-5 h-5 text-[#2E6B45]" />
             POA Trienal, Cronograma Gantt (12 Trimestres) y Simulador de Afectación Operativa
           </h2>
@@ -92,13 +94,14 @@ export const PoaScheduleView: React.FC = () => {
 
 
       {/* Simulador de Afectación del POA */}
+      <div aria-hidden="true" className="h-3 rounded-full opacity-80" style={{ backgroundImage: 'radial-gradient(circle at 6px 50%, #2E6B45 3px, transparent 4px), radial-gradient(circle at 18px 50%, #A8C686 3px, transparent 4px)', backgroundSize: '24px 12px' }} />
       <PoaGantt activities={filtered} />
 
       {/* Simulador de Afectación del POA */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#EAE4D3]">
           <div>
-            <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2">
+            <h3 className="text-base font-bold text-[#183D2B] flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#E89B38]" />
               Simulador de Afectación del POA (Retraso, Falta de Personal, Recorte Presupuestario)
             </h3>
@@ -218,8 +221,8 @@ export const PoaScheduleView: React.FC = () => {
       </div>
 
       {/* Tabla detallada WBS / EDT */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
-        <h3 className="text-sm font-bold text-[#183D2B] mb-3">Matriz de Actividades, Productos Verificables y Dependencias</h3>
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 overflow-x-auto">
+        <h3 className="text-base font-bold text-[#183D2B] mb-3">Matriz de Actividades, Productos Verificables y Dependencias</h3>
         <table className="w-full text-xs text-left border-collapse">
           <thead>
             <tr className="border-b border-[#D8D3C4] text-[#5A655E]">

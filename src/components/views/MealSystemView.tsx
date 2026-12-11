@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SectionArt } from '../SectionArt';
 import { LineChart, AlertTriangle, CheckCircle2, BookOpen, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { Gauge } from '../visuals'; import { DetailFold } from '../DetailFold';
@@ -15,11 +16,12 @@ export const MealSystemView: React.FC = () => {
   const alertCount = indicators.filter((i) => i.status === 'Alerta temprana').length;
 
   return (
-    <div className="space-y-6">
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-6">
+      <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-[#D8D3C4] shadow-sm"><SectionArt variant="agua" className="h-24 w-full" /></div>
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-mono uppercase text-[#2E6B45]">ABP 1 E22–E23 · ABP 2 Sec. 2.3, 2.4 y 3.4</div>
-          <h2 className="text-lg font-bold text-[#183D2B] flex items-center gap-2 mt-0.5">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#183D2B] flex items-center gap-2 mt-0.5">
             <LineChart className="w-5 h-5 text-[#2E6B45]" />
             Sistema MEAL Offline, Validación de Línea Base 2026 y Alertas Tempranas (11 Indicadores)
           </h2>
@@ -42,7 +44,7 @@ export const MealSystemView: React.FC = () => {
 
       {/* Resumen de validación de línea base y regla anti-sesgo */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-4">
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-4">
           <div className="text-[11px] text-[#5A655E]">Indicadores con línea base validada</div>
           <div className="text-2xl font-bold font-mono text-[#183D2B] mt-1 tabular-nums">
             {validatedCount} / {indicators.length}
@@ -51,14 +53,14 @@ export const MealSystemView: React.FC = () => {
             <DetailFold title="Validación de la línea base 2026" subtitle="1.1 t/ha, 55%, HDDS 3.2 y 4.5 meses · Procedimiento en 6 pasos (Meses 1–6) · Toca para leer el detalle">Valores 2026 (1.1 t/ha, 55%, HDDS 3.2, 4.5 meses) requieren procedimiento de validación en 6 pasos (Meses 1–6).</DetailFold>
           </div>
         </div>
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-4">
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-4">
           <div className="text-[11px] text-[#5A655E]">Alertas tempranas activas</div>
           <div className="text-2xl font-bold font-mono text-[#C94C4C] mt-1 tabular-nums">{alertCount}</div>
           <div className="text-[11px] text-[#5A655E] mt-1">
             <DetailFold title="Regla de alerta temprana" subtitle="Caída en adopción, HDDS o germinación · Revisión técnica antes de expandir cobertura · Toca para leer el detalle">Regla: Caída en adopción, HDDS o germinación obliga a revisar pertinencia técnica antes de expandir cobertura.</DetailFold>
           </div>
         </div>
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-4 flex flex-col justify-between">
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-4 flex flex-col justify-between">
           <div>
             <div className="text-[11px] font-bold text-[#183D2B]">Regla de integridad MEAL (Pág. 20–21, 32)</div>
             <p className="text-[11px] text-[#333B37] mt-1">
@@ -87,9 +89,10 @@ export const MealSystemView: React.FC = () => {
       </div>
 
       {/* Tarjetas gauge MEAL: linea base 2026 frente a meta */}
+      <div aria-hidden="true" className="h-3 rounded-full opacity-80" style={{ backgroundImage: 'radial-gradient(circle at 6px 50%, #2E6B45 3px, transparent 4px), radial-gradient(circle at 18px 50%, #A8C686 3px, transparent 4px)', backgroundSize: '24px 12px' }} />
       <section id="poa-seguimiento" className="scroll-mt-24">
         <div className="text-[11px] font-mono uppercase text-[#2E6B45]">MEAL · Linea base 2026 a meta</div>
-        <h3 className="text-base font-bold text-[#183D2B] mt-0.5">Gauges MEAL: de la linea base a la meta</h3>
+        <h3 className="text-lg font-extrabold tracking-tight text-[#183D2B] mt-0.5">Gauges MEAL: de la linea base a la meta</h3>
         <p className="text-xs text-[#5A655E] mt-1">
           <DetailFold title="Cómo leer los gauges MEAL" subtitle="Línea base 2026 frente a la meta aprobada · Las líneas base no cambian · Toca para leer el detalle" kicker="1.1 → 1.43 t/ha · HDDS 3.2 → 4.0">Los gauges muestran la linea base 2026 frente a la meta aprobada. Las lineas base no cambian; el avance se medira a partir de 2027, cuando inicia la ejecucion.</DetailFold>
         </p>
@@ -105,13 +108,13 @@ export const MealSystemView: React.FC = () => {
       {/* Lista de Indicadores */}
       <div className="space-y-3">
         {filtered.map((ind) => (
-          <div key={ind.id} className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+          <div key={ind.id} className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
             <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#EAE4D3]">
               <div>
                 <div className="text-[11px] font-mono font-semibold text-[#2E6B45]">
                   {ind.code} · {ind.domain} · Objetivo {ind.linkedObjectiveId.toUpperCase()} · {ind.provenance.pageRef}
                 </div>
-                <h3 className="text-sm font-bold text-[#183D2B] mt-0.5">{ind.name}</h3>
+                <h3 className="text-lg font-extrabold tracking-tight text-[#183D2B] mt-0.5">{ind.name}</h3>
                 <p className="text-xs text-[#5A655E] mt-0.5">{ind.definition}</p>
               </div>
               <div className="flex items-center gap-2">

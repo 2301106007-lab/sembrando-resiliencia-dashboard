@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SectionArt } from '../SectionArt';
 import { BookOpen, AlertTriangle, CheckCircle2, Users, FileCheck2, Compass, Zap } from 'lucide-react';
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { Abp2IdentityDiagram } from '../Abp2IdentityDiagram'; import { DetailFold } from '../DetailFold';
@@ -28,15 +29,16 @@ export const Abp2View: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-6">
+        <div className="space-y-6">
+      <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-[#D8D3C4] shadow-sm"><SectionArt variant="documento" className="h-24 w-full" /></div>
       {/* Cabecera ABP 2 */}
-      <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
+      <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase tracking-wider text-[#2E6B45]">
               {ABP2_DOCUMENT_META.sourceFile} · {ABP2_DOCUMENT_META.date} · {ABP2_DOCUMENT_META.planningPeriod}
             </div>
-            <h2 className="text-lg font-bold text-[#183D2B] mt-1">{ABP2_DOCUMENT_META.title}</h2>
+            <h2 className="text-xl font-extrabold tracking-tight text-[#183D2B] mt-1">{ABP2_DOCUMENT_META.title}</h2>
             <p className="text-xs text-[#5A655E] mt-1">
               Autor: {ABP2_DOCUMENT_META.author} · Docente: {ABP2_DOCUMENT_META.professor} · Territorio: {ABP2_DOCUMENT_META.territory}
             </p>
@@ -74,11 +76,11 @@ export const Abp2View: React.FC = () => {
       {section === 'identidad' && (
         <div id="pe-identidad" className="space-y-5 scroll-mt-24">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
+            <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Objetivo Central (Pág. 1–2)</div>
               <DetailFold title="Objetivo central" subtitle="Qué busca el ABP 2 · Pág. 1–2 · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.centralObjective}</p></DetailFold>
             </div>
-            <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
+            <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Misión Institucional (1.2.1)</div>
               <DetailFold title="Misión institucional" subtitle="Sec. 1.2.1 · Dimensiones de la misión · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.mission}</p></DetailFold>
               <div className="pt-2 border-t border-[#EAE4D3] space-y-1 text-[11px]">
@@ -89,7 +91,7 @@ export const Abp2View: React.FC = () => {
                 ))}
               </div>
             </div>
-            <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-2">
+            <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 space-y-2">
               <div className="text-xs font-mono uppercase text-[#2E6B45] font-semibold">Visión 2029 y Metas Verificables</div>
               <DetailFold title="Visión 2029" subtitle="Metas verificables y cautela · Toca para leer el detalle"><p className="text-xs text-[#333B37] leading-relaxed">{ABP2_IDENTITY.vision}</p></DetailFold>
               <ul className="pt-2 border-t border-[#EAE4D3] space-y-1 text-[11px] text-[#333B37]">
@@ -106,8 +108,8 @@ export const Abp2View: React.FC = () => {
           <Abp2IdentityDiagram values={ABP2_VALUES} />
 
           {/* 7 Valores Institucionales */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-3">7 Valores Institucionales con Conductas Observables (1.2.2)</h3>
+          <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 overflow-x-auto">
+            <h3 className="text-base font-bold text-[#183D2B] mb-3">7 Valores Institucionales con Conductas Observables (1.2.2)</h3>
             <table className="w-full text-xs text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
@@ -131,8 +133,8 @@ export const Abp2View: React.FC = () => {
           </div>
 
           {/* Lienzo de Propuesta de Valor */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-3">Propuesta de Valor (Osterwalder · Sec. 1.2.3 Pág. 10–11)</h3>
+          <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
+            <h3 className="text-base font-bold text-[#183D2B] mb-3">Propuesta de Valor (Osterwalder · Sec. 1.2.3 Pág. 10–11)</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="bg-[#FBF9F4] p-4 rounded">
                 <div className="font-bold text-[#183D2B] mb-2">Necesidades identificadas de familias</div>
@@ -161,11 +163,12 @@ export const Abp2View: React.FC = () => {
 
       {/* SECCIÓN 2: CRECIMIENTO, UNIDAD MÓVIL Y 3 PROCESOS */}
       {section === 'estrategia' && (
-        <div id="pe-externa" className="space-y-5 scroll-mt-24">
+      <div id="pe-externa" className="space-y-5 scroll-mt-24">
+      <div aria-hidden="true" className="h-3 rounded-full opacity-80" style={{ backgroundImage: 'radial-gradient(circle at 6px 50%, #2E6B45 3px, transparent 4px), radial-gradient(circle at 18px 50%, #A8C686 3px, transparent 4px)', backgroundSize: '24px 12px' }} />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-3">
+            <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#183D2B]">Evaluación de Crecimiento Programático y Escenario Mes 18 (2.2)</h3>
+                <h3 className="text-base font-bold text-[#183D2B]">Evaluación de Crecimiento Programático y Escenario Mes 18 (2.2)</h3>
                 <button
                   type="button"
                   onClick={() => setActiveModule('stress')}
@@ -187,9 +190,9 @@ export const Abp2View: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-3">
+            <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#183D2B]">Evaluación de Nuevos Servicios: Unidad Móvil de Suelo (2.2 Pág. 16)</h3>
+                <h3 className="text-base font-bold text-[#183D2B]">Evaluación de Nuevos Servicios: Unidad Móvil de Suelo (2.2 Pág. 16)</h3>
                 <button
                   type="button"
                   onClick={() =>
@@ -219,8 +222,8 @@ export const Abp2View: React.FC = () => {
           </div>
 
           {/* 3 Procesos críticos */}
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-3">3 Procesos Operativos Críticos y Controles Internos (2.3 Pág. 18–20)</h3>
+          <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
+            <h3 className="text-base font-bold text-[#183D2B] mb-3">3 Procesos Operativos Críticos y Controles Internos (2.3 Pág. 18–20)</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               {ABP2_PROCESSES.map((proc) => (
                 <div key={proc.id} className="bg-[#FBF9F4] p-4 rounded flex flex-col justify-between space-y-3">
@@ -239,8 +242,8 @@ export const Abp2View: React.FC = () => {
               ))}
             </div>
           </div>
-          <div id="pe-matriz" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
-            <h3 className="text-sm font-bold text-[#183D2B]">Matriz estratégica (Subentregable 2.2 y 2.4)</h3>
+          <div id="pe-matriz" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 scroll-mt-24">
+            <h3 className="text-base font-bold text-[#183D2B]">Matriz estratégica (Subentregable 2.2 y 2.4)</h3>
             <div className="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs">
               <span className="px-3 py-2 rounded bg-[#F5F2E8] border border-[#D8D3C4] font-semibold text-[#183D2B]">Oaxaca</span>
               <span className="font-bold text-[#2E6B45]">→</span>
@@ -261,7 +264,7 @@ export const Abp2View: React.FC = () => {
       {section === 'iniciativas' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {ABP2_INITIATIVES.map((init) => (
-            <div key={init.id} className="bg-white border border-[#D8D3C4] rounded-lg p-5 flex flex-col justify-between space-y-3">
+            <div key={init.id} className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 flex flex-col justify-between space-y-3">
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-[#2E6B45] font-semibold">
                   <span>Iniciativa {init.number} · {init.linkedObjectives.join(', ')}</span>
@@ -307,9 +310,9 @@ export const Abp2View: React.FC = () => {
       {/* SECCIÓN 4: CAPITAL HUMANO Y 7 MANUALES */}
       {section === 'capital' && (
         <div className="space-y-5">
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
+          <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5 overflow-x-auto">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2">
+              <h3 className="text-base font-bold text-[#183D2B] flex items-center gap-2">
                 <Users className="w-4 h-4 text-[#2E6B45]" />
                 Estructura de Capital Humano, Brechas y Tensiones Operativas (2.3 Pág. 16–18)
               </h3>
@@ -336,8 +339,8 @@ export const Abp2View: React.FC = () => {
             </table>
           </div>
 
-          <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-            <h3 className="text-sm font-bold text-[#183D2B] flex items-center gap-2 mb-3">
+          <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
+            <h3 className="text-base font-bold text-[#183D2B] flex items-center gap-2 mb-3">
               <FileCheck2 className="w-4 h-4 text-[#2E6B45]" />
               7 Manuales e Instrumentos Normativos Requeridos (Pág. 20)
             </h3>
@@ -355,8 +358,8 @@ export const Abp2View: React.FC = () => {
 
       {/* SECCIÓN 5: BIBLIOGRAFÍA OXFORD (25 REFERENCIAS) */}
       {section === 'bibliografia' && (
-        <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-          <h3 className="text-sm font-bold text-[#183D2B] mb-1">
+        <div className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] rounded-2xl shadow-sm p-5">
+          <h3 className="text-base font-bold text-[#183D2B] mb-1">
             Bibliografía Completa en Estilo Oxford (ABP 2 Pág. 53–54)
           </h3>
           <p className="text-xs text-[#5A655E] mb-4">

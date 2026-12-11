@@ -24,6 +24,17 @@ import {
 import { Abp1Deliverable } from '../../types/institutional';
 import { TerritorialMapSvg } from '../TerritorialMapSvg';
 import { StateStatsBars } from '../StateStatsBars'; import { DetailFold } from '../DetailFold';
+import { SectionArt } from '../SectionArt';
+const SeedDivider: React.FC = () => (
+  <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1 select-none">
+    <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A8C686] to-[#2E6B45]" />
+    {[0,1,2,3,4,5,6].map((i) => (
+      <svg key={i} viewBox="0 0 24 24" className="h-4 w-4 shrink-0"><path d="M12 21v-8" stroke="#2E6B45" strokeWidth="2" strokeLinecap="round" fill="none"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7Z" fill="#A8C686"/><path d="M12 11c0-4-3-6-7-6 0 4 3 7 7 6Z" fill="#2E6B45"/></svg>
+    ))}
+    <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#A8C686] to-[#2E6B45]" />
+  </div>
+);
+
 
 export const Abp1View: React.FC = () => {
   const { deliverables, openProvenance, openStressTest, setActiveModule } = useInstitutional();
@@ -119,13 +130,13 @@ export const Abp1View: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Cabecera documental */}
-      <div id="sec-problema" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
+      <div id="sec-problema" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm scroll-mt-24">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase tracking-wider text-[#2E6B45]">
               {ABP1_DOCUMENT_META.sourceFile} · {ABP1_DOCUMENT_META.date}
             </div>
-            <h2 className="text-lg font-bold text-[#183D2B] mt-1">{ABP1_DOCUMENT_META.title}</h2>
+            <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-[#183D2B] mt-1">{ABP1_DOCUMENT_META.title}</h2>
             <p className="text-xs text-[#5A655E] mt-1">
               {ABP1_DOCUMENT_META.operatingTerritory} · {ABP1_DOCUMENT_META.regionalReferenceFrame}
             </p>
@@ -152,6 +163,9 @@ export const Abp1View: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <SectionArt variant="clima" className="h-24 w-full overflow-hidden rounded-lg shadow-sm" />
+      <SeedDivider />
 
       {/* TAB 1: 24 ENTREGABLES CON BUSCADOR Y 6 FILTROS */}
       {activeTab === 'entregables' && (
@@ -332,7 +346,7 @@ export const Abp1View: React.FC = () => {
         <StateStatsBars />
 
         {/* Viz 2: Datos Territoriales vs Contexto FAO */}
-          <div id="sec-transfronterizo" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
+          <div id="sec-transfronterizo" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h3 className="text-sm font-bold text-[#183D2B]">
@@ -358,7 +372,7 @@ export const Abp1View: React.FC = () => {
           {/* Viz 6 & 10: Mapa de Actores (Poder vs Interés) y Matriz */}
           <div id="sec-actores" className="grid grid-cols-1 lg:grid-cols-12 gap-5 scroll-mt-24">
             <div className="lg:col-span-5 bg-white border border-[#D8D3C4] rounded-lg p-5">
-              <h3 className="text-sm font-bold text-[#183D2B] mb-1">Matriz Dinámica Poder × Interés (E11)</h3>
+              <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-1">Matriz Dinámica Poder × Interés (E11)</h3>
               <p className="text-xs text-[#5A655E] mb-3">Tamaño proporcional al riesgo de dependencia operativa</p>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
@@ -376,7 +390,7 @@ export const Abp1View: React.FC = () => {
             </div>
 
             <div className="lg:col-span-7 bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto">
-              <h3 className="text-sm font-bold text-[#183D2B] mb-3">Cartera de Actores Territoriales y Redes (E9–E10)</h3>
+              <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-3">Cartera de Actores Territoriales y Redes (E9–E10)</h3>
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
@@ -404,7 +418,7 @@ export const Abp1View: React.FC = () => {
 
           {/* Viz 12: Duplicaciones y Solapamiento */}
           <div id="sec-duplicaciones" className="bg-white border border-[#D8D3C4] rounded-lg p-5 overflow-x-auto scroll-mt-24">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-3">Análisis de Duplicaciones y Regla de Valor Agregado (E12)</h3>
+            <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-3">Análisis de Duplicaciones y Regla de Valor Agregado (E12)</h3>
             <table className="w-full text-xs text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#D8D3C4] text-[#5A655E]">
@@ -428,8 +442,8 @@ export const Abp1View: React.FC = () => {
           </div>
 
           {/* Viz 11: PESTEL y Riesgos ABP 1 */}
-          <div id="sec-barreras" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-3">Matriz PESTEL de Riesgos Estructurales (E21)</h3>
+          <div id="sec-barreras" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm scroll-mt-24">
+            <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-3">Matriz PESTEL de Riesgos Estructurales (E21)</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {ABP1_PESTEL_RISKS.map((r) => (
                 <div key={r.id} className="bg-[#FBF9F4] rounded p-3.5 text-xs space-y-1.5">
@@ -467,8 +481,8 @@ export const Abp1View: React.FC = () => {
       {/* TAB 3: 8 CORRECCIONES METODOLÓGICAS Y BIBLIOGRAFÍA */}
       {activeTab === 'correcciones' && (
         <div className="space-y-5">
-          <div id="sec-metodo" className="bg-white border border-[#D8D3C4] rounded-lg p-5 scroll-mt-24">
-            <h3 className="text-sm font-bold text-[#183D2B] mb-3">
+          <div id="sec-metodo" className="bg-gradient-to-b from-white to-[#FBF9F4] border border-[#D8D3C4] border-t-4 border-t-[#2E6B45] rounded-lg p-5 shadow-sm scroll-mt-24">
+            <h3 className="text-base font-extrabold tracking-tight text-[#183D2B] mb-3">
               Cuadro de las 8 Correcciones Metodológicas Incorporadas (ABP 1 Pág. 2, 18)
             </h3>
             <div id="sec-diferenciador" className="grid grid-cols-1 md:grid-cols-2 gap-3 scroll-mt-24">

@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bar,
   ComposedChart,
@@ -627,6 +627,20 @@ export const StressSimulatorView: React.FC = () => {
   const idCounter = useRef(1);
   const nextId = (prefix: string) => `${prefix}-${idCounter.current++}`;
 
+  // La barra de resumen se pega debajo del encabezado fijo del LayoutShell
+  // (sticky top-0 z-20), cuya altura cambia cuando envuelve en pantallas
+  // chicas; se mide en vivo para que nunca tape el título de la sección.
+  const [stickyTop, setStickyTop] = useState(76);
+  useEffect(() => {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const measure = () => setStickyTop(header.offsetHeight + 8);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   const donorLikes: DonorLike[] = useMemo(
     () =>
       donors.map((d) => ({
@@ -894,7 +908,10 @@ export const StressSimulatorView: React.FC = () => {
       </div>
 
       {/* Resumen siempre visible de parámetros */}
-      <div className="sticky top-2 z-20 bg-[#183D2B] text-white rounded-lg px-4 py-3 shadow-md">
+      <div
+        className="sticky z-10 bg-[#183D2B] text-white rounded-lg px-4 py-3 shadow-md"
+        style={{ top: stickyTop }}
+      >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <span className="flex items-center gap-2 font-bold">
             <span className={`w-3 h-3 rounded-full ${sem.dot}`} />

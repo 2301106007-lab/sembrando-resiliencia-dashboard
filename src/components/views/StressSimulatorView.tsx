@@ -532,6 +532,43 @@ const inputClass =
   'w-full border border-[#D8D3C4] rounded px-2 py-1.5 text-xs bg-white text-[#333B37] focus:outline-none focus:border-[#2E6B45]';
 const labelClass = 'block text-[11px] font-semibold text-[#5A655E] mb-1';
 
+const SHOCK_KIND_HELP: Record<ShockKind, string> = {
+  reducir_ingreso: 'En palabras simples: el financiador entrega menos dinero.',
+  retrasar_ingreso: 'En palabras simples: el dinero llega meses después, pero el gasto no espera.',
+  aumentar_gasto: 'En palabras simples: ese gasto cuesta más cada mes.',
+  gasto_extraordinario: 'En palabras simples: un pago único imprevisto en un mes.',
+  aumentar_demanda:
+    'En palabras simples: hay más familias o comunidades que atender con el mismo presupuesto.',
+};
+
+function PercentChips({
+  value,
+  onSelect,
+}: {
+  value: number;
+  onSelect: (pct: number) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-1.5 mt-1.5" aria-label="Porcentajes rápidos">
+      {[10, 25, 50, 100].map((pct) => (
+        <button
+          key={pct}
+          type="button"
+          onClick={() => onSelect(pct)}
+          className={`px-2 py-1 rounded-full border text-[11px] font-bold transition-colors ${
+            value === pct
+              ? 'bg-[#183D2B] border-[#183D2B] text-white'
+              : 'bg-white border-[#D8D3C4] text-[#183D2B] hover:border-[#2E6B45] hover:bg-[#EDF5EE]'
+          }`}
+          aria-pressed={value === pct}
+        >
+          {pct}%
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function MonthSelect({
   value,
   onChange,
@@ -624,6 +661,7 @@ export const StressSimulatorView: React.FC = () => {
   const [profile, setProfile] = useState<DisbursementProfile>('por_anio');
   const [shocks, setShocks] = useState<Shock[]>([]);
   const [levers, setLevers] = useState<Lever[]>([]);
+  const [exampleStep, setExampleStep] = useState<0 | 1 | 2>(0);
   const idCounter = useRef(1);
   const nextId = (prefix: string) => `${prefix}-${idCounter.current++}`;
 
@@ -688,10 +726,71 @@ export const StressSimulatorView: React.FC = () => {
     setShocks([]);
     setLevers([]);
     setProfile('por_anio');
+    setExampleStep(0);
+  };
+
+  const makeExampleShocks = (): Shock[] => [
+    {
+      id: nextId('ejemplo-choque'),
+      kind: 'reducir_ingreso',
+      targetId: confirmedDonors[0]?.id ?? '',
+      mode: 'pct',
+      magnitude: 15,
+      startMonth: 13,
+      durationMonths: null,
+    },
+    {
+      id: nextId('ejemplo-choque'),
+      kind: 'aumentar_gasto',
+      targetId: 'prop-act-121',
+      mode: 'pct',
+      magnitude: 20,
+      startMonth: 13,
+      durationMonths: null,
+    },
+    {
+      id: nextId('ejemplo-choque'),
+      kind: 'gasto_extraordinario',
+      targetId: '',
+      mode: 'monto',
+      magnitude: 350000,
+      startMonth: 16,
+      durationMonths: 1,
+    },
+  ];
+
+  const makeExampleLever = (): Lever => ({
+    id: nextId('ejemplo-palanca'),
+    kind: 'pausar_actividad',
+    targetId: 'prop-act-221',
+    pct: 50,
+    startMonth: 17,
+    durationMonths: null,
+  });
+
+  const loadExampleStep1 = () => {
+    setProfile('por_anio');
+    setShocks(makeExampleShocks());
+    setLevers([]);
+    setExampleStep(1);
+  };
+
+  const loadExampleStep2 = () => {
+    if (exampleStep === 1) {
+      setLevers([makeExampleLever()]);
+    } else {
+      // Si se presiona primero, carga también el Paso 1 para que el ejemplo
+      // siempre se pueda seguir en orden sin callejones sin salida.
+      setProfile('por_anio');
+      setShocks(makeExampleShocks());
+      setLevers([makeExampleLever()]);
+    }
+    setExampleStep(2);
   };
 
   const addShock = () => {
     if (shocks.length >= MAX_SHOCKS) return;
+    setExampleStep(0);
     setShocks((prev) => [
       ...prev,
       {
@@ -706,8 +805,10 @@ export const StressSimulatorView: React.FC = () => {
     ]);
   };
 
-  const updateShock = (id: string, patch: Partial<Shock>) =>
+  const updateShock = (id: string, patch: Partial<Shock>) => {
+    setExampleStep(0);
     setShocks((prev) => prev.map((s) => (s.id === id ? { ...s, ...patch } : s)));
+  };
 
   const changeShockKind = (shock: Shock, kind: ShockKind) => {
     const targetId =
@@ -726,6 +827,7 @@ export const StressSimulatorView: React.FC = () => {
 
   const addLever = () => {
     if (levers.length >= MAX_LEVERS) return;
+    setExampleStep(0);
     setLevers((prev) => [
       ...prev,
       {
@@ -739,8 +841,10 @@ export const StressSimulatorView: React.FC = () => {
     ]);
   };
 
-  const updateLever = (id: string, patch: Partial<Lever>) =>
+  const updateLever = (id: string, patch: Partial<Lever>) => {
+    setExampleStep(0);
     setLevers((prev) => prev.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+  };
 
   const changeLeverKind = (lever: Lever, kind: Lever['kind']) => {
     const validLines = kind === 'pausar_actividad' ? activityLines : lines;
@@ -761,6 +865,32 @@ export const StressSimulatorView: React.FC = () => {
     flow.criticalMonth === null
       ? 'Sin mes crítico'
       : `Mes ${flow.criticalMonth} · ${monthLabel(flow.criticalMonth)}`;
+
+  const plainResultSentence = (() => {
+    if (shocks.length === 0 && levers.length === 0) {
+      return baselineFlow.criticalMonth === null
+        ? `Sin choques: estás viendo la línea base. El dinero alcanza durante todo el horizonte y el saldo al cierre sería ${fmtSignedMxn(baselineFlow.finalSaldo)}.`
+        : `Sin choques: estás viendo la línea base. El primer saldo negativo aparece en ${monthLabel(baselineFlow.criticalMonth)} (mes ${baselineFlow.criticalMonth}) y el saldo al cierre sería ${fmtSignedMxn(baselineFlow.finalSaldo)}.`;
+    }
+
+    const subject =
+      shocks.length > 0 && levers.length > 0
+        ? 'Con estos choques y palancas'
+        : shocks.length > 0
+          ? 'Con estos choques'
+          : 'Con estas palancas';
+    const liquidity =
+      shockedFlow.criticalMonth === null
+        ? 'el dinero alcanza durante todo el horizonte'
+        : `el dinero deja de alcanzar en ${monthLabel(shockedFlow.criticalMonth)} (mes ${shockedFlow.criticalMonth})`;
+    const gap =
+      brechaNueva > 1
+        ? `la brecha crece ${fmtMxn(brechaNueva)}`
+        : brechaNueva < -1
+          ? `la brecha se reduce ${fmtMxn(Math.abs(brechaNueva))} frente a la línea base`
+          : 'la brecha no cambia frente a la línea base';
+    return `${subject} ${liquidity} y ${gap}; el saldo al cierre sería ${fmtSignedMxn(shockedFlow.finalSaldo)}.`;
+  })();
 
   return (
     <div className="space-y-6">
@@ -800,6 +930,119 @@ export const StressSimulatorView: React.FC = () => {
         </div>
       )}
 
+      {/* Ayuda breve de uso */}
+      <details className="bg-white border border-[#D8D3C4] rounded-lg px-5 py-4 text-xs text-[#333B37]">
+        <summary className="cursor-pointer font-bold text-[#183D2B]">
+          ¿Cómo se usa? Ver más
+        </summary>
+        <ol className="list-decimal pl-5 mt-3 space-y-1.5">
+          <li>
+            <strong>Mira la línea base:</strong> es la situación actual, con caja inicial $0 y la
+            continuidad 2029 todavía sin financiamiento.
+          </li>
+          <li>
+            <strong>Agrega choques:</strong> elige qué se mueve, sobre qué financiador o rubro, cuánto,
+            desde qué mes y por cuánto tiempo. Puedes combinar varios.
+          </li>
+          <li>
+            <strong>Activa palancas:</strong> prueba respuestas que recorten o pausen gasto planeado y
+            revisa cuánto liberan y qué se pierde.
+          </li>
+          <li>
+            <strong>Lee el resultado:</strong> mes crítico, brecha nueva y semáforo se recalculan en
+            vivo. El botón Reset vuelve todo a cero.
+          </li>
+        </ol>
+      </details>
+
+      {/* Ejemplo guiado: solo se carga con un clic explícito */}
+      <section
+        aria-labelledby="ejemplo-guiado-titulo"
+        className="bg-[#FFF9ED] border-2 border-[#E89B38] rounded-lg p-5 space-y-4"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#9C6114]">
+              Ejemplo guiado · No se carga solo
+            </div>
+            <h3 id="ejemplo-guiado-titulo" className="text-base font-bold text-[#183D2B] mt-0.5">
+              2028, el año en que todo se junta
+            </h3>
+          </div>
+          <span className="px-2 py-1 rounded bg-[#E89B38] text-white text-[11px] font-bold">
+            EJEMPLO
+          </span>
+        </div>
+
+        <p className="text-xs leading-relaxed text-[#333B37] max-w-4xl">
+          En enero de 2028, el donante confidencial recorta 15% el tramo de ese año. Al mismo
+          tiempo, los materiales encarecen 20% los bancos comunitarios de semillas y una tormenta
+          en abril obliga a una reparación urgente de $350,000. La pregunta es: ¿cuándo se queda
+          sin liquidez el proyecto y alcanza con pausar la mitad de la restauración?
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={loadExampleStep1}
+            className="px-3 py-2 bg-[#C94C4C] hover:bg-[#A93E3E] text-white text-xs font-bold rounded"
+          >
+            Paso 1 · Cargar los tres choques
+          </button>
+          <button
+            type="button"
+            onClick={loadExampleStep2}
+            disabled={exampleStep === 2}
+            className="px-3 py-2 bg-[#2E6B45] hover:bg-[#183D2B] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold rounded"
+          >
+            Paso 2 · Agregar la palanca de respuesta
+          </button>
+        </div>
+        <p className="text-[11px] text-[#5A655E]">
+          {exampleStep === 0 &&
+            'Al cargar el ejemplo se reemplaza la configuración actual y se usa el perfil de desembolso por año aprobado. Si presionas primero el Paso 2, también se carga el Paso 1.'}
+          {exampleStep === 1 &&
+            'Paso 1 cargado. Revisa el resultado y después presiona el Paso 2 para probar la respuesta.'}
+          {exampleStep === 2 &&
+            'Ejemplo completo cargado. Puedes modificar cualquier control o presionar Reset para volver a cero.'}
+        </p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+          <div className="bg-white border border-[#EAE4D3] rounded p-3.5">
+            <div className="font-bold text-[#183D2B] mb-2">
+              {exampleStep >= 1 ? '✓ ' : ''}Acto 1 · Resultado esperado
+            </div>
+            <ul className="space-y-1 text-[#333B37]">
+              <li>Mes crítico: <strong>ene 2028</strong></li>
+              <li>Brecha nueva: <strong className="font-mono tabular-nums">$1,231,304</strong></li>
+              <li>
+                Saldo al cierre: <strong className="font-mono tabular-nums">-$2,204,804</strong>
+              </li>
+              <li>Semáforo: <strong className="text-[#C94C4C]">rojo</strong></li>
+            </ul>
+          </div>
+          <div className="bg-white border border-[#EAE4D3] rounded p-3.5">
+            <div className="font-bold text-[#183D2B] mb-2">
+              {exampleStep === 2 ? '✓ ' : ''}Acto 2 · Resultado esperado
+            </div>
+            <ul className="space-y-1 text-[#333B37]">
+              <li>
+                La palanca libera: <strong className="font-mono tabular-nums">$155,732</strong>
+              </li>
+              <li>Brecha nueva: <strong className="font-mono tabular-nums">$1,075,572</strong></li>
+              <li>
+                Saldo al cierre: <strong className="font-mono tabular-nums">-$2,049,072</strong>
+              </li>
+              <li>Semáforo: <strong className="text-[#C94C4C]">sigue rojo</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="text-xs font-semibold text-[#183D2B] bg-white/70 border border-[#EAE4D3] rounded p-3">
+          Lectura: la palanca ayuda, pero no alcanza; haría falta una segunda decisión.
+        </p>
+      </section>
+
       {/* Línea base y supuestos */}
       <div className="bg-white border border-[#D8D3C4] rounded-lg p-5 space-y-4">
         <div className="text-xs font-bold uppercase tracking-wide text-[#183D2B]">
@@ -834,7 +1077,10 @@ export const StressSimulatorView: React.FC = () => {
               id="perfil-desembolso"
               className={inputClass}
               value={profile}
-              onChange={(e) => setProfile(e.target.value as DisbursementProfile)}
+              onChange={(e) => {
+                setExampleStep(0);
+                setProfile(e.target.value as DisbursementProfile);
+              }}
             >
               <option value="por_anio">Por año aprobado (2027 / 2028)</option>
               <option value="uniforme">Uniforme en 24 meses</option>
@@ -969,8 +1215,8 @@ export const StressSimulatorView: React.FC = () => {
 
         {shocks.length === 0 && (
           <p className="text-xs text-[#5A655E] bg-[#F5F2E8] rounded p-3">
-            Todavía no hay choques. Agrega al menos uno para estresar la línea base; puedes combinar
-            dos o más al mismo tiempo. Cada choque parte de magnitud cero: nada viene resuelto.
+            Agrega tu primer choque o carga el ejemplo guiado de arriba. Puedes combinar dos o más
+            choques al mismo tiempo; cada uno parte de magnitud cero: nada viene resuelto.
           </p>
         )}
 
@@ -981,7 +1227,10 @@ export const StressSimulatorView: React.FC = () => {
                 <span className="font-bold text-[#183D2B]">Choque {idx + 1}</span>
                 <button
                   type="button"
-                  onClick={() => setShocks((prev) => prev.filter((s) => s.id !== shock.id))}
+                  onClick={() => {
+                    setExampleStep(0);
+                    setShocks((prev) => prev.filter((s) => s.id !== shock.id));
+                  }}
                   className="px-2 py-1 bg-white border border-[#D8D3C4] hover:bg-[#FFF4F4] rounded font-semibold flex items-center gap-1 text-[#C94C4C]"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Quitar
@@ -1001,6 +1250,7 @@ export const StressSimulatorView: React.FC = () => {
                       </option>
                     ))}
                   </select>
+                  <p className="text-[11px] text-[#5A655E] mt-1.5">{SHOCK_KIND_HELP[shock.kind]}</p>
                 </div>
 
                 {(shock.kind === 'reducir_ingreso' || shock.kind === 'retrasar_ingreso') && (
@@ -1075,6 +1325,12 @@ export const StressSimulatorView: React.FC = () => {
                     }
                     className={inputClass}
                   />
+                  {shock.mode === 'pct' && shock.kind !== 'retrasar_ingreso' && (
+                    <PercentChips
+                      value={shock.magnitude}
+                      onSelect={(pct) => updateShock(shock.id, { magnitude: pct })}
+                    />
+                  )}
                   {shock.mode === 'monto' &&
                     (shock.kind === 'reducir_ingreso' || shock.kind === 'aumentar_gasto') && (
                       <div className="text-[11px] text-[#5A655E] mt-1">
@@ -1144,7 +1400,10 @@ export const StressSimulatorView: React.FC = () => {
                   <span className="font-bold text-[#183D2B]">Palanca {idx + 1}</span>
                   <button
                     type="button"
-                    onClick={() => setLevers((prev) => prev.filter((l) => l.id !== lever.id))}
+                    onClick={() => {
+                    setExampleStep(0);
+                    setLevers((prev) => prev.filter((l) => l.id !== lever.id));
+                  }}
                     className="px-2 py-1 bg-white border border-[#D8D3C4] hover:bg-[#FFF4F4] rounded font-semibold flex items-center gap-1 text-[#C94C4C]"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> Quitar
@@ -1196,6 +1455,10 @@ export const StressSimulatorView: React.FC = () => {
                         })
                       }
                       className={inputClass}
+                    />
+                    <PercentChips
+                      value={lever.pct}
+                      onSelect={(pct) => updateLever(lever.id, { pct })}
                     />
                   </div>
                   <div>
@@ -1249,6 +1512,10 @@ export const StressSimulatorView: React.FC = () => {
         <div className="text-xs font-bold uppercase tracking-wide text-[#183D2B]">
           4. Resultado antes y después (recalculo en vivo)
         </div>
+
+        <p className="bg-[#EDF5EE] border border-[#2E6B45]/30 rounded-lg px-4 py-3 text-sm font-semibold leading-relaxed text-[#183D2B]">
+          {plainResultSentence}
+        </p>
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           <div className="bg-[#F5F2E8] p-3.5 rounded">

@@ -92,14 +92,14 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
                   key={item.group + '|' + item.label}
                   type="button"
                   onClick={() => handleNav(item.id, item.anchor)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-md transition-colors text-left ${
+                  className={`w-full flex items-start gap-2.5 px-3 py-2 text-xs font-medium rounded-md transition-colors text-left ${
                     isActive
                       ? 'bg-[#2E6B45] text-white font-semibold'
                       : 'text-white/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#A8C686]' : 'text-white/65'}`} />
-                  <span className="truncate">{item.label}</span>
+                  <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${isActive ? 'text-[#A8C686]' : 'text-white/65'}`} />
+                  <span className="min-w-0 whitespace-normal leading-snug break-words">{item.label}</span>
                 </button>
               </React.Fragment>);
             })}
@@ -142,12 +142,12 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
                     key={item.group + '|' + item.label}
                     type="button"
                     onClick={() => handleNav(item.id, item.anchor)}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs rounded-md text-left ${
+                    className={`w-full flex items-start gap-2.5 px-3 py-2 text-xs rounded-md text-left ${
                       isActive ? 'bg-[#2E6B45] text-white font-semibold' : 'text-white/80 hover:bg-white/10'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span>{item.label}</span>
+                    <Icon className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span className="min-w-0 whitespace-normal leading-snug break-words">{item.label}</span>
                   </button>
                 </React.Fragment>);
               })}
@@ -159,7 +159,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
       {/* Main Content Area */}
       <div className={`flex-1 flex flex-col min-w-0 ${!presentationMode ? 'lg:pl-64' : ''}`}>
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-white border-b border-[#D8D3C4] px-4 lg:px-6 py-3">
+        <header className="sticky top-0 z-20 bg-white border-b border-[#D8D3C4] px-4 lg:px-6 lg:pr-8 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {!presentationMode && (
@@ -180,7 +180,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-end gap-2 min-w-0">
               {/* Selector de modo Ejecutivo vs Auditoría y Simulación */}
               <div className="inline-flex rounded border border-[#D8D3C4] bg-[#F5F2E8] p-0.5">
                 <button
@@ -231,7 +231,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
           {/* Barra informativa contextual en Modo Auditoría */}
           {workspaceMode === 'auditoria' && (
             <div className="mt-2.5 pt-2 border-t border-[#EAE4D3] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5A655E]">
-              <div className="flex items-center gap-1.5 text-[#9C6114]">
+              <div className="flex items-center gap-1.5 text-[#9C6114] min-w-0 flex-1">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   Presupuesto activo:{' '}
@@ -248,7 +248,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
               <button
                 type="button"
                 onClick={() => setActiveModule('audit')}
-                className="font-semibold text-[#183D2B] hover:underline"
+                className="font-semibold text-[#183D2B] hover:underline shrink-0 whitespace-nowrap pr-1"
               >
                 Ver 10 hallazgos de auditoría →
               </button>

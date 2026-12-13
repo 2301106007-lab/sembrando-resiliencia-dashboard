@@ -159,7 +159,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
       {/* Main Content Area */}
       <div className={`flex-1 flex flex-col min-w-0 ${!presentationMode ? 'lg:pl-64' : ''}`}>
         {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-white border-b border-[#D8D3C4] px-4 lg:px-6 lg:pr-8 py-3">
+        <header className="sticky top-0 z-20 bg-white border-b border-[#D8D3C4] px-4 lg:px-6 lg:pr-12 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {!presentationMode && (
@@ -248,7 +248,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
               <button
                 type="button"
                 onClick={() => setActiveModule('audit')}
-                className="font-semibold text-[#183D2B] hover:underline shrink-0 whitespace-nowrap pr-1"
+                className="font-semibold text-[#183D2B] hover:underline shrink-0 whitespace-nowrap pr-4"
               >
                 Ver 10 hallazgos de auditoría →
               </button>

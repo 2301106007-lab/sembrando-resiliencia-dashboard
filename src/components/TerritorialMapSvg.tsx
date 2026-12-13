@@ -180,14 +180,14 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
                 <g onClick={() => setSelectedZone('oaxaca')} className="cursor-pointer">
                   <path d={OAXACA_D} fill={fillOaxaca} stroke="#FFFFFF" strokeWidth={selectedZone === 'oaxaca' ? 3 : 2} />
                   <text x="275" y="132" fontSize="13" fill={txtOaxaca} fontWeight="700" textAnchor="middle">OAXACA</text>
-                  <text x="275" y="147" fontSize="10" fill={subOaxaca} fontFamily="monospace" textAnchor="middle">{esInd ? `${ind.valores.oaxaca}%` : '51.6% pobreza'}</text>
+                  <text x="268" y="147" fontSize="10" fill={subOaxaca} fontFamily="monospace" textAnchor="middle" stroke={txtOaxaca === '#FFFFFF' ? '#183D2B' : '#FFFFFF'} strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">{esInd ? `${ind.valores.oaxaca}%` : '51.6% pobreza'}</text>
                   <circle cx="267" cy="162" r="3" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1.2" />
-                  <text x="261" y="165" fontSize="9" fill={txtOaxaca} textAnchor="end" stroke={txtOaxaca === '#FFFFFF' ? '#183D2B' : '#FFFFFF'} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">Oaxaca de Juárez</text>
+                  <text x="267" y="178" fontSize="9" fill={txtOaxaca} textAnchor="middle" stroke={txtOaxaca === '#FFFFFF' ? '#183D2B' : '#FFFFFF'} strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">Oaxaca de Juárez</text>
                 </g>
                 <g onClick={() => setSelectedZone('chiapas')} className="cursor-pointer">
                   <path d={CHIAPAS_D} fill={fillChiapas} stroke="#FFFFFF" strokeWidth={selectedZone === 'chiapas' ? 3 : 2} />
                   <text x="455" y="202" fontSize="13" fill={txtChiapas} fontWeight="700" textAnchor="middle">CHIAPAS</text>
-                  <text x="455" y="217" fontSize="10" fill={subChiapas} fontFamily="monospace" textAnchor="middle">{esInd ? `${ind.valores.chiapas}%` : '66.0% pobreza'}</text>
+                  <text x="455" y="217" fontSize="10" fill={subChiapas} fontFamily="monospace" textAnchor="middle" stroke={txtChiapas === '#FFFFFF' ? '#183D2B' : '#FFFFFF'} strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">{esInd ? `${ind.valores.chiapas}%` : '66.0% pobreza'}</text>
                   <circle cx="437" cy="177" r="3" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1.2" />
                   <text x="442" y="180" fontSize="8.5" fill={txtChiapas} stroke={txtChiapas === '#FFFFFF' ? '#183D2B' : '#FFFFFF'} strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">Tuxtla Gutiérrez</text>
                 </g>
@@ -195,9 +195,9 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
                 <path d={FRONTERA_GT_D} fill="none" stroke="#C94C4C" strokeWidth="2.5" strokeDasharray="6 4" />
                 <g onClick={() => setSelectedZone('mesoamerica')} className="cursor-pointer">
                   <path d={MESO_D} fill={selectedZone === 'mesoamerica' ? 'rgba(214,196,155,0.45)' : 'rgba(234,228,211,0.18)'} stroke="#8C7B56" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <text x="586" y="170" fontSize="12" fill="#4A4230" fontWeight="700" textAnchor="middle" stroke="#F5F2E8" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">MESOAMÉRICA</text>
-                  <text x="586" y="186" fontSize="9.5" fill="#5E543D" textAnchor="middle" stroke="#F5F2E8" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">Solo marco regional</text>
-                  <text x="586" y="200" fontSize="9.5" fill="#5E543D" textAnchor="middle" stroke="#F5F2E8" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">de aprendizaje</text>
+                  <text x="576" y="170" fontSize="12" fill="#4A4230" fontWeight="700" textAnchor="middle" stroke="#F5F2E8" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">MESOAMÉRICA</text>
+                  <text x="576" y="186" fontSize="9.5" fill="#5E543D" textAnchor="middle" stroke="#F5F2E8" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">Solo marco regional</text>
+                  <text x="576" y="200" fontSize="9.5" fill="#5E543D" textAnchor="middle" stroke="#F5F2E8" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">de aprendizaje</text>
                 </g>
                 <text x="527" y="331" fontSize="10" fill="#C94C4C" fontWeight="700" textAnchor="middle">Frontera MX–GT (internacional)</text>
                 <line x1="410" y1="70" x2="398" y2="173" stroke="#183D2B" strokeWidth="1" strokeDasharray="2 2" />

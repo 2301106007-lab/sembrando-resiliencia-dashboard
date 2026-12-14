@@ -107,9 +107,9 @@ const MaizeStalk: React.FC<{ x: number; y: number; s: number }> = ({ x, y, s }) 
     <path d="M0 -26 C14 -30 22 -42 24 -54 C12 -50 3 -40 0 -26 Z" fill="#2E6B45" />
     <path d="M0 -38 C-11 -44 -16 -54 -17 -64 C-7 -59 -1 -50 0 -38 Z" fill="#7FA968" />
     <path d="M0 -44 C11 -50 16 -60 17 -70 C7 -65 1 -56 0 -44 Z" fill="#5E8F6A" />
-    <ellipse cx="5" cy="-24" rx="4.5" ry="9" fill="#E9C46A" transform="rotate(18 5 -24)" />
+    <ellipse cx="5" cy="-24" rx="4.5" ry="9" fill="#BCE0C8" transform="rotate(18 5 -24)" />
     <path d="M1 -16 C-3 -24 -3 -30 1 -36 C3 -29 3 -22 1 -16 Z" fill="#A8C686" />
-    <path d="M0 -52 C-2 -62 -5 -68 -9 -73 M0 -52 C0 -63 1 -70 3 -76 M0 -52 C3 -61 6 -67 10 -71" fill="none" stroke="#C9A86A" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M0 -52 C-2 -62 -5 -68 -9 -73 M0 -52 C0 -63 1 -70 3 -76 M0 -52 C3 -61 6 -67 10 -71" fill="none" stroke="#9A9A9A" strokeWidth="1.8" strokeLinecap="round" />
   </g>
 );
 
@@ -117,8 +117,8 @@ const RutaLandscape: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 800 130" preserveAspectRatio="xMidYMid slice" className="block h-24 w-full sm:h-28">
     <defs>
       <linearGradient id="ruta-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#DCEFF7" />
-        <stop offset="70%" stopColor="#FBF9F4" />
+        <stop offset="0%" stopColor="#EAF1F5" />
+        <stop offset="70%" stopColor="#FFFFFF" />
       </linearGradient>
       <linearGradient id="ruta-field" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#B9D29A" />
@@ -126,11 +126,11 @@ const RutaLandscape: React.FC = () => (
       </linearGradient>
     </defs>
     <rect x="0" y="0" width="800" height="130" fill="url(#ruta-sky)" />
-    <g stroke="#E9C46A" strokeWidth="3" strokeLinecap="round">
+    <g stroke="#BCE0C8" strokeWidth="3" strokeLinecap="round">
       <path d="M690 4 V12 M658 14 L664 20 M722 14 L716 20 M650 38 H658 M722 38 H730" />
     </g>
-    <circle cx="690" cy="38" r="19" fill="#F2C14E" />
-    <circle cx="690" cy="38" r="14" fill="#F7D67C" />
+    <circle cx="690" cy="38" r="19" fill="#16A34A" />
+    <circle cx="690" cy="38" r="14" fill="#8ACBA2" />
     <g fill="#FFFFFF" opacity="0.92">
       <ellipse cx="120" cy="30" rx="42" ry="12" />
       <ellipse cx="150" cy="22" rx="30" ry="11" />
@@ -147,16 +147,16 @@ const RutaLandscape: React.FC = () => (
     <g stroke="#2E6B45" strokeWidth="2" opacity="0.3">
       <path d="M60 130 L330 102 M210 130 L390 102 M370 130 L450 102 M540 130 L510 102 M700 130 L575 102" />
     </g>
-    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#7FB3D5" strokeWidth="7" strokeLinecap="round" opacity="0.85" />
-    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#BFE0F2" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#A8BCC6" strokeWidth="7" strokeLinecap="round" opacity="0.85" />
+    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#DCE6EC" strokeWidth="2.5" strokeLinecap="round" />
     {/* Banco comunitario de semillas y silo */}
     <g>
-      <rect x="96" y="82" width="52" height="34" rx="2" fill="#FBF9F4" stroke="#183D2B" strokeWidth="2" />
+      <rect x="96" y="82" width="52" height="34" rx="2" fill="#FFFFFF" stroke="#183D2B" strokeWidth="2" />
       <path d="M90 84 L122 64 L154 84 Z" fill="#183D2B" />
       <rect x="116" y="96" width="12" height="20" rx="5" fill="#2E6B45" />
-      <rect x="102" y="90" width="9" height="9" fill="#BFE0F2" stroke="#183D2B" />
-      <rect x="133" y="90" width="9" height="9" fill="#BFE0F2" stroke="#183D2B" />
-      <path d="M160 116 V84 a11 11 0 0 1 22 0 V116 Z" fill="#E8E2D2" stroke="#183D2B" strokeWidth="2" />
+      <rect x="102" y="90" width="9" height="9" fill="#DCE6EC" stroke="#183D2B" />
+      <rect x="133" y="90" width="9" height="9" fill="#DCE6EC" stroke="#183D2B" />
+      <path d="M160 116 V84 a11 11 0 0 1 22 0 V116 Z" fill="#E8E8E8" stroke="#183D2B" strokeWidth="2" />
       <path d="M160 94 H182 M160 104 H182" stroke="#A8C686" strokeWidth="3" />
     </g>
     <MaizeStalk x={238} y={122} s={0.72} />
@@ -165,7 +165,7 @@ const RutaLandscape: React.FC = () => (
     <MaizeStalk x={452} y={127} s={0.95} />
     <MaizeStalk x={528} y={122} s={0.7} />
     <MaizeStalk x={612} y={118} s={0.58} />
-    <g fill="#2563EB" opacity="0.75">
+    <g fill="#111111" opacity="0.75">
       <path d="M560 66 c4 6 6 9 6 12 a6 6 0 1 1 -12 0 c0 -3 2 -6 6 -12 Z" />
       <path d="M584 52 c3 5 5 7 5 10 a5 5 0 1 1 -10 0 c0 -3 2 -5 5 -10 Z" />
     </g>
@@ -175,8 +175,8 @@ const RutaLandscape: React.FC = () => (
 const SeedlingBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-12 w-12 shrink-0">
     <circle cx="24" cy="24" r="22" fill="#EAF3E2" stroke="#A8C686" strokeWidth="2" />
-    <path d="M10 36 C16 32 32 32 38 36 C34 40 14 40 10 36 Z" fill="#8A6B4A" />
-    <ellipse cx="24" cy="34" rx="5" ry="3.4" fill="#C9A86A" />
+    <path d="M10 36 C16 32 32 32 38 36 C34 40 14 40 10 36 Z" fill="#555555" />
+    <ellipse cx="24" cy="34" rx="5" ry="3.4" fill="#9A9A9A" />
     <path d="M24 33 C24 27 24 22 24 17" fill="none" stroke="#2E6B45" strokeWidth="2.4" strokeLinecap="round" />
     <path d="M24 20 C17 20 12 15 11 8 C18 9 23 13 24 20 Z" fill="#4C7F5B" />
     <path d="M24 17 C31 17 36 12 37 5 C30 6 25 10 24 17 Z" fill="#2E6B45" />
@@ -185,26 +185,26 @@ const SeedlingBadge: React.FC = () => (
 
 const MilpaSunBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-12 w-12 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#FFF6DE" stroke="#E9C46A" strokeWidth="2" />
-    <circle cx="24" cy="13" r="6" fill="#F2C14E" />
-    <g stroke="#E9C46A" strokeWidth="2" strokeLinecap="round">
+    <circle cx="24" cy="24" r="22" fill="#FFFFFF" stroke="#BCE0C8" strokeWidth="2" />
+    <circle cx="24" cy="13" r="6" fill="#16A34A" />
+    <g stroke="#BCE0C8" strokeWidth="2" strokeLinecap="round">
       <path d="M24 3 V5 M13 6 L15 8 M35 6 L33 8 M11 13 H13 M35 13 H37" />
     </g>
     <path d="M9 40 C17 37 31 37 39 40 L39 43 L9 43 Z" fill="#7FA968" />
-    <g transform="translate(15 40) scale(0.34)"><path d="M0 0 C1 -16 1 -34 0 -52" fill="none" stroke="#2E6B45" strokeWidth="4" strokeLinecap="round" /><path d="M0 -20 C-14 -24 -22 -36 -24 -48 C-12 -44 -3 -34 0 -20 Z" fill="#4C7F5B" /><path d="M0 -30 C14 -34 22 -46 24 -58 C12 -54 3 -44 0 -30 Z" fill="#2E6B45" /><ellipse cx="5" cy="-26" rx="5" ry="10" fill="#E9C46A" transform="rotate(18 5 -26)" /></g>
-    <g transform="translate(24 41) scale(0.42)"><path d="M0 0 C1 -16 1 -34 0 -52" fill="none" stroke="#2E6B45" strokeWidth="4" strokeLinecap="round" /><path d="M0 -20 C-14 -24 -22 -36 -24 -48 C-12 -44 -3 -34 0 -20 Z" fill="#4C7F5B" /><path d="M0 -30 C14 -34 22 -46 24 -58 C12 -54 3 -44 0 -30 Z" fill="#2E6B45" /><ellipse cx="5" cy="-26" rx="5" ry="10" fill="#E9C46A" transform="rotate(18 5 -26)" /></g>
-    <g transform="translate(33 40) scale(0.34)"><path d="M0 0 C1 -16 1 -34 0 -52" fill="none" stroke="#2E6B45" strokeWidth="4" strokeLinecap="round" /><path d="M0 -20 C-14 -24 -22 -36 -24 -48 C-12 -44 -3 -34 0 -20 Z" fill="#4C7F5B" /><path d="M0 -30 C14 -34 22 -46 24 -58 C12 -54 3 -44 0 -30 Z" fill="#2E6B45" /><ellipse cx="5" cy="-26" rx="5" ry="10" fill="#E9C46A" transform="rotate(18 5 -26)" /></g>
+    <g transform="translate(15 40) scale(0.34)"><path d="M0 0 C1 -16 1 -34 0 -52" fill="none" stroke="#2E6B45" strokeWidth="4" strokeLinecap="round" /><path d="M0 -20 C-14 -24 -22 -36 -24 -48 C-12 -44 -3 -34 0 -20 Z" fill="#4C7F5B" /><path d="M0 -30 C14 -34 22 -46 24 -58 C12 -54 3 -44 0 -30 Z" fill="#2E6B45" /><ellipse cx="5" cy="-26" rx="5" ry="10" fill="#BCE0C8" transform="rotate(18 5 -26)" /></g>
+    <g transform="translate(24 41) scale(0.42)"><path d="M0 0 C1 -16 1 -34 0 -52" fill="none" stroke="#2E6B45" strokeWidth="4" strokeLinecap="round" /><path d="M0 -20 C-14 -24 -22 -36 -24 -48 C-12 -44 -3 -34 0 -20 Z" fill="#4C7F5B" /><path d="M0 -30 C14 -34 22 -46 24 -58 C12 -54 3 -44 0 -30 Z" fill="#2E6B45" /><ellipse cx="5" cy="-26" rx="5" ry="10" fill="#BCE0C8" transform="rotate(18 5 -26)" /></g>
+    <g transform="translate(33 40) scale(0.34)"><path d="M0 0 C1 -16 1 -34 0 -52" fill="none" stroke="#2E6B45" strokeWidth="4" strokeLinecap="round" /><path d="M0 -20 C-14 -24 -22 -36 -24 -48 C-12 -44 -3 -34 0 -20 Z" fill="#4C7F5B" /><path d="M0 -30 C14 -34 22 -46 24 -58 C12 -54 3 -44 0 -30 Z" fill="#2E6B45" /><ellipse cx="5" cy="-26" rx="5" ry="10" fill="#BCE0C8" transform="rotate(18 5 -26)" /></g>
   </svg>
 );
 
 const TreeCoinsBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-11 w-11 shrink-0">
     <circle cx="24" cy="24" r="22" fill="#E3EFE0" stroke="#2E6B45" strokeWidth="2" />
-    <path d="M22 42 C23 34 23 28 21 22 L27 22 C25 28 25 34 26 42 Z" fill="#8A6B4A" />
+    <path d="M22 42 C23 34 23 28 21 22 L27 22 C25 28 25 34 26 42 Z" fill="#555555" />
     <circle cx="24" cy="16" r="11" fill="#2E6B45" />
     <circle cx="15" cy="21" r="7" fill="#4C7F5B" />
     <circle cx="33" cy="21" r="7" fill="#5E8F6A" />
-    <g fill="#F2C14E" stroke="#C9A86A">
+    <g fill="#16A34A" stroke="#9A9A9A">
       <circle cx="19" cy="13" r="3" /><circle cx="29" cy="11" r="3" /><circle cx="24" cy="20" r="3" /><circle cx="14" cy="22" r="2.6" /><circle cx="34" cy="22" r="2.6" />
     </g>
   </svg>
@@ -212,22 +212,22 @@ const TreeCoinsBadge: React.FC = () => (
 
 const PeopleBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-11 w-11 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#EAF4FB" stroke="#2563EB" strokeWidth="2" />
-    <circle cx="14" cy="19" r="4.5" fill="#7FB3D5" />
-    <path d="M6 36 C7 29 21 29 22 36 Z" fill="#2563EB" opacity="0.65" />
+    <circle cx="24" cy="24" r="22" fill="#EFF4F7" stroke="#111111" strokeWidth="2" />
+    <circle cx="14" cy="19" r="4.5" fill="#A8BCC6" />
+    <path d="M6 36 C7 29 21 29 22 36 Z" fill="#111111" opacity="0.65" />
     <circle cx="34" cy="19" r="4.5" fill="#A8C686" />
     <path d="M26 36 C27 29 41 29 42 36 Z" fill="#2E6B45" opacity="0.65" />
     <circle cx="24" cy="15" r="5.5" fill="#2E6B45" />
     <path d="M14 38 C15 29 33 29 34 38 Z" fill="#183D2B" />
-    <path d="M24 30 c-1.6 -2.4 -6 -1 -6 1.6 c0 2.2 3 3.6 6 5.4 c3 -1.8 6 -3.2 6 -5.4 c0 -2.6 -4.4 -4 -6 -1.6 Z" fill="#F2C14E" />
+    <path d="M24 30 c-1.6 -2.4 -6 -1 -6 1.6 c0 2.2 3 3.6 6 5.4 c3 -1.8 6 -3.2 6 -5.4 c0 -2.6 -4.4 -4 -6 -1.6 Z" fill="#16A34A" />
   </svg>
 );
 
 const MegaphoneLeavesBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-11 w-11 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#F5F2E8" stroke="#A8C686" strokeWidth="2" />
+    <circle cx="24" cy="24" r="22" fill="#F2F2F2" stroke="#A8C686" strokeWidth="2" />
     <path d="M10 20 L32 11 V33 L10 26 Z" fill="#183D2B" />
-    <path d="M32 11 L36 9 V35 L32 33 Z" fill="#2563EB" />
+    <path d="M32 11 L36 9 V35 L32 33 Z" fill="#111111" />
     <path d="M14 27 L17 38 H22 L20 28 Z" fill="#2E6B45" />
     <g fill="none" stroke="#2E6B45" strokeWidth="2.2" strokeLinecap="round">
       <path d="M40 16 C42 19 42 25 40 28" />
@@ -239,17 +239,17 @@ const MegaphoneLeavesBadge: React.FC = () => (
 
 const SeedDivider: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 800 24" preserveAspectRatio="none" className="mt-4 block h-6 w-full">
-    <path d="M0 15 H800" stroke="#D8D3C4" strokeWidth="2" />
+    <path d="M0 15 H800" stroke="#D4D4D4" strokeWidth="2" />
     {Array.from({ length: 16 }, (_, i) => 25 + i * 50).map((x, i) =>
       i % 2 === 0 ? (
         <g key={x}>
           <path d={`M${x} 16 C${x} 12 ${x} 9 ${x} 7`} fill="none" stroke="#2E6B45" strokeWidth="2" strokeLinecap="round" />
           <path d={`M${x} 10 C${x - 7} 10 ${x - 10} 6 ${x - 11} 2 C${x - 5} 3 ${x - 1} 6 ${x} 10 Z`} fill="#4C7F5B" />
           <path d={`M${x} 8 C${x + 7} 8 ${x + 10} 4 ${x + 11} 0 C${x + 5} 1 ${x + 1} 4 ${x} 8 Z`} fill="#7FA968" />
-          <ellipse cx={x} cy="17" rx="4" ry="2.6" fill="#C9A86A" />
+          <ellipse cx={x} cy="17" rx="4" ry="2.6" fill="#9A9A9A" />
         </g>
       ) : (
-        <ellipse key={x} cx={x} cy="15" rx="5" ry="3.2" fill="#E9C46A" stroke="#C9A86A" />
+        <ellipse key={x} cx={x} cy="15" rx="5" ry="3.2" fill="#BCE0C8" stroke="#9A9A9A" />
       ),
     )}
   </svg>
@@ -257,7 +257,7 @@ const SeedDivider: React.FC = () => (
 
 export const ProcurementPlan: React.FC = () => {
   return (
-    <section id="di-procuracion" className="rounded-2xl border border-slate-200 border-t-4 border-t-emerald-800 bg-gradient-to-b from-[#FBF9F4] to-white p-5 shadow-sm">
+    <section id="di-procuracion" className="rounded-2xl border border-slate-200 border-t-4 border-t-emerald-800 bg-gradient-to-b from-[#FFFFFF] to-white p-5 shadow-sm">
       <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Plan de procuración 2029</p>
       <h2 className="mt-1 text-lg font-bold text-slate-900">Tres motores para sostener el 2029</h2>
       <p className="mt-1 max-w-3xl text-sm text-slate-600">Tres motores: grandes donantes, donantes recurrentes y campañas. El ponderado es una expectativa estadística, no dinero recibido.</p>
@@ -278,7 +278,7 @@ export const ProcurementPlan: React.FC = () => {
             <p className="text-xs text-slate-500">Estimado sin aprobar, sin financiador hoy.</p>
             </div>
           </div>
-          <div className="flex items-center gap-3 rounded-lg border border-slate-200 border-l-4 border-l-[#2E6B45] bg-gradient-to-r from-[#FFF8E6] to-white p-3 shadow-sm">
+          <div className="flex items-center gap-3 rounded-lg border border-slate-200 border-l-4 border-l-[#2E6B45] bg-gradient-to-r from-[#FFFFFF] to-white p-3 shadow-sm">
             <MilpaSunBadge />
             <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Meta · año 2029 completo</p>
@@ -295,7 +295,7 @@ export const ProcurementPlan: React.FC = () => {
           </div>
           <div>
             <div className="flex flex-wrap justify-between gap-1"><span className="text-slate-600">Cobertura de la meta en expectativa (ponderado + donantes individuales meta)</span><strong className="text-slate-900">{coberturaMetaPct.toFixed(1)}% · {fmtMxn(ponderadoConIndividuales)} de {fmtMxn(META_2029_MXN)}</strong></div>
-            <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#2E7D6B] to-[#2E6B45]" style={{ width: `${Math.min(100, coberturaMetaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #2563EB, #2E7D6B, #2E6B45)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
+            <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-[#111111] via-[#4D4D4D] to-[#2E6B45]" style={{ width: `${Math.min(100, coberturaMetaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #111111, #4D4D4D, #2E6B45)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
             <p className="mt-1 text-slate-500">Faltan {fmtMxn(faltanteMetaMxn)} en expectativa, por construir con aciertos grandes y más donantes.</p>
           </div>
         </div>
@@ -306,7 +306,7 @@ export const ProcurementPlan: React.FC = () => {
               {ruta2029.map((r, i) => {
                 const Icono = rutaIconos[i];
                 return (
-                <tr key={r.fuente} className={`border-t border-slate-100 transition-colors hover:bg-emerald-50 ${i % 2 === 1 ? 'bg-[#FBF9F4]' : 'bg-white'}`}>
+                <tr key={r.fuente} className={`border-t border-slate-100 transition-colors hover:bg-emerald-50 ${i % 2 === 1 ? 'bg-[#FFFFFF]' : 'bg-white'}`}>
                   <td className="px-3 py-2 font-medium text-slate-900"><span className="flex items-center gap-2"><span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${rutaIconoClases[i]}`}><Icono className="h-4 w-4" /></span>{r.fuente}</span></td>
                   <td className="px-3 py-2 text-right">{fmtMxn(r.monto)}</td>
                   <td className="px-3 py-2 text-right">{r.prob.toFixed(1)}</td>
@@ -326,10 +326,10 @@ export const ProcurementPlan: React.FC = () => {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50/70 p-2.5 text-xs text-slate-600"><Sprout aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" /><span>Donantes individuales 2029 (meta del plan): <strong className="text-slate-900">{fmtMxn(INDIVIDUALES_2029_MXN)}</strong> = {DONANTES_META_2029} × {fmtMxn(CUOTA_MENSUAL_MXN)}/mes; hipótesis, hoy 0 donantes registrados.</span></p>
+        <p className="mt-3 flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50/70 p-2.5 text-xs text-slate-600"><Sprout aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" /><span>Donantes individuales 2029 (meta del plan): <strong className="text-slate-900">{fmtMxn(INDIVIDUALES_2029_MXN)}</strong> = {DONANTES_META_2029} × {fmtMxn(CUOTA_MENSUAL_MXN)}/mes; hipótesis, hoy 0 donantes registrados.</span></p>
         <p className="mt-2 flex items-start gap-2 rounded-lg border border-emerald-100 bg-emerald-50/70 p-2.5 text-xs text-slate-600"><Coins aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[#2E6B45]" /><span>Ponderado de la ruta: <strong className="text-slate-900">{fmtMxn(ponderadoRuta2029)}</strong>; con donantes individuales meta: <strong className="text-slate-900">{fmtMxn(ponderadoConIndividuales)}</strong>. Techo de la ruta si todo entrara (montos + individuales): <strong className="text-slate-900">{fmtMxn(techoRuta2029)}</strong>, mayor que la meta: la ruta puede cubrir 2029 si los aciertos se dan; no está asegurado.</span></p>
-        <div className="mt-3 rounded-lg border border-sky-200 border-l-4 border-l-[#2563EB] bg-gradient-to-r from-sky-50 to-white p-3 text-xs text-slate-600">
-          <p className="flex items-center gap-1.5 font-semibold text-slate-900"><Sparkles aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />Aciertos grandes posibles — sin probabilidad asignada, NO sumados al ponderado:</p>
+        <div className="mt-3 rounded-lg border border-sky-200 border-l-4 border-l-[#111111] bg-gradient-to-r from-sky-50 to-white p-3 text-xs text-slate-600">
+          <p className="flex items-center gap-1.5 font-semibold text-slate-900"><Sparkles aria-hidden="true" className="h-4 w-4 text-[#111111]" />Aciertos grandes posibles — sin probabilidad asignada, NO sumados al ponderado:</p>
           <ul className="mt-1 list-disc space-y-1 pl-5">
             <li>Seeding The Future: hasta USD 250,000 ≈ {fmtMxn(250000 * TIPO_CAMBIO_MXN_USD)}; cierra 15 feb 2027.</li>
             <li>Global EbA Fund: hasta USD 500,000 ≈ {fmtMxn(500000 * TIPO_CAMBIO_MXN_USD)}; ventana hacia sep 2027; exige entidad legalmente reconocida y trabajo existente.</li>
@@ -341,12 +341,12 @@ export const ProcurementPlan: React.FC = () => {
           <p className="mt-1 flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900"><AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" /><span>Probabilidades <strong>condicionales</strong>: suponen figura jurídica A.C. donataria, comunidades nombradas y resultados 2027 documentados. Sin esos desbloqueos, la probabilidad efectiva hoy es cercana a cero. Nada de esto es dinero confirmado; confirmado para 2029 sigue en $0.</span></p>
           <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
             <table className="w-full min-w-[680px] text-left text-xs">
-              <thead><tr className="bg-[#1D4ED8] text-white"><th className="px-3 py-2 font-medium">Fuente</th><th className="px-3 py-2 text-right font-medium">Monto solicitado/techo (MXN)</th><th className="px-3 py-2 text-right font-medium">Prob. condicional</th><th className="px-3 py-2 text-right font-medium">Ponderado (MXN)</th><th className="px-3 py-2 font-medium">Ciclo/cierre</th><th className="px-3 py-2 font-medium">Bloqueador o nota</th></tr></thead>
+              <thead><tr className="bg-[#111111] text-white"><th className="px-3 py-2 font-medium">Fuente</th><th className="px-3 py-2 text-right font-medium">Monto solicitado/techo (MXN)</th><th className="px-3 py-2 text-right font-medium">Prob. condicional</th><th className="px-3 py-2 text-right font-medium">Ponderado (MXN)</th><th className="px-3 py-2 font-medium">Ciclo/cierre</th><th className="px-3 py-2 font-medium">Bloqueador o nota</th></tr></thead>
               <tbody>
                 {fuentesNuevas2029.map((r, i) => {
                   const Icono = fuentesNuevasIconos[i];
                   return (
-                  <tr key={r.fuente} className={`border-t border-slate-100 transition-colors hover:bg-sky-50 ${i % 2 === 1 ? 'bg-[#FBF9F4]' : 'bg-white'}`}>
+                  <tr key={r.fuente} className={`border-t border-slate-100 transition-colors hover:bg-sky-50 ${i % 2 === 1 ? 'bg-[#FFFFFF]' : 'bg-white'}`}>
                     <td className="px-3 py-2 font-medium text-slate-900"><span className="flex items-center gap-2"><span aria-hidden="true" className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${fuentesNuevasIconoClases[i]}`}><Icono className="h-4 w-4" /></span>{r.fuente}</span></td>
                     <td className="px-3 py-2 text-right">{fmtMxn(r.monto)}</td>
                     <td className="px-3 py-2 text-right">{r.prob.toFixed(2)}</td>
@@ -356,7 +356,7 @@ export const ProcurementPlan: React.FC = () => {
                   </tr>
                   );
                 })}
-                <tr className="border-t-2 border-[#1D4ED8] bg-sky-100/70 font-semibold text-slate-900">
+                <tr className="border-t-2 border-[#111111] bg-sky-100/70 font-semibold text-slate-900">
                   <td className="px-3 py-2">Subtotal fuentes nuevas</td>
                   <td className="px-3 py-2 text-right">{fmtMxn(fuentesNuevas2029.reduce((s, r) => s + r.monto, 0))}</td>
                   <td className="px-3 py-2" />
@@ -381,7 +381,7 @@ export const ProcurementPlan: React.FC = () => {
             <p className="mt-1 text-slate-600">Ponderado ruta original: <strong className="text-slate-900">{fmtMxn(ponderadoRuta2029)}</strong> · + fuentes nuevas: <strong className="text-slate-900">{fmtMxn(ponderadoFuentesNuevas)}</strong> = ponderado ruta ampliada: <strong className="text-slate-900">{fmtMxn(ponderadoRutaAmpliada)}</strong>; con donantes individuales meta ({fmtMxn(INDIVIDUALES_2029_MXN)}): <strong className="text-slate-900">{fmtMxn(ponderadoAmpliadaConIndividuales)}</strong>.</p>
             <div className="mt-3">
               <div className="flex flex-wrap justify-between gap-1"><span className="text-slate-600">Cobertura de la meta · ruta ampliada condicional (ponderado ampliado + individuales)</span><strong className="text-slate-900">{coberturaMetaAmpliadaPct.toFixed(1)}% · {fmtMxn(ponderadoAmpliadaConIndividuales)} de {fmtMxn(META_2029_MXN)}</strong></div>
-              <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full" style={{ width: `${Math.min(100, coberturaMetaAmpliadaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #1D4ED8, #2E7D6B, #A8C686)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
+              <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full" style={{ width: `${Math.min(100, coberturaMetaAmpliadaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #111111, #4D4D4D, #A8C686)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
               <p className="mt-1 text-slate-500">Faltan {fmtMxn(faltanteMetaAmpliadaMxn)} en expectativa condicional. Lectura original sin fuentes nuevas: {coberturaMetaPct.toFixed(1)}% de la meta. Expectativa estadística condicionada a figura jurídica, comunidades nombradas y resultados 2027; no caja.</p>
             </div>
             <p className="mt-2 text-slate-600">Cobertura del piso · ruta ampliada condicional: <strong className="text-slate-900">{Math.round(coberturaPisoAmpliadaPct)}%</strong> ({fmtMxn(ponderadoRutaAmpliada)} de {fmtMxn(PISO_2029_MXN)}), frente a {Math.round(coberturaPisoPct)}% de la ruta original.</p>
@@ -414,15 +414,15 @@ export const ProcurementPlan: React.FC = () => {
           <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-amber-50 p-2 text-xs text-amber-900"><AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />Regla: si la cobertura es menor de 40% en junio de 2028, se ajusta el alcance del 2029.</p>
         </details>
         <details open className="overflow-hidden rounded-xl border border-sky-200 bg-gradient-to-b from-sky-50/70 to-white p-4 shadow-sm">
-          <summary className="cursor-pointer list-none"><div className="-m-4 mb-0 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] p-4"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2.5"><PeopleBadge /><h3 className="font-semibold text-white">Motor 2 · Donantes recurrentes</h3></div><span className="text-sm font-bold text-white">40 → 100 → 170</span></div><p className="mt-1 text-xs text-sky-100">Toca para plegar o desplegar · $250 al mes</p></div></summary>
+          <summary className="cursor-pointer list-none"><div className="-m-4 mb-0 bg-gradient-to-r from-[#111111] to-[#111111] p-4"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2.5"><PeopleBadge /><h3 className="font-semibold text-white">Motor 2 · Donantes recurrentes</h3></div><span className="text-sm font-bold text-white">40 → 100 → 170</span></div><p className="mt-1 text-xs text-sky-100">Toca para plegar o desplegar · $250 al mes</p></div></summary>
           <div className="mt-3 space-y-2 text-xs">
-            {motor2.map((r) => (<div key={r.label}><div className="flex justify-between"><span className="text-slate-600">{r.label}</span><strong>{r.valor}</strong></div><div className="mt-0.5 flex h-2.5 overflow-hidden rounded-full bg-slate-100 shadow-inner"><div className="bg-gradient-to-r from-[#2563EB] to-[#2E6B45]" style={{ flexGrow: r.g }} /></div></div>))}
+            {motor2.map((r) => (<div key={r.label}><div className="flex justify-between"><span className="text-slate-600">{r.label}</span><strong>{r.valor}</strong></div><div className="mt-0.5 flex h-2.5 overflow-hidden rounded-full bg-slate-100 shadow-inner"><div className="bg-gradient-to-r from-[#111111] to-[#2E6B45]" style={{ flexGrow: r.g }} /></div></div>))}
           </div>
           <div className="mt-3 flex items-baseline justify-between border-t border-slate-200 pt-2 text-sm"><span className="text-slate-600">Total del trienio</span><strong className="text-slate-900">$930,000</strong></div>
           <p className="mt-2 text-xs text-slate-600">Ingreso mensual meta 2029: <strong>$42,500</strong> (170 × $250).</p>
           <p className="mt-1 flex items-start gap-1.5 text-xs text-slate-600"><Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" />Retención meta: ≥ 75% de los donantes recurrentes.</p>
         </details>
-        <details open className="overflow-hidden rounded-xl border border-lime-200 bg-gradient-to-b from-[#F7F3E8] to-white p-4 shadow-sm">
+        <details open className="overflow-hidden rounded-xl border border-lime-200 bg-gradient-to-b from-[#F7F7F7] to-white p-4 shadow-sm">
           <summary className="cursor-pointer list-none"><div className="-m-4 mb-0 bg-gradient-to-r from-[#3F6212] to-[#65A30D] p-4"><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2.5"><MegaphoneLeavesBadge /><h3 className="font-semibold text-white">Motor 3 · Campañas</h3></div><span className="text-sm font-bold text-white">$270,000</span></div><p className="mt-1 text-xs text-lime-100">Toca para plegar o desplegar · Donativos únicos del trienio</p></div></summary>
           <dl className="mt-3 space-y-2 text-sm">
             <div className="flex justify-between"><dt className="text-slate-600">Donantes nuevos</dt><dd className="font-semibold">170</dd></div>
@@ -433,7 +433,7 @@ export const ProcurementPlan: React.FC = () => {
           <p className="mt-3 text-xs text-slate-600">Siete campañas entre enero de 2027 y marzo de 2029. Cada una recorre la mini-ruta completa, con seguimiento a cada donante nuevo.</p>
         </details>
       </div>
-      <p className="mt-4 rounded-lg border border-slate-200 border-l-4 border-l-[#2E6B45] bg-[#FBF9F4] p-3 text-xs text-slate-600">Lectura: la meta no es dinero en caja; el ponderado prioriza el esfuerzo y solo se cuenta como ingreso cuando el donante confirma.</p>
+      <p className="mt-4 rounded-lg border border-slate-200 border-l-4 border-l-[#2E6B45] bg-[#FFFFFF] p-3 text-xs text-slate-600">Lectura: la meta no es dinero en caja; el ponderado prioriza el esfuerzo y solo se cuenta como ingreso cuando el donante confirma.</p>
       <SeedDivider />
       <ExampleCampaign />
     </section>

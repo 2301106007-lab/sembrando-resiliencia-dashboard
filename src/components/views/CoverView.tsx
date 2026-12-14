@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, Calendar, CheckCircle2, CircleDollarSign, Gl
 import { useInstitutional } from '../../context/InstitutionalContext';
 import { TerritorialMapSvg } from '../TerritorialMapSvg'; import { DetailFold } from '../DetailFold';
 import { SectionArt } from '../SectionArt';
+import { Logo } from '../Logo';
 const SeedDivider: React.FC = () => (
   <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1 select-none">
     <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#A8C686] to-[#2E6B45]" />
@@ -47,7 +48,9 @@ const fmtMxn = (v: number) => {
 
                                                       return (
                                                           <div className="space-y-6">
-                                                                <section className="rounded-2xl bg-[#0b3d1e] text-white p-6 md:p-10 shadow-lg">
+                                                                <section className="rounded-2xl bg-[#0b3d1e] text-white p-6 md:p-10 shadow-lg flex gap-5 md:gap-8 items-start">
+                                                                        <Logo variant="white" className="h-[72px] w-[72px] md:h-24 md:w-24 shrink-0" />
+                                                                        <div>
                                                                         <div className="flex items-center gap-2 text-[#d9f99d] text-xs font-bold uppercase tracking-widest"><Sprout className="w-4 h-4" /> Sembrando Resiliencia A.C. · Oaxaca y Chiapas · 2026–2029</div>
                                                                                 <h1 className="text-3xl md:text-5xl font-extrabold mt-3 leading-tight">Sembrando Resiliencia</h1>
                                                                                         <p className="text-[#dcfce7] mt-3 max-w-2xl text-base md:text-lg">Inteligencia institucional para sembrar alimentos, fortalecer comunidades y sostener el proyecto con transparencia.</p>
@@ -62,6 +65,7 @@ const fmtMxn = (v: number) => {
                                                                                                                                                                             <button onClick={go('community')} className="bg-[#14532d] border border-[#4ade80] text-white font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2"><Users className="w-4 h-4" /> Versión para comunidades</button>
                                                                                                                                                                                       <button onClick={go('toc')} className="bg-transparent border border-white/40 text-white font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2"><Target className="w-4 h-4" /> Teoría del cambio</button>
                                                                                                                                                                                               </div>
+                                                                        </div>
                                                                                                                                                                                                     </section>
 
                                                                                                                                                                                                           <SectionArt variant="milpa" className="h-28 w-full overflow-hidden rounded-2xl shadow-sm" />

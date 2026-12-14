@@ -87,18 +87,18 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
   const fillChiapas = esInd ? colorFor(ind.valores.chiapas) : selectedZone === 'chiapas' ? '#183D2B' : '#2E6B45';
   const txtOaxaca = esInd ? (textoClaro(ind.valores.oaxaca) ? '#FFFFFF' : '#183D2B') : '#FFFFFF';
   const txtChiapas = esInd ? (textoClaro(ind.valores.chiapas) ? '#FFFFFF' : '#183D2B') : '#FFFFFF';
-  const subOaxaca = esInd ? (textoClaro(ind.valores.oaxaca) ? '#DDEBD6' : '#3D4A40') : '#DDEBD6';
-  const subChiapas = esInd ? (textoClaro(ind.valores.chiapas) ? '#DDEBD6' : '#3D4A40') : '#DDEBD6';
+  const subOaxaca = esInd ? (textoClaro(ind.valores.oaxaca) ? '#DDEBD6' : '#333333') : '#DDEBD6';
+  const subChiapas = esInd ? (textoClaro(ind.valores.chiapas) ? '#DDEBD6' : '#333333') : '#DDEBD6';
 
   return (
-    <div className="bg-white border border-[#D8D3C4] rounded-lg p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#E8E3D5]">
+    <div className="bg-white border border-[#D4D4D4] rounded-lg p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-[#E8E8E8]">
         <div>
           <h3 className="text-sm font-semibold text-[#183D2B] flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#2E6B45]" />
             Delimitación Territorial Corregida (ABP 1 Entregable 8 · Correcciones 1–5)
           </h3>
-          <DetailFold title="Delimitación territorial" subtitle="Territorio operativo nacional vs. marco regional · Toca para leer el detalle"><p className="text-xs text-[#5A655E] mt-0.5">
+          <DetailFold title="Delimitación territorial" subtitle="Territorio operativo nacional vs. marco regional · Toca para leer el detalle"><p className="text-xs text-[#4D4D4D] mt-0.5">
             Separación estricta entre territorio operativo nacional (Oaxaca y Chiapas) y marco regional de aprendizaje (Mesoamérica).
           </p></DetailFold>
         </div>
@@ -111,7 +111,7 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
               className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
                 selectedZone === z
                   ? 'bg-[#183D2B] text-white border-[#183D2B]'
-                  : 'bg-[#F5F2E8] text-[#333B37] border-[#D8D3C4] hover:bg-[#EAE4D3]'
+                  : 'bg-[#F2F2F2] text-[#111111] border-[#D4D4D4] hover:bg-[#E8E8E8]'
               }`}
             >
               {z === 'oaxaca' ? 'Oaxaca (MX)' : z === 'chiapas' ? 'Chiapas (MX)' : 'Mesoamérica (Marco)'}
@@ -121,7 +121,7 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5 mb-4">
-        <span className="text-xs font-medium text-[#5A655E] mr-1">Vista del mapa:</span>
+        <span className="text-xs font-medium text-[#4D4D4D] mr-1">Vista del mapa:</span>
         {(['territorio', 'indicadores'] as const).map((v) => (
           <button
             key={v}
@@ -130,7 +130,7 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
             className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
               vista === v
                 ? 'bg-[#2E6B45] text-white border-[#2E6B45]'
-                : 'bg-white text-[#333B37] border-[#D8D3C4] hover:bg-[#F5F2E8]'
+                : 'bg-white text-[#111111] border-[#D4D4D4] hover:bg-[#F2F2F2]'
             }`}
           >
             {v === 'territorio' ? 'Territorio' : 'Indicadores (coroplético)'}
@@ -144,7 +144,7 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
             className={`px-2.5 py-1 text-xs font-medium rounded border transition-colors ${
               indicador === k
                 ? 'bg-[#183D2B] text-white border-[#183D2B]'
-                : 'bg-white text-[#333B37] border-[#D8D3C4] hover:bg-[#F5F2E8]'
+                : 'bg-white text-[#111111] border-[#D4D4D4] hover:bg-[#F2F2F2]'
             }`}
           >
             {INDICADORES[k].corto}
@@ -154,12 +154,12 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
 
       <div className={`grid gap-5 ${compact ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
         <div className={compact ? '' : 'lg:col-span-7'}>
-          <div className="bg-[#F5F2E8] border border-[#D8D3C4] rounded-md p-3">
+          <div className="bg-[#F2F2F2] border border-[#D4D4D4] rounded-md p-3">
             <svg viewBox="0 0 640 360" className="w-full h-auto" role="img" aria-label="Mapa territorial de Oaxaca y Chiapas, México, y Mesoamérica como marco regional">
               <defs>
                 <linearGradient id="tm-agua" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#DCEEF7" />
-                  <stop offset="100%" stopColor="#A9CFE8" />
+                  <stop offset="0%" stopColor="#EAF1F5" />
+                  <stop offset="100%" stopColor="#C3D5DE" />
                 </linearGradient>
                 <clipPath id="tm-marco"><rect x="0" y="0" width="640" height="360" rx="6" /></clipPath>
               </defs>
@@ -167,16 +167,16 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
                 <rect x="0" y="0" width="640" height="360" fill="url(#tm-agua)" />
                 {[18.8, 112.9, 207.1, 301.2, 395.3, 489.4, 583.5].map((x) => (<line key={`v${x}`} x1={x} y1="0" x2={x} y2="360" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />))}
                 {[312.7, 214.4, 116.1, 17.9].map((y) => (<line key={`h${y}`} x1="0" y1={y} x2="640" y2={y} stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1" />))}
-                <path d={CONTEXTO_D} fill="#E9E7DC" stroke="#B9BFAE" strokeWidth="0.8" />
-                <path d={GUATEMALA_D} fill="#DCE6EF" stroke="#7C93A8" strokeWidth="1.1" />
-                <text x="118" y="136" fontSize="10" fill="#68736C" fontWeight="600" textAnchor="middle">Guerrero</text>
-                <text x="212" y="65" fontSize="10" fill="#68736C" fontWeight="600" textAnchor="middle">Puebla</text>
-                <text x="273" y="72" fontSize="10" fill="#68736C" fontWeight="600" textAnchor="middle">Veracruz</text>
-                <text x="457" y="114" fontSize="10" fill="#68736C" fontWeight="600" textAnchor="middle">Tabasco</text>
-                <text x="578" y="56" fontSize="10" fill="#68736C" fontWeight="600" textAnchor="middle" stroke="#F5F2E8" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">Campeche</text>
-                <text x="558" y="261" fontSize="10" fill="#4A6076" fontWeight="600" textAnchor="middle">Guatemala</text>
-                <text x="99" y="296" fontSize="11" fill="#4A7CA5" fontStyle="italic" textAnchor="middle">Océano Pacífico</text>
-                <text x="503" y="34" fontSize="11" fill="#4A7CA5" fontStyle="italic" textAnchor="middle" stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">Golfo de México</text>
+                <path d={CONTEXTO_D} fill="#E8E8E8" stroke="#C9C9C9" strokeWidth="0.8" />
+                <path d={GUATEMALA_D} fill="#C9C9C9" stroke="#7C8A93" strokeWidth="1.1" />
+                <text x="118" y="136" fontSize="10" fill="#666666" fontWeight="600" textAnchor="middle">Guerrero</text>
+                <text x="212" y="65" fontSize="10" fill="#666666" fontWeight="600" textAnchor="middle">Puebla</text>
+                <text x="273" y="72" fontSize="10" fill="#666666" fontWeight="600" textAnchor="middle">Veracruz</text>
+                <text x="457" y="114" fontSize="10" fill="#666666" fontWeight="600" textAnchor="middle">Tabasco</text>
+                <text x="578" y="56" fontSize="10" fill="#666666" fontWeight="600" textAnchor="middle" stroke="#F2F2F2" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">Campeche</text>
+                <text x="558" y="261" fontSize="10" fill="#3D474E" fontWeight="600" textAnchor="middle">Guatemala</text>
+                <text x="99" y="296" fontSize="11" fill="#5B7180" fontStyle="italic" textAnchor="middle">Océano Pacífico</text>
+                <text x="503" y="34" fontSize="11" fill="#5B7180" fontStyle="italic" textAnchor="middle" stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke">Golfo de México</text>
                 <g onClick={() => setSelectedZone('oaxaca')} className="cursor-pointer">
                   <path d={OAXACA_D} fill={fillOaxaca} stroke="#FFFFFF" strokeWidth={selectedZone === 'oaxaca' ? 3 : 2} />
                   <text x="275" y="132" fontSize="13" fill={txtOaxaca} fontWeight="700" textAnchor="middle">OAXACA</text>
@@ -194,10 +194,10 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
                 <path d={LIMITE_OAX_CHP_D} fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeDasharray="5 3" />
                 <path d={FRONTERA_GT_D} fill="none" stroke="#C94C4C" strokeWidth="2.5" strokeDasharray="6 4" />
                 <g onClick={() => setSelectedZone('mesoamerica')} className="cursor-pointer">
-                  <path d={MESO_D} fill={selectedZone === 'mesoamerica' ? 'rgba(214,196,155,0.45)' : 'rgba(234,228,211,0.18)'} stroke="#8C7B56" strokeWidth="1.5" strokeDasharray="4 3" />
-                  <text x="576" y="170" fontSize="12" fill="#4A4230" fontWeight="700" textAnchor="middle" stroke="#F5F2E8" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">MESOAMÉRICA</text>
-                  <text x="576" y="186" fontSize="9.5" fill="#5E543D" textAnchor="middle" stroke="#F5F2E8" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">Solo marco regional</text>
-                  <text x="576" y="200" fontSize="9.5" fill="#5E543D" textAnchor="middle" stroke="#F5F2E8" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">de aprendizaje</text>
+                  <path d={MESO_D} fill={selectedZone === 'mesoamerica' ? 'rgba(15,122,55,0.14)' : 'rgba(17,17,17,0.05)'} stroke="#666666" strokeWidth="1.5" strokeDasharray="4 3" />
+                  <text x="576" y="170" fontSize="12" fill="#333333" fontWeight="700" textAnchor="middle" stroke="#F2F2F2" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke">MESOAMÉRICA</text>
+                  <text x="576" y="186" fontSize="9.5" fill="#4D4D4D" textAnchor="middle" stroke="#F2F2F2" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">Solo marco regional</text>
+                  <text x="576" y="200" fontSize="9.5" fill="#4D4D4D" textAnchor="middle" stroke="#F2F2F2" strokeWidth="5" strokeLinejoin="round" paintOrder="stroke">de aprendizaje</text>
                 </g>
                 <text x="527" y="331" fontSize="10" fill="#C94C4C" fontWeight="700" textAnchor="middle">Frontera MX–GT (internacional)</text>
                 <line x1="410" y1="70" x2="398" y2="173" stroke="#183D2B" strokeWidth="1" strokeDasharray="2 2" />
@@ -209,16 +209,16 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
                 <text x="612" y="16" fontSize="12" fill="#183D2B" fontWeight="700" textAnchor="middle">N</text>
                 <circle cx="612" cy="32" r="13" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1.2" />
                 <polygon points="612,22 617,40 612,35 607,40" fill="#183D2B" />
-                <text x="24" y="320" fontSize="9" fill="#33526B">0</text>
-                <text x="68.4" y="320" fontSize="9" fill="#33526B" textAnchor="middle">100 km</text>
-                <text x="112.8" y="320" fontSize="9" fill="#33526B" textAnchor="middle">200 km</text>
+                <text x="24" y="320" fontSize="9" fill="#2E3A42">0</text>
+                <text x="68.4" y="320" fontSize="9" fill="#2E3A42" textAnchor="middle">100 km</text>
+                <text x="112.8" y="320" fontSize="9" fill="#2E3A42" textAnchor="middle">200 km</text>
                 <rect x="24" y="324" width="44.4" height="7" fill="#183D2B" />
                 <rect x="68.4" y="324" width="44.4" height="7" fill="#FFFFFF" stroke="#183D2B" strokeWidth="1" />
-                <text x="120" y="331" fontSize="9" fill="#33526B">Escala aproximada</text>
+                <text x="120" y="331" fontSize="9" fill="#2E3A42">Escala aproximada</text>
               </g>
             </svg>
           </div>
-          <div className="mt-3 rounded-md border border-[#D8D3C4] bg-white p-3 text-xs text-[#333B37] space-y-2">
+          <div className="mt-3 rounded-md border border-[#D4D4D4] bg-white p-3 text-xs text-[#111111] space-y-2">
             {esInd ? (
               <>
                 <p className="font-semibold text-[#183D2B]">{ind.nombre} — {ind.fuente}</p>
@@ -232,23 +232,23 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
             ) : (
               <>
                 <p className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-[#2E6B45] shrink-0" /> Territorio operativo directo (Oaxaca y Chiapas, México)</p>
-                <p className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-[#EAE4D3] border border-[#8C7B56] shrink-0" /> Mesoamérica: solo marco regional de aprendizaje, sin ejecución directa</p>
+                <p className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-sm bg-[#E8E8E8] border border-[#666666] shrink-0" /> Mesoamérica: solo marco regional de aprendizaje, sin ejecución directa</p>
                 <p className="flex items-center gap-2"><span className="inline-block w-8 border-t-2 border-dashed border-[#183D2B] shrink-0" /> Límite estatal MX — NO internacional (Oaxaca–Chiapas)</p>
                 <p className="flex items-center gap-2"><span className="inline-block w-8 border-t-2 border-dashed border-[#C94C4C] shrink-0" /> Frontera internacional MX–GT (sin evidencia de flujo operativo)</p>
               </>
             )}
             <p className="rounded bg-amber-50 border border-amber-200 p-2 text-amber-900">Contornos estatales reales simplificados (Natural Earth): las 30 comunidades exactas están por confirmar (la propuesta aprobada no las nombra).</p>
-            <p className="text-[11px] text-[#5A655E]">Fuente: INEGI, pobreza multidimensional y extrema 2024; ENSANUT Continua 2020–2024, inseguridad alimentaria. Contornos: Natural Earth (admin-1/admin-0, 10m), simplificados; no sustituyen cartografía oficial del INEGI.</p>
+            <p className="text-[11px] text-[#4D4D4D]">Fuente: INEGI, pobreza multidimensional y extrema 2024; ENSANUT Continua 2020–2024, inseguridad alimentaria. Contornos: Natural Earth (admin-1/admin-0, 10m), simplificados; no sustituyen cartografía oficial del INEGI.</p>
           </div>
         </div>
 
         <div className={compact ? '' : 'lg:col-span-5 flex flex-col justify-between'}>
-          <div className="bg-[#FBF9F4] rounded-md p-4 space-y-3">
+          <div className="bg-[#FFFFFF] rounded-md p-4 space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider text-[#2E6B45] font-semibold">
               {active.badge}
             </div>
             <h4 className="text-sm font-bold text-[#183D2B]">{active.title}</h4>
-            <ul className="space-y-2 text-xs text-[#333B37]">
+            <ul className="space-y-2 text-xs text-[#111111]">
               {active.metrics.map((m, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <span className="mt-1 w-1.5 h-1.5 rounded-sm bg-[#2E6B45] shrink-0" />
@@ -256,7 +256,7 @@ export const TerritorialMapSvg: React.FC<TerritorialMapSvgProps> = ({ compact = 
                 </li>
               ))}
             </ul>
-            <div className="pt-2 border-t border-[#E6E0D0] flex items-start gap-2 text-xs text-[#5A655E]">
+            <div className="pt-2 border-t border-[#E5E5E5] flex items-start gap-2 text-xs text-[#4D4D4D]">
               {selectedZone === 'mesoamerica' ? (
                 <ShieldAlert className="w-4 h-4 text-[#E89B38] shrink-0 mt-0.5" />
               ) : (

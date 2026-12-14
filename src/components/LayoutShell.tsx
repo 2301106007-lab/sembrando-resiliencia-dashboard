@@ -22,6 +22,7 @@ import {
   AlertTriangle,
 Sprout, Users } from 'lucide-react';
 import { useInstitutional } from '../context/InstitutionalContext';
+import { Logo } from './Logo';
 import { NavModuleId } from '../types/institutional';
 
 export const NAV_ITEMS: { id: NavModuleId; label: string; group: string; icon: React.ComponentType<{ className?: string }>; anchor?: string }[] = [
@@ -71,7 +72,9 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
       {/* Sidebar Desktop */}
       {!presentationMode && (
         <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#183D2B] text-white border-r border-[#122F21] z-30">
-          <div className="px-4 py-4 border-b border-white/10">
+          <div className="px-4 py-4 border-b border-white/10 flex items-center gap-3">
+            <Logo variant="white" className="h-11 w-11 shrink-0" />
+            <div>
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#A8C686]">
               Sembrando Resiliencia A.C.
             </div>
@@ -80,6 +83,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
             </div>
             <div className="text-[11px] text-white/70 mt-1">
               Oaxaca y Chiapas · 2026–2029
+            </div>
             </div>
           </div>
 
@@ -121,9 +125,12 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
           <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
           <aside className="relative w-72 max-w-full bg-[#183D2B] text-white flex flex-col z-10">
             <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between">
-              <div>
+              <div className="flex items-center gap-3">
+                <Logo variant="white" className="h-9 w-9 shrink-0" />
+                <div>
                 <div className="text-[10px] font-mono uppercase text-[#A8C686]">Sembrando Resiliencia</div>
                 <div className="text-sm font-bold">Navegación (51 secciones)</div>
+                </div>
               </div>
               <button
                 type="button"

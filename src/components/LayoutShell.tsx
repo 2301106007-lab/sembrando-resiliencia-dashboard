@@ -71,7 +71,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
     <div className="min-h-screen flex bg-[#F5F2E8] text-[#333B37]">
       {/* Sidebar Desktop */}
       {!presentationMode && (
-        <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#183D2B] text-white border-r border-[#122F21] z-30">
+        <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-black text-white border-r border-[#122F21] z-30">
           <div className="px-4 py-4 border-b border-white/10 flex items-center gap-3">
             <Logo variant="white" className="h-11 w-11 shrink-0" />
             <div>
@@ -123,7 +123,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children 
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
-          <aside className="relative w-72 max-w-full bg-[#183D2B] text-white flex flex-col z-10">
+          <aside className="relative w-72 max-w-full bg-black text-white flex flex-col z-10">
             <div className="px-4 py-4 border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Logo variant="white" className="h-9 w-9 shrink-0" />

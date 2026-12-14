@@ -23,9 +23,9 @@ const VERDE = '#0F7A37';
 const VERDE_CLARO = '#16A34A';
 const VERDE_SUAVE = '#7ED491';
 const AZUL_OSCURO = '#111111';
-const AZUL = '#111111';
+const AZUL = '#3D5A68';
 const AZUL_SUAVE = '#8ACBA2';
-const CREMA = '#FFFFFF';
+const CREMA = '#2A3B30';
 const SOL = '#16A34A';
 
 const Sol: React.FC<{ cx: number; cy: number; r?: number }> = ({ cx, cy, r = 20 }) => (
@@ -54,7 +54,7 @@ const Nube: React.FC<{ x: number; y: number; s?: number; fill?: string }> = ({
   x,
   y,
   s = 1,
-  fill = '#FFFFFF',
+  fill = '#2A3B30',
 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} fill={fill} opacity={0.95}>
     <ellipse cx={0} cy={0} rx={30} ry={13} />
@@ -92,7 +92,7 @@ const Brote: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) 
 
 const Persona: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x, y, color, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <circle cx={0} cy={-26} r={7} fill="#E8E8E8" />
+    <circle cx={0} cy={-26} r={7} fill="#F2F2F2" />
     <path d="M-8 0 Q-8 -18 0 -18 Q8 -18 8 0 Z" fill={color} />
   </g>
 );
@@ -104,7 +104,7 @@ const Casa: React.FC<{ x: number; y: number; s?: number; techo?: string }> = ({
   techo = AZUL_OSCURO,
 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <rect x={-26} y={-34} width={52} height={34} rx={3} fill="#FFFFFF" />
+    <rect x={-26} y={-34} width={52} height={34} rx={3} fill="#223128" />
     <path d="M-32 -34 L0 -56 L32 -34 Z" fill={techo} />
     <rect x={-7} y={-20} width={14} height={20} rx={2} fill={VERDE_OSCURO} />
     <rect x={-20} y={-26} width={9} height={9} fill={AZUL_SUAVE} />
@@ -159,8 +159,8 @@ const ESCENAS: Record<SectionArtVariant, React.ReactNode> = {
       </g>
       {[250, 282, 452, 486].map((x) => (
         <g key={x}>
-          <path d={`M${x} 112 q-14 -4 -12 -20 q2 -12 12 -12 q10 0 12 12 q2 16 -12 20 Z`} fill={CREMA} stroke="#0B5C2A" strokeWidth={2} />
-          <path d={`M${x - 8} 88 q8 -6 16 0`} stroke="#0B5C2A" strokeWidth={3} fill="none" />
+          <path d={`M${x} 112 q-14 -4 -12 -20 q2 -12 12 -12 q10 0 12 12 q2 16 -12 20 Z`} fill={CREMA} stroke="#7ED491" strokeWidth={2} />
+          <path d={`M${x - 8} 88 q8 -6 16 0`} stroke="#7ED491" strokeWidth={3} fill="none" />
         </g>
       ))}
       {[90, 150, 560, 630, 700].map((x, i) => (
@@ -253,7 +253,7 @@ const ESCENAS: Record<SectionArtVariant, React.ReactNode> = {
   clima: (
     <g>
       <Sol cx={150} cy={36} r={21} />
-      <Nube x={560} y={34} s={1.25} fill="#EFF8F1" />
+      <Nube x={560} y={34} s={1.25} fill="#33473A" />
       <Nube x={660} y={26} s={0.9} />
       <Colinas />
       {[520, 560, 600, 640].map((x, i) => (
@@ -274,9 +274,9 @@ const ESCENAS: Record<SectionArtVariant, React.ReactNode> = {
       <Sol cx={692} cy={32} r={16} />
       <Colinas />
       <g>
-        <path d="M400 34 C350 20 300 22 258 34 V104 C300 92 350 90 400 104 Z" fill="#FFFFFF" stroke="#D4D4D4" strokeWidth={2} />
-        <path d="M400 34 C450 20 500 22 542 34 V104 C500 92 450 90 400 104 Z" fill="#FAFAFA" stroke="#D4D4D4" strokeWidth={2} />
-        <path d="M400 34 V104" stroke="#D4D4D4" strokeWidth={2} />
+        <path d="M400 34 C350 20 300 22 258 34 V104 C300 92 350 90 400 104 Z" fill="#1C1C1C" stroke="#3A3A3A" strokeWidth={2} />
+        <path d="M400 34 C450 20 500 22 542 34 V104 C500 92 450 90 400 104 Z" fill="#222222" stroke="#3A3A3A" strokeWidth={2} />
+        <path d="M400 34 V104" stroke="#3A3A3A" strokeWidth={2} />
         {[0, 1, 2].map((i) => (
           <rect key={i} x={282} y={48 + i * 15} width={92 - i * 14} height={6} rx={3} fill={AZUL_SUAVE} />
         ))}
@@ -307,13 +307,13 @@ export const SectionArt: React.FC<{ variant: SectionArtVariant; className?: stri
     aria-hidden="true"
     role="presentation"
     focusable="false"
-    className={className ? `${className} block` : 'block h-24 w-full'}
+    className={className ? `${className} block sr-art` : 'block h-24 w-full sr-art'}
   >
     <defs>
       <linearGradient id={`section-art-sky-${variant}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#EFF8F1" />
-        <stop offset="62%" stopColor="#EFF8F1" />
-        <stop offset="100%" stopColor="#FFFFFF" />
+        <stop offset="0%" stopColor="#0B1F13" />
+        <stop offset="62%" stopColor="#08170E" />
+        <stop offset="100%" stopColor="#050505" />
       </linearGradient>
     </defs>
     <rect x={0} y={0} width={800} height={120} fill={`url(#section-art-sky-${variant})`} />

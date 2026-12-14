@@ -17,7 +17,7 @@ export const Logo: React.FC<{ className?: string; variant?: 'color' | 'white' | 
   const sprout = variant === 'white' ? '#0A3D1E' : '#FFFFFF';
   const leafAlt = variant === 'white' ? '#0F7A37' : variant === 'black' ? '#7ED491' : '#BCE0C8';
   return (
-    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Sembrando Resiliencia">
+    <svg viewBox="0 0 64 64" className={`${className} sr-logo`} role="img" aria-label="Sembrando Resiliencia">
       <circle cx="32" cy="32" r="30" fill={disc} />
       <circle cx="32" cy="32" r="26.5" fill="none" stroke={sprout} strokeOpacity="0.35" strokeWidth="1.6" />
       {/* Hoja izquierda */}

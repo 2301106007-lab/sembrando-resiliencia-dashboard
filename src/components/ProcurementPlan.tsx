@@ -117,12 +117,12 @@ const RutaLandscape: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 800 130" preserveAspectRatio="xMidYMid slice" className="block h-24 w-full sm:h-28">
     <defs>
       <linearGradient id="ruta-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#EAF1F5" />
-        <stop offset="70%" stopColor="#FFFFFF" />
+        <stop offset="0%" stopColor="#0B1F13" />
+        <stop offset="70%" stopColor="#050505" />
       </linearGradient>
       <linearGradient id="ruta-field" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#B9D29A" />
-        <stop offset="100%" stopColor="#7FA968" />
+        <stop offset="0%" stopColor="#2E6B45" />
+        <stop offset="100%" stopColor="#14532D" />
       </linearGradient>
     </defs>
     <rect x="0" y="0" width="800" height="130" fill="url(#ruta-sky)" />
@@ -131,32 +131,32 @@ const RutaLandscape: React.FC = () => (
     </g>
     <circle cx="690" cy="38" r="19" fill="#16A34A" />
     <circle cx="690" cy="38" r="14" fill="#8ACBA2" />
-    <g fill="#FFFFFF" opacity="0.92">
+    <g fill="#2A3B30" opacity="0.92">
       <ellipse cx="120" cy="30" rx="42" ry="12" />
       <ellipse cx="150" cy="22" rx="30" ry="11" />
       <ellipse cx="470" cy="24" rx="36" ry="10" />
       <ellipse cx="496" cy="17" rx="24" ry="9" />
     </g>
-    <g fill="none" stroke="#183D2B" strokeWidth="2" strokeLinecap="round" opacity="0.55">
+    <g fill="none" stroke="#7ED491" strokeWidth="2" strokeLinecap="round" opacity="0.55">
       <path d="M300 34 q6 -6 12 0 q6 -6 12 0" />
       <path d="M348 24 q5 -5 10 0 q5 -5 10 0" />
     </g>
-    <path d="M0 82 L110 44 L205 76 L320 38 L440 78 L560 46 L680 80 L800 52 L800 130 L0 130 Z" fill="#8FAE9B" opacity="0.75" />
-    <path d="M0 96 C140 70 260 88 400 78 C540 68 660 88 800 74 L800 130 L0 130 Z" fill="#5E8F6A" />
+    <path d="M0 82 L110 44 L205 76 L320 38 L440 78 L560 46 L680 80 L800 52 L800 130 L0 130 Z" fill="#2E5B3E" opacity="0.85" />
+    <path d="M0 96 C140 70 260 88 400 78 C540 68 660 88 800 74 L800 130 L0 130 Z" fill="#1E4A2E" />
     <path d="M0 108 C180 92 420 100 800 94 L800 130 L0 130 Z" fill="url(#ruta-field)" />
     <g stroke="#2E6B45" strokeWidth="2" opacity="0.3">
       <path d="M60 130 L330 102 M210 130 L390 102 M370 130 L450 102 M540 130 L510 102 M700 130 L575 102" />
     </g>
-    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#A8BCC6" strokeWidth="7" strokeLinecap="round" opacity="0.85" />
-    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#DCE6EC" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#3D5A68" strokeWidth="7" strokeLinecap="round" opacity="0.85" />
+    <path d="M596 130 C640 118 700 122 800 110" fill="none" stroke="#5B7E8F" strokeWidth="2.5" strokeLinecap="round" />
     {/* Banco comunitario de semillas y silo */}
     <g>
-      <rect x="96" y="82" width="52" height="34" rx="2" fill="#FFFFFF" stroke="#183D2B" strokeWidth="2" />
-      <path d="M90 84 L122 64 L154 84 Z" fill="#183D2B" />
+      <rect x="96" y="82" width="52" height="34" rx="2" fill="#223128" stroke="#4CAF6E" strokeWidth="2" />
+      <path d="M90 84 L122 64 L154 84 Z" fill="#0F7A37" />
       <rect x="116" y="96" width="12" height="20" rx="5" fill="#2E6B45" />
-      <rect x="102" y="90" width="9" height="9" fill="#DCE6EC" stroke="#183D2B" />
-      <rect x="133" y="90" width="9" height="9" fill="#DCE6EC" stroke="#183D2B" />
-      <path d="M160 116 V84 a11 11 0 0 1 22 0 V116 Z" fill="#E8E8E8" stroke="#183D2B" strokeWidth="2" />
+      <rect x="102" y="90" width="9" height="9" fill="#33525F" stroke="#4CAF6E" />
+      <rect x="133" y="90" width="9" height="9" fill="#33525F" stroke="#4CAF6E" />
+      <path d="M160 116 V84 a11 11 0 0 1 22 0 V116 Z" fill="#2A3B30" stroke="#4CAF6E" strokeWidth="2" />
       <path d="M160 94 H182 M160 104 H182" stroke="#A8C686" strokeWidth="3" />
     </g>
     <MaizeStalk x={238} y={122} s={0.72} />
@@ -165,7 +165,7 @@ const RutaLandscape: React.FC = () => (
     <MaizeStalk x={452} y={127} s={0.95} />
     <MaizeStalk x={528} y={122} s={0.7} />
     <MaizeStalk x={612} y={118} s={0.58} />
-    <g fill="#111111" opacity="0.75">
+    <g fill="#000000" opacity="0.85">
       <path d="M560 66 c4 6 6 9 6 12 a6 6 0 1 1 -12 0 c0 -3 2 -6 6 -12 Z" />
       <path d="M584 52 c3 5 5 7 5 10 a5 5 0 1 1 -10 0 c0 -3 2 -5 5 -10 Z" />
     </g>
@@ -174,8 +174,8 @@ const RutaLandscape: React.FC = () => (
 
 const SeedlingBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-12 w-12 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#EAF3E2" stroke="#A8C686" strokeWidth="2" />
-    <path d="M10 36 C16 32 32 32 38 36 C34 40 14 40 10 36 Z" fill="#555555" />
+    <circle cx="24" cy="24" r="22" fill="#14241A" stroke="#16A34A" strokeWidth="2" />
+    <path d="M10 36 C16 32 32 32 38 36 C34 40 14 40 10 36 Z" fill="#3A3A3A" />
     <ellipse cx="24" cy="34" rx="5" ry="3.4" fill="#9A9A9A" />
     <path d="M24 33 C24 27 24 22 24 17" fill="none" stroke="#2E6B45" strokeWidth="2.4" strokeLinecap="round" />
     <path d="M24 20 C17 20 12 15 11 8 C18 9 23 13 24 20 Z" fill="#4C7F5B" />
@@ -185,7 +185,7 @@ const SeedlingBadge: React.FC = () => (
 
 const MilpaSunBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-12 w-12 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#FFFFFF" stroke="#BCE0C8" strokeWidth="2" />
+    <circle cx="24" cy="24" r="22" fill="#161616" stroke="#2E6B45" strokeWidth="2" />
     <circle cx="24" cy="13" r="6" fill="#16A34A" />
     <g stroke="#BCE0C8" strokeWidth="2" strokeLinecap="round">
       <path d="M24 3 V5 M13 6 L15 8 M35 6 L33 8 M11 13 H13 M35 13 H37" />
@@ -199,8 +199,8 @@ const MilpaSunBadge: React.FC = () => (
 
 const TreeCoinsBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-11 w-11 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#E3EFE0" stroke="#2E6B45" strokeWidth="2" />
-    <path d="M22 42 C23 34 23 28 21 22 L27 22 C25 28 25 34 26 42 Z" fill="#555555" />
+    <circle cx="24" cy="24" r="22" fill="#14241A" stroke="#16A34A" strokeWidth="2" />
+    <path d="M22 42 C23 34 23 28 21 22 L27 22 C25 28 25 34 26 42 Z" fill="#3A3A3A" />
     <circle cx="24" cy="16" r="11" fill="#2E6B45" />
     <circle cx="15" cy="21" r="7" fill="#4C7F5B" />
     <circle cx="33" cy="21" r="7" fill="#5E8F6A" />
@@ -212,21 +212,21 @@ const TreeCoinsBadge: React.FC = () => (
 
 const PeopleBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-11 w-11 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#EFF4F7" stroke="#111111" strokeWidth="2" />
+    <circle cx="24" cy="24" r="22" fill="#161616" stroke="#4D4D4D" strokeWidth="2" />
     <circle cx="14" cy="19" r="4.5" fill="#A8BCC6" />
     <path d="M6 36 C7 29 21 29 22 36 Z" fill="#111111" opacity="0.65" />
     <circle cx="34" cy="19" r="4.5" fill="#A8C686" />
     <path d="M26 36 C27 29 41 29 42 36 Z" fill="#2E6B45" opacity="0.65" />
     <circle cx="24" cy="15" r="5.5" fill="#2E6B45" />
-    <path d="M14 38 C15 29 33 29 34 38 Z" fill="#183D2B" />
+    <path d="M14 38 C15 29 33 29 34 38 Z" fill="#0F7A37" />
     <path d="M24 30 c-1.6 -2.4 -6 -1 -6 1.6 c0 2.2 3 3.6 6 5.4 c3 -1.8 6 -3.2 6 -5.4 c0 -2.6 -4.4 -4 -6 -1.6 Z" fill="#16A34A" />
   </svg>
 );
 
 const MegaphoneLeavesBadge: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 48 48" className="h-11 w-11 shrink-0">
-    <circle cx="24" cy="24" r="22" fill="#F2F2F2" stroke="#A8C686" strokeWidth="2" />
-    <path d="M10 20 L32 11 V33 L10 26 Z" fill="#183D2B" />
+    <circle cx="24" cy="24" r="22" fill="#161616" stroke="#16A34A" strokeWidth="2" />
+    <path d="M10 20 L32 11 V33 L10 26 Z" fill="#0F7A37" />
     <path d="M32 11 L36 9 V35 L32 33 Z" fill="#111111" />
     <path d="M14 27 L17 38 H22 L20 28 Z" fill="#2E6B45" />
     <g fill="none" stroke="#2E6B45" strokeWidth="2.2" strokeLinecap="round">
@@ -290,12 +290,12 @@ export const ProcurementPlan: React.FC = () => {
         <div className="mt-4 space-y-3 text-xs">
           <div>
             <div className="flex flex-wrap justify-between gap-1"><span className="text-slate-600">Cobertura del piso en expectativa (ponderado de la ruta)</span><strong className="text-slate-900">{Math.round(coberturaPisoPct)}% · {fmtMxn(ponderadoRuta2029)} de {fmtMxn(PISO_2029_MXN)}</strong></div>
-            <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-[#183D2B] via-[#2E6B45] to-[#A8C686]" style={{ width: `${Math.min(100, coberturaPisoPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #183D2B, #2E6B45, #A8C686)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
+            <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-[#183D2B] via-[#2E6B45] to-[#A8C686]" style={{ width: `${Math.min(100, coberturaPisoPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #0F7A37, #16A34A, #7ED491)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
             <p className="mt-1 text-slate-500">Sin extensión FAA: {Math.round(coberturaPisoSinFaaPct)}% en expectativa ({fmtMxn(ponderadoSinExtensionFaa)}). Expectativa estadística, no caja.</p>
           </div>
           <div>
             <div className="flex flex-wrap justify-between gap-1"><span className="text-slate-600">Cobertura de la meta en expectativa (ponderado + donantes individuales meta)</span><strong className="text-slate-900">{coberturaMetaPct.toFixed(1)}% · {fmtMxn(ponderadoConIndividuales)} de {fmtMxn(META_2029_MXN)}</strong></div>
-            <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-[#111111] via-[#4D4D4D] to-[#2E6B45]" style={{ width: `${Math.min(100, coberturaMetaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #111111, #4D4D4D, #2E6B45)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
+            <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-[#111111] via-[#4D4D4D] to-[#2E6B45]" style={{ width: `${Math.min(100, coberturaMetaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #14532D, #0F7A37, #4ADE80)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
             <p className="mt-1 text-slate-500">Faltan {fmtMxn(faltanteMetaMxn)} en expectativa, por construir con aciertos grandes y más donantes.</p>
           </div>
         </div>
@@ -381,7 +381,7 @@ export const ProcurementPlan: React.FC = () => {
             <p className="mt-1 text-slate-600">Ponderado ruta original: <strong className="text-slate-900">{fmtMxn(ponderadoRuta2029)}</strong> · + fuentes nuevas: <strong className="text-slate-900">{fmtMxn(ponderadoFuentesNuevas)}</strong> = ponderado ruta ampliada: <strong className="text-slate-900">{fmtMxn(ponderadoRutaAmpliada)}</strong>; con donantes individuales meta ({fmtMxn(INDIVIDUALES_2029_MXN)}): <strong className="text-slate-900">{fmtMxn(ponderadoAmpliadaConIndividuales)}</strong>.</p>
             <div className="mt-3">
               <div className="flex flex-wrap justify-between gap-1"><span className="text-slate-600">Cobertura de la meta · ruta ampliada condicional (ponderado ampliado + individuales)</span><strong className="text-slate-900">{coberturaMetaAmpliadaPct.toFixed(1)}% · {fmtMxn(ponderadoAmpliadaConIndividuales)} de {fmtMxn(META_2029_MXN)}</strong></div>
-              <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full" style={{ width: `${Math.min(100, coberturaMetaAmpliadaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #111111, #4D4D4D, #A8C686)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
+              <div className="relative mt-1 h-3.5 overflow-hidden rounded-full bg-slate-200 shadow-inner"><div className="h-full rounded-full" style={{ width: `${Math.min(100, coberturaMetaAmpliadaPct)}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 8px, rgba(255,255,255,0) 8px 16px), linear-gradient(to right, #14532D, #16A34A, #7ED491)' }} /><span aria-hidden="true" className="absolute inset-y-0 right-0 w-0.5 bg-[#183D2B]" /></div>
               <p className="mt-1 text-slate-500">Faltan {fmtMxn(faltanteMetaAmpliadaMxn)} en expectativa condicional. Lectura original sin fuentes nuevas: {coberturaMetaPct.toFixed(1)}% de la meta. Expectativa estadística condicionada a figura jurídica, comunidades nombradas y resultados 2027; no caja.</p>
             </div>
             <p className="mt-2 text-slate-600">Cobertura del piso · ruta ampliada condicional: <strong className="text-slate-900">{Math.round(coberturaPisoAmpliadaPct)}%</strong> ({fmtMxn(ponderadoRutaAmpliada)} de {fmtMxn(PISO_2029_MXN)}), frente a {Math.round(coberturaPisoPct)}% de la ruta original.</p>

@@ -182,8 +182,8 @@ export const InstitutionalProvider: React.FC<{ children: React.ReactNode }> = ({
     return buildDefaultState();
   });
 
-  const [activeModule, setActiveModule] = useState<NavModuleId>('executive');
-  const [workspaceMode, setWorkspaceMode] = useState<WorkspaceMode>('auditoria');
+  const [activeModule, setActiveModule] = useState<NavModuleId>('cover');
+  const [workspaceMode, setWorkspaceMode] = useState<WorkspaceMode>('ejecutivo');
   const [presentationMode, setPresentationMode] = useState(false);
   const [provenanceTarget, setProvenanceTarget] = useState<{ title: string; provenance: ProvenanceRecord } | null>(null);
   const [stressTarget, setStressTarget] = useState<StressTargetRequest | null>(null);

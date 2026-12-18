@@ -5,6 +5,7 @@
 import React from 'react';
 import { InstitutionalProvider, useInstitutional } from './context/InstitutionalContext';
 import { LayoutShell } from './components/LayoutShell';
+import { MethodologyNote } from './components/MethodologyNote';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
 import { ComponentStressModal } from './components/ComponentStressModal';
 import { ExecutiveDashboardView } from './components/views/ExecutiveDashboardView';
@@ -24,6 +25,16 @@ import { ReportsCenterView } from './components/views/ReportsCenterView';
 import { SettingsDataView } from './components/views/SettingsDataView'; import { CoverView } from './components/views/CoverView'; import { CommunityView } from './components/views/CommunityView';
 
 const ActiveModuleRouter: React.FC = () => {
+  const { activeModule } = useInstitutional();
+  return (
+    <>
+      <ActiveModuleView />
+      <MethodologyNote moduleId={activeModule} />
+    </>
+  );
+};
+
+const ActiveModuleView: React.FC = () => {
   const { activeModule } = useInstitutional();
 
   switch (activeModule) {

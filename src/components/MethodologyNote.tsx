@@ -111,7 +111,7 @@ export const MethodologyNote: React.FC<{ moduleId: string }> = ({ moduleId }) =>
             Metodología utilizada
           </span>
           <span className="block text-sm font-semibold text-ink">{item.titulo}</span>
-          <span className="block text-xs text-neutral-400">
+          <span className="block text-xs text-neutral-500">
             Presiona para {open ? 'ocultar' : 'ver'} cómo se construyó este apartado
           </span>
         </span>
@@ -120,7 +120,7 @@ export const MethodologyNote: React.FC<{ moduleId: string }> = ({ moduleId }) =>
         </span>
       </button>
       {open && (
-        <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-neutral-200">
+        <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-neutral-700">
           {item.texto}
         </p>
       )}
